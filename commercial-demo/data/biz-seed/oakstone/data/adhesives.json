@@ -1,0 +1,87 @@
+{
+ "autoMatch": true,
+ "coverage": {},
+ "rules": [
+  {
+   "id": "demo0",
+   "kind": "wood_glue",
+   "mfr": "",
+   "catseq": "8100000000594",
+   "name": "DEMO URETHANE WOOD ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 160
+  },
+  {
+   "id": "demo1",
+   "kind": "lvp_glue",
+   "mfr": "",
+   "catseq": "8100000000595",
+   "name": "DEMO PRESSURE-SENSITIVE LVT ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 600
+  },
+  {
+   "id": "demo2",
+   "kind": "carpet_glue",
+   "mfr": "",
+   "catseq": "8100000000596",
+   "name": "DEMO MULTI-PURPOSE CARPET ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 800
+  },
+  {
+   "id": "demo3",
+   "kind": "eng_glue",
+   "mfr": "",
+   "catseq": "8100000000597",
+   "name": "DEMO ENGINEERED WOOD ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 130
+  },
+  {
+   "id": "demo4",
+   "kind": "carpet_tile",
+   "mfr": "",
+   "catseq": "8100000000598",
+   "name": "DEMO CARPET TILE RELEASE ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 1000
+  },
+  {
+   "id": "demo5",
+   "kind": "comm_carpet_glue",
+   "mfr": "",
+   "catseq": "8100000000599",
+   "name": "DEMO COMMERCIAL CARPET ADHESIVE 4 GAL",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 800
+  },
+  {
+   "id": "demo6",
+   "kind": "cove_base",
+   "mfr": "",
+   "catseq": "8100000000600",
+   "name": "DEMO VINYL COVE BASE 4 IN 100 LF",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 100
+  },
+  {
+   "id": "demo7",
+   "kind": "cove_glue",
+   "mfr": "",
+   "catseq": "8100000000601",
+   "name": "DEMO COVE BASE ADHESIVE TUBE",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 50
+  },
+  {
+   "id": "demo8",
+   "kind": "wood_felt",
+   "mfr": "",
+   "catseq": "8100000000602",
+   "name": "DEMO FELT PAPER 15 LB 450 SF",
+   "manufacturer": "Demo Supply Co.",
+   "coverageSF": 450
+  }
+ ]
+}

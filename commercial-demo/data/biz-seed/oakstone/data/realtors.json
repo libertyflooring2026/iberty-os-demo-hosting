@@ -1,0 +1,4950 @@
+[
+  {
+    "id": "r_mbat8v76_58x2qp",
+    "name": "Kim Ellison",
+    "agency": "Triangle Placeholder Group",
+    "phone": "555-019-7653",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "kim.ellison@triangleplaceholdergroup.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0e3_mngj5s",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Answered — we talked",
+        "createdAt": "2025-06-02T14:05:00.027Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbjg7ke8_qaw1se",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Follow-Up Phone Call] No answer",
+        "createdAt": "2025-06-05T14:05:00.032Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbs0uodm_ksp1vf",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Asked for Seller's Solutions info",
+        "createdAt": "2025-06-11T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbtgaj1u_hzchkf",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Send Seller's Solutions info] Answered — we talked",
+        "createdAt": "2025-06-12T14:05:00.018Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcm13kdm_ev100f",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Relationship Follow-Up] No answer",
+        "createdAt": "2025-07-02T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mdym2j25_z514g5",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Relationship Check-In] Text sent",
+        "createdAt": "2025-08-05T14:05:00.029Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mf5ha31x_2xvttg",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Long-Term Relationship Development] No answer",
+        "createdAt": "2025-09-04T14:05:00.021Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mf6wpxpr_5enspq",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-05T14:05:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mh0mz4dz_u2tj2x",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Interested",
+        "createdAt": "2025-10-21T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_miszxm6j_dj2u06",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-12-05T15:05:00.043Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mixa965p_7vczta",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-12-08T15:05:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mkpl2i61_xmgas9",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-01-22T15:05:00.025Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmm428fe_b73e2u",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-03-11T14:05:00.074Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmnji31v_8p4k9w",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-03-12T14:05:00.019Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.114Z",
+    "updatedAt": "2026-03-12T14:05:00.030Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-03-12T14:05:00.019Z"
+  },
+  {
+    "id": "r_mbat8v83_i132e2",
+    "name": "Paul Satterfield",
+    "agency": "Triangle Placeholder Group",
+    "phone": "555-016-9886",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "paul.satterfield@triangleplaceholdergroup.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-11-27T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0fb_cfbwyu",
+        "type": "Email",
+        "content": "[Lunch & Learn Follow-Up · Lunch & Learn Thank-You Email] Asked for Seller's Solutions info",
+        "createdAt": "2025-06-02T14:05:00.071Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbi0rpq6_aotqln",
+        "type": "Text",
+        "content": "[Lunch & Learn Follow-Up · Send Seller's Solutions info] No answer",
+        "createdAt": "2025-06-04T14:05:00.030Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbjg7ket_dle8t1",
+        "type": "Phone Call",
+        "content": "[Lunch & Learn Follow-Up · Follow-Up Call] No answer",
+        "createdAt": "2025-06-05T14:05:00.053Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbs0uoe4_odtrqc",
+        "type": "Text",
+        "content": "[Lunch & Learn Follow-Up · Check-In Text] Text sent",
+        "createdAt": "2025-06-11T14:05:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbtgaj37_rh6tlt",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-06-12T14:05:00.067Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbuwhdxn_d78i4d",
+        "type": "Note",
+        "content": "Referred Sofia Peebles.",
+        "createdAt": "2025-06-13T14:26:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mc0lhsdy_w3dj96",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-17T14:05:00.022Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mc964wdl_8k6d8v",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-06-23T14:05:00.009Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcp3y1s9_dp7nlc",
+        "type": "Note",
+        "content": "Referred Harper Goforth (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-07-04T17:48:00.009Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdd6gr1s_oc6mjs",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-21T14:05:00.016Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdx4rt1a_q2aqmt",
+        "type": "Note",
+        "content": "Referred Bennett Nifong.",
+        "createdAt": "2025-08-04T13:13:00.094Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_me1emn4j_c0l74v",
+        "type": "Note",
+        "content": "Referred Rafael Kornegay.",
+        "createdAt": "2025-08-07T13:00:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_me30545l_vjfbxn",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Morrisville) and spoke with Paul Satterfield. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-08-08T15:50:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mek1ob1r_ziyokx",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Referral received",
+        "createdAt": "2025-08-20T14:05:00.015Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_melh45rd_rmqapx",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-08-21T14:05:00.073Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mf4gmn1i_xh57y8",
+        "type": "Note",
+        "content": "Referred Bennett Yarborough.",
+        "createdAt": "2025-09-03T20:59:00.006Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mflby2dl_amcaha",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-09-15T16:20:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mgf7dcey_fmh6ol",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-10-06T14:05:00.058Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhcdi10o_40dggk",
+        "type": "Note",
+        "content": "Referred Leah Marlowe (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-10-29T19:13:00.072Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mi8zroua_2ggfgp",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-11-21T15:05:00.034Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mi9c3d1r_2xmj1k",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Paul Satterfield. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-11-21T20:50:00.012Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mida38ul_o4g00f",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-11-24T15:05:00.045Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_migdq0r1_s6al5v",
+        "type": "Note",
+        "content": "Referred Hazel Nifong.",
+        "createdAt": "2025-11-26T19:10:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mikdi7dq_g391lw",
+        "type": "Note",
+        "content": "Referred Wade Westmoreland.",
+        "createdAt": "2025-11-29T14:15:00.062Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mk70cfi5_zrsdnn",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Meeting scheduled",
+        "createdAt": "2026-01-09T15:05:00.029Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkbanzif_342wbh",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-01-12T15:05:00.039Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkcq3u79_sfg0e0",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-01-13T15:05:00.069Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkln2mdq_xoy8a5",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-01-19T20:50:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mkmq6stx_1z2o1y",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Interested",
+        "createdAt": "2026-01-20T15:05:00.021Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkx2lfpo_px9yfr",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-01-27T20:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ml6qcq5x_mj3jz5",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Referral received",
+        "createdAt": "2026-02-03T15:05:00.021Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ml85skud_y4q8ye",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-02-04T15:05:00.037Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mlgqfoub_v5h96b",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2026-02-10T15:05:00.035Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mlpbm39r_hy1506",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Paul Satterfield. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-02-16T15:20:00.010Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mltkv2dq_f5f3sl",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Paul Satterfield. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-02-19T14:50:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mm9bs0lz_uo30us",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Chapel Hill) and spoke with Paul Satterfield. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-03-02T15:20:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmdl0zpm_s2tduz",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Paul Satterfield. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-03-05T14:50:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmj96j3j_vyucev",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Referral received",
+        "createdAt": "2026-03-09T14:05:00.079Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmp8zayy_vckxzf",
+        "type": "Note",
+        "content": "Referred Nora Kornegay.",
+        "createdAt": "2026-03-13T18:46:00.010Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mnq4e321_ilh81z",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-04-08T14:05:00.025Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mnrjtxq1_7n0vkf",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-04-09T14:05:00.025Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mnxdcdi7_ti48qm",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-04-13T15:50:00.023Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mnyubizg_d2wqoa",
+        "type": "Note",
+        "content": "Referred Felix Rascoe.",
+        "createdAt": "2026-04-14T16:33:00.124Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mpmpiz2x_i6lyb1",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-05-26T14:05:00.057Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpmtckr3_3i2xf1",
+        "type": "Note",
+        "content": "Referred Shane Gaskins (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-05-26T15:52:00.015Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqgtiw60_35sra3",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Chapel Hill) and spoke with Paul Satterfield. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-06-16T15:50:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mqkzk4pp_nycktf",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-06-19T13:50:00.138Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqp85ydy_rabdzv",
+        "type": "Note",
+        "content": "Referred Lydia Clodfelter.",
+        "createdAt": "2026-06-22T13:02:00.022Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mr2ihltc_9bkeaq",
+        "type": "Note",
+        "content": "Referred Noemi Isley (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-07-01T20:12:00.048Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrf0cb3b_6qt45a",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-07-10T14:05:00.071Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrjanv2l_z5czab",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-07-13T14:05:00.045Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrpcqxya_uxb0ga",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Paul Satterfield. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-17T19:50:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mtblh730_do03of",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-08-27T14:05:00.060Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mv5bqdsx_afmelp",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-10-12T14:05:00.129Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mv6r68fo_tq51lr",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-10-13T14:05:00.084Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mwmak7qs_jcoemf",
+        "type": "Note",
+        "content": "Referred Ingrid Eubanks.",
+        "createdAt": "2026-11-18T15:44:00.052Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwtd9gba_88koru",
+        "type": "Note",
+        "content": "Referred Silas Vick.",
+        "createdAt": "2026-11-23T14:34:00.022Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Lunch & Learn",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.147Z",
+    "updatedAt": "2026-11-23T14:34:00.022Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-10-13T14:05:00.084Z"
+  },
+  {
+    "id": "r_mbat8v8z_4l9rtv",
+    "name": "Tasha Durham-Ray",
+    "agency": "Eno River Demo Realty",
+    "phone": "555-016-2582",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "tasha.durham-ray@enoriverdemorealty.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0gl_pwct12",
+        "type": "Text",
+        "content": "[Personal Connection — Relationship Building · Nice to Meet You Text] Text sent",
+        "createdAt": "2025-06-02T14:05:00.117Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbjg7kf2_3rhqtz",
+        "type": "Note",
+        "content": "[Personal Connection — Relationship Building · Connect on Social Media] Asked for Seller's Solutions info",
+        "createdAt": "2025-06-05T14:05:00.062Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbkvnf22_mpa02e",
+        "type": "Voicemail",
+        "content": "[Personal Connection — Relationship Building · Send Seller's Solutions info] Left voicemail",
+        "createdAt": "2025-06-06T14:05:00.026Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbz61xr7_2f8cbq",
+        "type": "Text",
+        "content": "[Personal Connection — Relationship Building · Coffee or Lunch Invite] Interested",
+        "createdAt": "2025-06-16T14:05:00.067Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcj67v2h_ub7ax9",
+        "type": "Email",
+        "content": "[Personal Connection — Relationship Building · Soft Follow-Up Email] Email sent",
+        "createdAt": "2025-06-30T14:05:00.041Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcm13ke9_ltrrel",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-07-02T14:05:00.033Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_meh6slqb_5en1t0",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-08-18T14:05:00.035Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mg9hlxpy_p02fsd",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-10-02T14:05:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mg9lcytv_p6tvwy",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Tasha Durham-Ray. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-10-02T15:50:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgax1sdz_6l4lpf",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-10-03T14:05:00.023Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgf7dcft_lwea0f",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-10-06T14:05:00.089Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mggmt73j_rk8oz7",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-10-07T14:05:00.079Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgl9gfc9_iclt8k",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Morrisville) and spoke with Tasha Durham-Ray. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-10-10T19:50:00.028Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgqmw5rb_7m0xjz",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2025-10-14T14:05:00.071Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhan231y_1kygfa",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-10-28T14:05:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhexdn4c_cjnclr",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-10-31T14:05:00.108Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj7ac4w6_updkog",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2025-12-15T15:05:00.102Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mkzl5gve_gsqk38",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Referral received",
+        "createdAt": "2026-01-29T15:05:00.074Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_ml5awvln_427dx6",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-02-02T15:05:00.155Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mlfazu63_85f2i4",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2026-02-09T15:05:00.027Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmfdbt3k_9hjapz",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Tasha Durham-Ray. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-03-06T20:50:00.049Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmj96j4b_nfhknf",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-03-09T14:05:00.107Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mnq4e3bg_jafnw8",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-04-08T14:05:00.364Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mnrjtxqq_2nj8lb",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-04-09T14:05:00.050Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mp4h4kmt_tokfjp",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Tasha Durham-Ray. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-13T19:50:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpmpiz68_5zgebx",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2026-05-26T14:05:00.176Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mrf0cb3z_tnxu11",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-07-10T14:05:00.095Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mrjanv4s_369sl9",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-07-13T14:05:00.124Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mtblh73z_gqp4lb",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-08-27T14:05:00.095Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv5bqdv3_dtq7cq",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-10-12T14:05:00.207Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv6r68h5_d63yra",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-10-13T14:05:00.137Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv86m33o_86ym2q",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-10-14T14:05:00.084Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mvi6p1ru_0r0a1w",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2026-10-21T14:05:00.090Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mvzhvgmm_daebep",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Tasha Durham-Ray. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-11-02T16:50:00.020Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mw2904us_tdrotw",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Meeting scheduled",
+        "createdAt": "2026-11-04T15:05:00.052Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mw3ofzph_ttlmor",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-11-05T15:05:00.293Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv84g69o_on9045",
+        "type": "Note",
+        "content": "Referred Zara Albright (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-14T13:04:25.020Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Networking / event",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.179Z",
+    "updatedAt": "2026-10-14T13:04:25.020Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-05T15:05:00.293Z"
+  },
+  {
+    "id": "r_mbat8v94_2d2x5i",
+    "name": "Dale Lanier",
+    "agency": "Hillside Example Partners",
+    "phone": "555-019-1618",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "dale.lanier@hillsideexamplepartners.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2027-01-07T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbglbv1m_ua1cz5",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Answered — we talked",
+        "createdAt": "2025-06-03T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbkvnf1k_rflni3",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Follow-Up Phone Call] Answered — we talked",
+        "createdAt": "2025-06-06T14:05:00.008Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbtgaj27_trj4wl",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Answered — we talked",
+        "createdAt": "2025-06-12T14:05:00.031Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcevd0lm_d5lfgf",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Dale Lanier. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-06-27T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcm13kdu_sw7gcy",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Relationship Follow-Up] Text sent",
+        "createdAt": "2025-07-02T14:05:00.018Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcxeq809_wk4o4c",
+        "type": "Note",
+        "content": "Referred Sadie Pruitt.",
+        "createdAt": "2025-07-10T13:12:00.009Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcyw28dn_hkhsta",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-07-11T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_md36dsdp_s8xecm",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-07-14T14:05:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me76pn2e_qmreab",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-08-11T14:05:00.038Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mffhd1ro_7690gs",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-09-11T14:05:00.084Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfl74ges_nbr7el",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-15T14:05:00.052Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfmm8qdm_v0u5xr",
+        "type": "Note",
+        "content": "Referred Owen Lassiter.",
+        "createdAt": "2025-09-16T13:56:00.010Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhdhxsdr_8vikuu",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2025-10-30T14:05:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mj7ac4tx_7x1fed",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-12-15T15:05:00.021Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mj8przjc_bhxaps",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-12-16T15:05:00.072Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_ml10lbja_zcyaxw",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-01-30T15:05:00.070Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mlqr0nmz_06ocx0",
+        "type": "Note",
+        "content": "Referred Lydia Medlin (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-02-17T15:19:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmt99hsw_v5ynas",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-03-16T14:05:00.128Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmuopcfo_grzyjt",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-03-17T14:05:00.084Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mn3c4rhk_irczex",
+        "type": "Note",
+        "content": "Referred Mateo Edgerton.",
+        "createdAt": "2026-03-23T15:23:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_moki6ddd_g4f1g4",
+        "type": "Note",
+        "content": "Referred Wade Rascoe (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-04-29T20:24:00.049Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_momzioek_pcfx7q",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-05-01T14:05:00.044Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mpejcp9a_3pr366",
+        "type": "Note",
+        "content": "Referred Olga Sechrest (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-05-20T20:50:00.286Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mppreqgg_u06uod",
+        "type": "Note",
+        "content": "Referred Dev Upchurch (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-05-28T17:21:00.016Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mq9ncwv6_6x084w",
+        "type": "Note",
+        "content": "Referred Nora Isley (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-06-11T15:23:00.066Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqfac0dz_rjf142",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-06-15T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqgprv3t_nlqfhk",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Referral received",
+        "createdAt": "2026-06-16T14:05:00.089Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqi57ppz_9i2woi",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-06-17T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqpaez2s_zsdeks",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2026-06-22T14:05:00.052Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrb2k582_mswoaa",
+        "type": "Note",
+        "content": "Referred June Clodfelter (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-07-07T19:56:00.242Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrdobwu1_xj7j3e",
+        "type": "Note",
+        "content": "Referred Jonah Rhyne.",
+        "createdAt": "2026-07-09T15:41:00.025Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrtaqtq3_ca6gia",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-07-20T14:05:00.027Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mt05yds7_y1edmc",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-08-19T14:05:00.103Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mt1le8em_hwdk94",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-08-20T14:05:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mt78wmeb_f0ncpd",
+        "type": "Note",
+        "content": "Referred Felix Keziah (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-08-24T13:02:00.035Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtbp886d_xtjp90",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Dale Lanier. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-27T15:50:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtj304ml_mzq3m9",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Dale Lanier. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-09-01T19:50:00.013Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_muvbnf38_eeujhh",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-10-05T14:05:00.068Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mvl642ol_pn3wkf",
+        "type": "Note",
+        "content": "Referred Ruby Honeycutt.",
+        "createdAt": "2026-10-23T16:12:00.021Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mwjcn77g_aere0s",
+        "type": "Note",
+        "content": "Referred Shane Keziah (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-16T14:19:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwny04sa_dwvm53",
+        "type": "Note",
+        "content": "Referred Shane Lowder (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-19T19:28:00.058Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwp41rio_x1etqg",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-11-20T15:05:00.048Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwtedbj0_7sq3e6",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-11-23T15:05:00.060Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mv2fc3vv_n3cwf1",
+        "type": "Note",
+        "content": "Referred Grant Ellison (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-10T13:22:34.027Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Yard sign",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.184Z",
+    "updatedAt": "2026-10-10T13:22:34.027Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-23T15:05:00.060Z"
+  },
+  {
+    "id": "r_mbat8v97_0ahgls",
+    "name": "Renee Whitley",
+    "agency": "Hillside Example Partners",
+    "phone": "555-016-7848",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "renee.whitley@hillsideexamplepartners.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-11-26T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbglbv2h_bwsqn4",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] No answer",
+        "createdAt": "2025-06-03T14:05:00.041Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbi0rpqj_b0k0oo",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Personalized Text Message] Text sent",
+        "createdAt": "2025-06-04T14:05:00.043Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbqlets6_puop7g",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Follow-Up Phone Call] No answer",
+        "createdAt": "2025-06-10T14:05:00.102Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mc0lhse6_bvx285",
+        "type": "Email",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Email sent",
+        "createdAt": "2025-06-17T14:05:00.030Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mccc39nm_m8qsy2",
+        "type": "Note",
+        "content": "Referred Corbin Edgerton.",
+        "createdAt": "2025-06-25T19:15:00.130Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcj67v25_60n577",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-30T14:05:00.029Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcngjf22_pbz41n",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-07-03T14:05:00.026Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdn9xvuu_61lkjt",
+        "type": "Note",
+        "content": "Referred Yara Dellinger (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-07-28T15:40:00.006Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mdolzkfw_uy17cz",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-29T14:05:00.092Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mevh74ec_jg3wi3",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-08-28T14:05:00.036Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mewwmz3t_e6gkkp",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-08-29T14:05:00.089Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mf16yj29_d1sqk1",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-09-01T14:05:00.033Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mf2medpr_nze86w",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-09-02T14:05:00.015Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfcmhcdt_xamxzn",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2025-09-09T14:05:00.017Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfwmn9q6_qx8q0s",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-09-23T14:05:00.030Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfy234dx_uia8oa",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-24T14:05:00.021Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mht9xbko_yfixsj",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-11-10T15:05:00.120Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_min8o71l_4f6xtt",
+        "type": "Note",
+        "content": "Referred Callum Yarborough (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-12-01T14:23:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mjn06i68_nd5xt3",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-12-26T15:05:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mjrai25w_spkcx4",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-12-29T15:05:00.020Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkbfgb7d_gth1gw",
+        "type": "Note",
+        "content": "Referred Esme Varner.",
+        "createdAt": "2026-01-12T17:19:00.025Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mljlbe63_8mkac7",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-02-12T15:05:00.027Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mnd9ff3n_jlozww",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-03-30T14:05:00.083Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mng4b4f8_hntma2",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-04-01T14:05:00.068Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpba05q2_24m02h",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-05-18T14:05:00.026Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpbmajn2_gxg7ru",
+        "type": "Note",
+        "content": "Referred Grant Rhyne.",
+        "createdAt": "2026-05-18T19:49:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mpvfuk7f_7aygeq",
+        "type": "Note",
+        "content": "Referred Grant Honeycutt.",
+        "createdAt": "2026-06-01T16:44:00.075Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mpvos28g_4tooon",
+        "type": "Note",
+        "content": "Referred Owen Rhyne.",
+        "createdAt": "2026-06-01T20:54:00.016Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mraq0r2z_p2qxov",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Referral received",
+        "createdAt": "2026-07-07T14:05:00.059Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrc5glut_jco76m",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-07-08T14:05:00.197Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrjanv40_px9e06",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2026-07-13T14:05:00.096Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mryyxnem_bklhbk",
+        "type": "Note",
+        "content": "Referred Hugo Clodfelter (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-07-24T13:21:00.094Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_msnazpse_44gbuo",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-08-10T14:05:00.110Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mtvln4ec_mm29oz",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-09-10T14:05:00.036Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mtx12z2i_hhb7w5",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-09-11T14:05:00.042Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mvpbwb2h_yiu6q5",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Meeting scheduled",
+        "createdAt": "2026-10-26T14:05:00.041Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mvs6s0fx_0jq1cw",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-10-28T14:05:00.093Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mvtm7v3c_yenkiv",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-10-29T14:05:00.072Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mw3ofzns_vvz439",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2026-11-05T15:05:00.232Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mwnolwv9_x5lxp0",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Meeting scheduled",
+        "createdAt": "2026-11-19T15:05:00.069Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mwp41rjd_e213in",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Referral received",
+        "createdAt": "2026-11-20T15:05:00.073Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mwtedbka_c4l0my",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-11-23T15:05:00.106Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mww6ypvk_o7czjb",
+        "type": "Note",
+        "content": "Referred Grant Kornegay.",
+        "createdAt": "2026-11-25T14:01:00.032Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.187Z",
+    "updatedAt": "2026-11-25T14:01:00.032Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-23T15:05:00.106Z"
+  },
+  {
+    "id": "r_mbat8v9b_ay5q7u",
+    "name": "Grant Ashworth",
+    "agency": "Bull City Example Realty",
+    "phone": "555-017-5910",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "grant.ashworth@bullcityexamplerealty.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-12-21T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0g5_4r6ioo",
+        "type": "Text",
+        "content": "[Office Drop-In Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-02T14:05:00.101Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbjg7kfq_rtzdgn",
+        "type": "Email",
+        "content": "[Office Drop-In Follow-Up · Seller’s Solutions Email] Email sent",
+        "createdAt": "2025-06-05T14:05:00.086Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbs0uof0_8myu70",
+        "type": "Phone Call",
+        "content": "[Office Drop-In Follow-Up · Follow-Up Call] Meeting scheduled",
+        "createdAt": "2025-06-11T14:05:00.060Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbtgaj3x_y86ms7",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-06-12T14:05:00.093Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbuvqdpt_xs2v09",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-13T14:05:00.017Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mc4vphhk_0dhzyp",
+        "type": "Note",
+        "content": "Referred Nora Nifong (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-06-20T14:02:00.008Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mc964wdt_cqdf9p",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-23T14:05:00.017Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcdggges_vwgxwg",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-06-26T14:05:00.052Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcozwqav_40k0f1",
+        "type": "Note",
+        "content": "Referred June Overby.",
+        "createdAt": "2025-07-04T15:55:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdg1cgdu_te5pfe",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-23T14:05:00.018Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_me1ht3ht_qf9l6h",
+        "type": "Note",
+        "content": "Referred Lena Zeller.",
+        "createdAt": "2025-08-07T14:29:00.017Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_memwk0e8_vn6exs",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-08-22T14:05:00.032Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mer6vkeg_cg370i",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-08-25T14:05:00.040Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mfb4ywj0_eiskif",
+        "type": "Note",
+        "content": "Referred Sadie Goforth.",
+        "createdAt": "2025-09-08T13:07:00.012Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfoebtxr_fezpcx",
+        "type": "In Person",
+        "content": "Stopped in at Bull City Example Realty (Morrisville) and spoke with Grant Ashworth. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-09-17T19:50:00.013Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgjhowe8_q81igs",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-10-09T14:05:00.032Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mida38va_kwdh22",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-11-24T15:05:00.070Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_miepj3ju_9z14tf",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-11-25T15:05:00.090Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mk1kde0e_i0xndl",
+        "type": "Note",
+        "content": "Referred Daphne Westmoreland (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-01-05T19:39:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mk1mwp1n_yhmph1",
+        "type": "In Person",
+        "content": "Stopped in at Bull City Example Realty (Chapel Hill) and spoke with Grant Ashworth. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-01-05T20:50:00.007Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mk70cfl6_n64yh8",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-01-09T15:05:00.138Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mkcvtlkd_8gc76g",
+        "type": "Note",
+        "content": "Referred Esme Ellison (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-01-13T17:45:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mlpnq1r3_rvglee",
+        "type": "Note",
+        "content": "Referred Esme Westmoreland.",
+        "createdAt": "2026-02-16T20:59:00.063Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mlzb5ri4_9264z5",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-02-23T15:05:00.028Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mm261gu6_3ornk4",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-02-25T15:05:00.030Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mn6e33k5_v6hmu9",
+        "type": "Note",
+        "content": "Referred Iris Satterfield (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-03-25T18:41:00.101Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mnx9lce9_upc0l7",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2026-04-13T14:05:00.033Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_moss4yr2_k49vvb",
+        "type": "Note",
+        "content": "Referred Hugo Rascoe.",
+        "createdAt": "2026-05-05T15:25:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mppkeoef_ydbdo8",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-05-28T14:05:00.039Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpqzuj37_slr8y6",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-05-29T14:05:00.067Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpva632n_1by2js",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-06-01T14:05:00.047Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mq58ogoi_8y7qti",
+        "type": "Note",
+        "content": "Referred Harper Ormond.",
+        "createdAt": "2026-06-08T13:21:00.018Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mq5a91wq_nh9olp",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Answered — we talked",
+        "createdAt": "2026-06-08T14:05:00.266Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqpaez6y_qm1v5j",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2026-06-22T14:05:00.202Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqqputrc_p1aztt",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-06-23T14:05:00.072Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mr6u7bdl_kv79pc",
+        "type": "Note",
+        "content": "Referred Shane Pegram.",
+        "createdAt": "2026-07-04T20:51:00.057Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrnly51z_fpmjrc",
+        "type": "Note",
+        "content": "Referred Ruby Kendrick.",
+        "createdAt": "2026-07-16T14:32:00.023Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_ms3b97zm_hbvh45",
+        "type": "Note",
+        "content": "Referred Sofia Kornegay (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-07-27T14:17:00.082Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_msj0o5rq_w3zioa",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-08-07T14:05:00.086Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mu1f5k8u_e1vlyb",
+        "type": "In Person",
+        "content": "Stopped in at Bull City Example Realty (Durham) and spoke with Grant Ashworth. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-09-14T15:50:00.107Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mubbhhsy_kvogzc",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-09-21T14:05:00.130Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mucqxcfz_u1faip",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-09-22T14:05:00.095Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_muppn1j4_z5d9u3",
+        "type": "In Person",
+        "content": "Stopped in at Bull City Example Realty (Durham) and spoke with Grant Ashworth. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-10-01T15:50:00.054Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_muvb1k17_b0pqqv",
+        "type": "Note",
+        "content": "Referred Callum Marlowe (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-05T13:48:00.043Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mvr75uzs_psipxr",
+        "type": "Note",
+        "content": "Referred Wade Edgerton (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-27T21:28:00.040Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mw53vu7j_pzap1x",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-11-06T15:05:00.079Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mwgo5oz9_dujyo2",
+        "type": "Note",
+        "content": "Referred Grant Lassiter (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-14T17:18:00.117Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwjdr2fv_0zxh5a",
+        "type": "In Person",
+        "content": "Stopped in at Bull City Example Realty (Durham) and spoke with Grant Ashworth. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-11-16T14:50:00.082Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Office visit",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.191Z",
+    "updatedAt": "2026-11-16T14:50:00.091Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-16T14:50:00.082Z"
+  },
+  {
+    "id": "r_mbat8v9f_x8lr9a",
+    "name": "Lacey Ormond",
+    "agency": "Ninth Street Sample Homes",
+    "phone": "555-016-7829",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "lacey.ormond@ninthstreetsamplehomes.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0eb_9tf5jh",
+        "type": "Text",
+        "content": "[Personal Connection — Relationship Building · Nice to Meet You Text] Text sent",
+        "createdAt": "2025-06-02T14:05:00.035Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbi0rppy_rejvod",
+        "type": "Note",
+        "content": "[Personal Connection — Relationship Building · Connect on Social Media] Interested",
+        "createdAt": "2025-06-04T14:05:00.022Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbz61xq5_eqpqvq",
+        "type": "Text",
+        "content": "[Personal Connection — Relationship Building · Coffee or Lunch Invite] Text sent",
+        "createdAt": "2025-06-16T14:05:00.029Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcj67v1s_qiemlq",
+        "type": "Email",
+        "content": "[Personal Connection — Relationship Building · Soft Follow-Up Email] Interested",
+        "createdAt": "2025-06-30T14:05:00.016Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcklnppn_o6f7h4",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-07-01T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mct6u45m_ogqqcc",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Lacey Ormond. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-07-07T14:20:00.008Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mecwh1pm_hhicor",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2025-08-15T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfcyt0lu_ncoy9a",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Morrisville) and spoke with Lacey Ormond. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-09-09T19:50:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg57adrj_9bvmr5",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-09-29T14:05:00.079Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mg6mq8dn_329nrf",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Not interested",
+        "createdAt": "2025-09-30T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mg9h2n9p_dhsnlr",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Morrisville) and spoke with Lacey Ormond. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-10-02T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhyz5fqm_joab23",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Lacey Ormond. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-11-14T14:50:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mosoqsmd_zdn0nj",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Chapel Hill) and spoke with Lacey Ormond. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-05-05T13:50:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpmozomd_4xpctd",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Lacey Ormond. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-26T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mqpay9iy_wc9ez7",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Lacey Ormond. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-06-22T14:20:00.025Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ms3o81is_ogdv4a",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Lacey Ormond. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-27T20:20:00.026Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mt1kuy07_mbvk0z",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Chapel Hill) and spoke with Lacey Ormond. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-20T13:50:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_muy4s1jy_oow0b6",
+        "type": "Note",
+        "content": "Referred Brooks Honeycutt (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-07T13:15:57.022Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Networking / event",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.195Z",
+    "updatedAt": "2026-10-07T13:15:57.022Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-08-20T13:50:00.046Z"
+  },
+  {
+    "id": "r_mbat8v9i_crrvad",
+    "name": "Marco Varner",
+    "agency": "Triangle Placeholder Group",
+    "phone": "555-017-1679",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "marco.varner@triangleplaceholdergroup.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0er_yge954",
+        "type": "Voicemail",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Left voicemail",
+        "createdAt": "2025-06-02T14:05:00.051Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbglbv39_5zjz6z",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Personalized Text Message] Interested",
+        "createdAt": "2025-06-03T14:05:00.069Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbi0rpqc_5d1mp5",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Send Seller's Solutions info] No answer",
+        "createdAt": "2025-06-04T14:05:00.036Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbjg7ken_tvlodd",
+        "type": "Email",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Email sent",
+        "createdAt": "2025-06-05T14:05:00.047Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcc10lpq_4oxzd7",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Relationship Follow-Up] Interested",
+        "createdAt": "2025-06-25T14:05:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdiw85rn_syf1x1",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Relationship Check-In] Interested",
+        "createdAt": "2025-07-25T14:05:00.083Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mer6vkdp_lohga3",
+        "type": "Voicemail",
+        "content": "[Yard Sign Realtor Outreach · Long-Term Relationship Development] Left voicemail",
+        "createdAt": "2025-08-25T14:05:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mesmbf1u_l3figd",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-08-26T14:05:00.018Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_meu1r9qb_4nl7p5",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Referral received",
+        "createdAt": "2025-08-27T14:05:00.035Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mevh74e4_nxig3w",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-08-28T14:05:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mf16yj2k_4vs6mi",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-09-01T14:05:00.044Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg57adt2_3m9x62",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-09-29T14:05:00.134Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhc2hxq0_m8fsco",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-10-29T14:05:00.024Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhdhxsfr_6gd4r5",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-10-30T14:05:00.087Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mj8przk6_if3laj",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2025-12-16T15:05:00.102Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ml10lbjz_79wnbm",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-01-30T15:05:00.095Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ml5awvjx_kxfqxh",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-02-02T15:05:00.093Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmxjl1q3_9k1bd5",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-03-19T14:05:00.027Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mor9u8ec_9oqrm9",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Referral received",
+        "createdAt": "2026-05-04T14:05:00.036Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mou4pxq8_2hjpej",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-05-06T14:05:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mp2pd1rt_sf3raa",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2026-05-12T14:05:00.089Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mq5a91ub_q5b1l9",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-06-08T14:05:00.179Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrc5glw3_rbm57a",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-07-08T14:05:00.243Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrdkwget_lxg78m",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2026-07-09T14:05:00.053Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrf0cb2t_6jxnca",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-07-10T14:05:00.053Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mrjanv3e_ap6ib8",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Not interested",
+        "createdAt": "2026-07-13T14:05:00.074Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.198Z",
+    "updatedAt": "2026-07-13T14:05:00.088Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-07-13T14:05:00.074Z"
+  },
+  {
+    "id": "r_mbat8v9m_quawm1",
+    "name": "Brenda Harrelson",
+    "agency": "Hillside Example Partners",
+    "phone": "555-017-8440",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "brenda.harrelson@hillsideexamplepartners.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0fk_ofd2le",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Meeting scheduled",
+        "createdAt": "2025-06-02T14:05:00.080Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbi0rpr8_9gy59l",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-06-04T14:05:00.068Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbjg7kff_hs2vt1",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-05T14:05:00.075Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbtgaj47_kqenbx",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Answered — we talked",
+        "createdAt": "2025-06-12T14:05:00.103Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcdgggeh_ybbrud",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-06-26T14:05:00.041Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcevd0ll_jqj9zq",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Brenda Harrelson. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-06-27T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcevwb22_4ak5dd",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-06-27T14:05:00.026Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mct6u45n_3sx616",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Brenda Harrelson. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-07-07T14:20:00.010Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mdyptk5m_oovnt2",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Brenda Harrelson. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-08-05T15:50:00.007Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me76pn7g_tu3csx",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-08-11T14:05:00.220Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_meyd44aw_6wjlaq",
+        "type": "Note",
+        "content": "Referred Reid Isley (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-08-30T14:34:00.008Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mf2medq8_qv9dzn",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-09-02T14:05:00.032Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mf6wpxq7_3ak5pi",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2025-09-05T14:05:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mfidcm89_rpx3ae",
+        "type": "Note",
+        "content": "Referred Declan Lassiter (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-09-13T14:36:00.009Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg82631w_vxxjsq",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Referral received",
+        "createdAt": "2025-10-01T14:05:00.020Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgf6jrmb_73vdg9",
+        "type": "Note",
+        "content": "Referred Shane Sechrest (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-10-06T13:42:00.083Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhaovo6h_f3962i",
+        "type": "Note",
+        "content": "Referred Olga Gurganus.",
+        "createdAt": "2025-10-28T14:56:00.041Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhexdn4n_txmirg",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-10-31T14:05:00.119Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhj9ucu6_pciaw9",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-11-03T15:05:00.030Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_miq8sxxt_causjg",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Hillsborough) and spoke with Brenda Harrelson. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-12-03T16:50:00.012Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mjbknou5_pxb42j",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-12-18T15:05:00.029Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mjmy7ruz_m3eg0a",
+        "type": "Note",
+        "content": "Referred Maeve Pruitt.",
+        "createdAt": "2025-12-26T14:10:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mk1gen4d_n8gyps",
+        "type": "Note",
+        "content": "Referred Iris Westmoreland.",
+        "createdAt": "2026-01-05T17:48:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ml5awvm4_08dmkr",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-02-02T15:05:00.172Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_ml6qcq6n_nvw3dy",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-02-03T15:05:00.047Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mm533m8d_o58a29",
+        "type": "Note",
+        "content": "Referred Felix Yarborough.",
+        "createdAt": "2026-02-27T16:06:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmkw35n1_6lq25d",
+        "type": "Note",
+        "content": "Referred Elias Pruitt (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-03-10T17:34:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmyz0we5_z646d3",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-03-20T14:05:00.029Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mntblgm0_1wa8xk",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Brenda Harrelson. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-04-10T19:50:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mor8l80d_cjwp5m",
+        "type": "Note",
+        "content": "Referred Nora Pruitt.",
+        "createdAt": "2026-05-04T13:30:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mor9u8fv_otcbom",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-05-04T14:05:00.091Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mospa32t_7sp6mh",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-05-05T14:05:00.053Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mq5lbpkd_5kces2",
+        "type": "Note",
+        "content": "Referred Mateo Lassiter.",
+        "createdAt": "2026-06-08T19:15:00.014Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqp8t3pt_mc2j9b",
+        "type": "Note",
+        "content": "Referred Callum Harrelson.",
+        "createdAt": "2026-06-22T13:20:00.017Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrj8u9y1_ui4a32",
+        "type": "Note",
+        "content": "Referred Lena Barefoot.",
+        "createdAt": "2026-07-13T13:14:00.025Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mtbp8864_5vjn25",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Brenda Harrelson. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-27T15:50:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtj304mb_xhuvzw",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Brenda Harrelson. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-09-01T19:50:00.013Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv9ydm05_171djl",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Hillsborough) and spoke with Brenda Harrelson. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-10-15T19:50:00.053Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mvjmdwgv_fmm6wt",
+        "type": "Note",
+        "content": "Referred Marcus Carraway (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-22T14:12:00.031Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.202Z",
+    "updatedAt": "2026-10-22T14:12:00.031Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-10-15T19:50:00.053Z"
+  },
+  {
+    "id": "r_mbat8v9q_m6tsvk",
+    "name": "Hollis Gaskins",
+    "agency": "Triangle Placeholder Group",
+    "phone": "555-016-2991",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "hollis.gaskins@triangleplaceholdergroup.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-12-27T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0dn_u4cwfa",
+        "type": "Text",
+        "content": "[Office Drop-In Follow-Up · Thank-You Text] Meeting scheduled",
+        "createdAt": "2025-06-02T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbglbv28_gfmnxy",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-06-03T14:05:00.032Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbi0rpps_ua6v7j",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-04T14:05:00.016Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbtgaj1m_ckc4pq",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2025-06-12T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcdgggdo_9vsr93",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-06-26T14:05:00.012Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcevwb1l_2tyesb",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Referral received",
+        "createdAt": "2025-06-27T14:05:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcj67v1l_fysqef",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-30T14:05:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcngjf1q_l6zkcs",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-07-03T14:05:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mdolzkem_g8q1vm",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-29T14:05:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mdx54nxl_1sc3h1",
+        "type": "Note",
+        "content": "Referred Dev Jernigan (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-08-04T13:23:00.009Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_me30545o_k58ao1",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Morrisville) and spoke with Hollis Gaskins. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-08-08T15:50:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mevgdjkb_vhb85h",
+        "type": "Note",
+        "content": "Referred Lydia Faucette.",
+        "createdAt": "2025-08-28T13:42:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mevh74dn_bkzksb",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-08-28T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mewwmz31_vu9apa",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Referral received",
+        "createdAt": "2025-08-29T14:05:00.061Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mf16yj1q_qzvjb8",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-09-01T14:05:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mf5ha31o_oxka13",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2025-09-04T14:05:00.012Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mflby2dp_j6rxel",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Hollis Gaskins. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-09-15T16:20:00.007Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg6mq8dy_n9j9x4",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-09-30T14:05:00.022Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhdhxsee_jlq4ey",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-10-30T14:05:00.038Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhexdn25_eq1m97",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-10-31T14:05:00.029Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mioogwoa_oqt3m0",
+        "type": "Note",
+        "content": "Referred Harper Mauney.",
+        "createdAt": "2025-12-02T14:33:00.010Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mj7ac4uc_2v4lz0",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2025-12-15T15:05:00.036Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mkzl5guk_6ng86o",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-01-29T15:05:00.044Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_ml10lbim_gnk4pf",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-01-30T15:05:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mlgwh0wj_sit3f3",
+        "type": "Note",
+        "content": "Referred Declan Carraway (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-02-10T17:54:00.019Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mlpbm39w_oobw85",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Hollis Gaskins. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-02-16T15:20:00.010Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mlv3hdfm_tef95x",
+        "type": "Note",
+        "content": "Referred Harper Satterfield (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-02-20T16:19:00.034Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mm9bs0ms_5mbm39",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Chapel Hill) and spoke with Hollis Gaskins. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-03-02T15:20:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmt99ht9_0dqss7",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-03-16T14:05:00.141Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mnkh9ubb_wso1hk",
+        "type": "Note",
+        "content": "Referred Tariq Carraway.",
+        "createdAt": "2026-04-04T15:19:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mnxdcdim_57cxak",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Hollis Gaskins. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-04-13T15:50:00.023Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_momzioe6_4lhc8l",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-05-01T14:05:00.030Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mor9u8dr_wqi2my",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-05-04T14:05:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mou2jhn0_gm16it",
+        "type": "Note",
+        "content": "Referred Felix Ledford.",
+        "createdAt": "2026-05-06T13:04:00.012Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_moyd06tq_ogv0d2",
+        "type": "Note",
+        "content": "Referred Rowan Westmoreland.",
+        "createdAt": "2026-05-09T13:08:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mp19bc62_ez2sb6",
+        "type": "Note",
+        "content": "Referred Daphne Joyner.",
+        "createdAt": "2026-05-11T13:48:00.218Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpr8hqrg_h2cisa",
+        "type": "Note",
+        "content": "Referred Tariq Jernigan (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-05-29T18:07:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mpv9ci8f_4xltma",
+        "type": "Note",
+        "content": "Referred Mei Eubanks.",
+        "createdAt": "2026-06-01T13:42:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqjknke7_sfkm4m",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-06-18T14:05:00.031Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqkzk4pv_zo2rhw",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Hollis Gaskins. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-06-19T13:50:00.138Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrpcqxyl_gx3sfq",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Hollis Gaskins. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-17T19:50:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ms396mtr_6wxo8a",
+        "type": "Note",
+        "content": "Referred Yara Nifong.",
+        "createdAt": "2026-07-27T13:19:00.111Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msdawr31_tdsh7r",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-08-03T14:05:00.061Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mseqclqe_gkeh8a",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2026-08-04T14:05:00.038Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mseshrkn_3xmohn",
+        "type": "Note",
+        "content": "Referred Marcus Barefoot.",
+        "createdAt": "2026-08-04T15:05:00.119Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_msg5sgnl_6v3brb",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-08-05T14:05:00.369Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mshl8b2m_9ojl3x",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-08-06T14:05:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msrlb9q4_qgkm5a",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2026-08-13T14:05:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtblh723_o5wtpo",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2026-08-27T14:05:00.027Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mthb8lq6_0zzbg0",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2026-08-31T14:05:00.030Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtiqogip_cwlaaq",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-09-01T14:05:00.193Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtk64b26_1eaxdt",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-09-02T14:05:00.030Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtu679q7_e4209t",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2026-09-09T14:05:00.031Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_muflt1px_b2dh3t",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2026-09-24T14:05:00.021Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mulbkgik_jz6s9d",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-09-28T14:05:00.188Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_muppur9y_cispzw",
+        "type": "Note",
+        "content": "Referred Rafael Upchurch.",
+        "createdAt": "2026-10-01T15:56:00.022Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mw6jn9hu_uzfkri",
+        "type": "Note",
+        "content": "Referred Nora Westmoreland (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-07T15:14:00.018Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mwdoiy6b_6wlkxi",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-11-12T15:05:00.035Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwjccwul_7k2vp0",
+        "type": "Note",
+        "content": "Referred Yara Ledford (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-16T14:11:00.045Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwl6p16x_of9x7s",
+        "type": "Note",
+        "content": "Referred Lionel Sechrest (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-17T21:08:00.201Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Office visit",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.206Z",
+    "updatedAt": "2026-11-17T21:08:00.201Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-12T15:05:00.035Z"
+  },
+  {
+    "id": "r_mbat8v9t_ndhd1s",
+    "name": "Nadia Pegram",
+    "agency": "Hillside Example Partners",
+    "phone": "555-017-6866",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "nadia.pegram@hillsideexamplepartners.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-12-24T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0ey_6c6gua",
+        "type": "Email",
+        "content": "[Open House Follow-Up · Open House Follow-Up Email] Meeting scheduled",
+        "createdAt": "2025-06-02T14:05:00.058Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbglbv3h_uq7pyv",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-06-03T14:05:00.077Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbi0rpqz_cv9fup",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-04T14:05:00.059Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbs0uodv_61ebkl",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2025-06-11T14:05:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcc10lpy_7tl9c5",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-06-25T14:05:00.022Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mcdggge5_j1gi80",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-06-26T14:05:00.029Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_md7niyyx_79ju2t",
+        "type": "Note",
+        "content": "Referred Lydia Odom.",
+        "createdAt": "2025-07-17T17:16:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_md8w571r_j0dyfz",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-07-18T14:05:00.015Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mdd6gr25_7uh7ge",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2025-07-21T14:05:00.029Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_me1s7bpn_672d0h",
+        "type": "Note",
+        "content": "Referred Brooks Gaskins (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-08-07T19:20:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_meh4m5mx_19af84",
+        "type": "Note",
+        "content": "Referred Ivy Bynum (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-08-18T13:04:00.009Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_meh6slpr_32ok53",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-08-18T14:05:00.015Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfmu8suc_6n79s3",
+        "type": "Note",
+        "content": "Referred Andre Ingold.",
+        "createdAt": "2025-09-16T17:40:00.132Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfo205qs_ffi811",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Meeting completed",
+        "createdAt": "2025-09-17T14:05:00.052Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfphg0e0_zwx43n",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-09-18T14:05:00.024Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfqwvv1z_x7ywd0",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Referral received",
+        "createdAt": "2025-09-19T14:05:00.023Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfv77f1t_0osy3z",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-09-22T14:05:00.017Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfzhiz22_gq5eal",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-09-25T14:05:00.026Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mh0mz4fk_53npe7",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-10-21T14:05:00.080Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mi7kbu65_dnqfix",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Meeting completed",
+        "createdAt": "2025-11-20T15:05:00.029Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mida38u7_bojg0e",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-11-24T15:05:00.031Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkbanzhs_90lmvm",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-01-12T15:05:00.016Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm3lhblw_ldxxaj",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-02-26T15:05:00.164Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm50x69e_iljsgf",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-02-27T15:05:00.146Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm9b8q71_eqilaw",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Meeting scheduled",
+        "createdAt": "2026-03-02T15:05:00.061Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmaqoktx_pae5w0",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2026-03-03T15:05:00.021Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmc64fm0_61m3xd",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2026-03-04T15:05:00.168Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mmm428k8_jtd2ik",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2026-03-11T14:05:00.248Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mn6485ub_w03w2k",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2026-03-25T14:05:00.179Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mn7jo0e2_hxtf1w",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-03-26T14:05:00.026Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mp19x739_lvivm9",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-05-11T14:05:00.069Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mqi46f4g_3asrw8",
+        "type": "Note",
+        "content": "Referred Talia Durham-Ray.",
+        "createdAt": "2026-06-17T13:36:00.016Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mqtkqj2h_16p8rq",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-06-25T14:05:00.041Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mqv06e0a_ciyfke",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-06-26T14:05:00.394Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_msnazpss_t5r3zf",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-08-10T14:05:00.124Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mthamqol_ptpqh6",
+        "type": "Note",
+        "content": "Referred Felix Fogleman (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-08-31T13:48:00.021Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_muflt1ra_467262",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-09-24T14:05:00.070Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_muh18wed_fyvi6t",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-09-25T14:05:00.037Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mux60tks_2f565r",
+        "type": "Note",
+        "content": "Referred Willa Quinlan.",
+        "createdAt": "2026-10-06T21:03:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mw3qnpw9_wpmyda",
+        "type": "Note",
+        "content": "Referred Gavin Ellison (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-05T16:07:00.057Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mw9e7e6o_ziuvw7",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-11-09T15:05:00.048Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Open house",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.209Z",
+    "updatedAt": "2026-11-09T15:05:00.075Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-09T15:05:00.048Z"
+  },
+  {
+    "id": "r_mbat8v9w_q1yvl8",
+    "name": "Curtis Fogleman",
+    "agency": "Eno River Demo Realty",
+    "phone": "555-019-4057",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "curtis.fogleman@enoriverdemorealty.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0fy_kcph7q",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Answered — we talked",
+        "createdAt": "2025-06-02T14:05:00.094Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbqletsg_8crpgv",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Follow-Up Phone Call] No answer",
+        "createdAt": "2025-06-10T14:05:00.112Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbtfr8mb_thoq8a",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Curtis Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-06-12T13:50:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbz61xqu_x7afdm",
+        "type": "Email",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Email sent",
+        "createdAt": "2025-06-16T14:05:00.054Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mct6atq8_ie3erj",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Relationship Follow-Up] No answer",
+        "createdAt": "2025-07-07T14:05:00.032Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcyuci5p_d6c0tw",
+        "type": "Note",
+        "content": "Referred Dev Pruitt.",
+        "createdAt": "2025-07-11T13:17:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_md36dse5_4rvq4t",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-07-14T14:05:00.029Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_md7gpcdv_ezu5jw",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-07-17T14:05:00.019Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mdd701hn_a72dn3",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Curtis Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-07-21T14:20:00.009Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_me8m5hq8_0elap9",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-08-12T14:05:00.032Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mesrtgo9_pggsrm",
+        "type": "Note",
+        "content": "Referred Leah Eubanks.",
+        "createdAt": "2025-08-26T16:39:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mf2pxp1l_fsm573",
+        "type": "Note",
+        "content": "Referred Mei Pegram.",
+        "createdAt": "2025-09-02T15:44:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mffhd1to_vdmpzo",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-09-11T14:05:00.156Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mfgwswdw_0fgpkm",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-12T14:05:00.020Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mg9lcyts_xlyxao",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Curtis Fogleman. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-10-02T15:50:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgl9gfbs_8zxvtk",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Morrisville) and spoke with Curtis Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-10-10T19:50:00.028Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mh97m8e2_54afxb",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2025-10-27T14:05:00.026Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mix9m0u6_r26c8e",
+        "type": "Note",
+        "content": "Referred Mateo Overby.",
+        "createdAt": "2025-12-08T14:47:00.030Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mj1kkq5z_l6i26j",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-12-11T15:05:00.023Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj300kty_qaa7wj",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-12-12T15:05:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj7ac4vu_iyeyau",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-12-15T15:05:00.090Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj8przlt_ls7rt8",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-12-16T15:05:00.161Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mjipuy6u_fb5ye8",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Meeting scheduled",
+        "createdAt": "2025-12-23T15:05:00.054Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mjrai27d_xyf5cx",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2025-12-29T15:05:00.073Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmfdbt3d_9n1tfw",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Curtis Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-03-06T20:50:00.049Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mp4h4kmn_94hlv2",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Curtis Fogleman. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-13T19:50:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqidi2h8_t4dthz",
+        "type": "Note",
+        "content": "Referred Marcus Westmoreland.",
+        "createdAt": "2026-06-17T17:57:00.044Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_ms39omzo_obdpd8",
+        "type": "Note",
+        "content": "Referred Shane Eubanks.",
+        "createdAt": "2026-07-27T13:33:00.132Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msf5e0gy_7nhmuk",
+        "type": "Note",
+        "content": "Referred Harper Westmoreland.",
+        "createdAt": "2026-08-04T21:06:00.034Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msnko80l_f9ucrm",
+        "type": "Note",
+        "content": "Referred Rhett Lowder (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-08-10T18:36:00.021Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msxblyu0_nk2xvs",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Curtis Fogleman. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-17T14:20:00.012Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv59u80m_ebg8ey",
+        "type": "Note",
+        "content": "Referred Jonah Faucette.",
+        "createdAt": "2026-10-12T13:12:00.022Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mvzhvgma_k7bshe",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Curtis Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-11-02T16:50:00.020Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.212Z",
+    "updatedAt": "2026-11-02T16:50:00.034Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-02T16:50:00.020Z"
+  },
+  {
+    "id": "r_mbat8va1_346mpz",
+    "name": "Meredith Ormond",
+    "agency": "Triangle Placeholder Group",
+    "phone": "555-016-4936",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "meredith.ormond@triangleplaceholdergroup.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbglbv1t_0157rf",
+        "type": "Email",
+        "content": "[Lunch & Learn Follow-Up · Lunch & Learn Thank-You Email] Email sent",
+        "createdAt": "2025-06-03T14:05:00.017Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbkvnf1r_dh50pd",
+        "type": "Phone Call",
+        "content": "[Lunch & Learn Follow-Up · Follow-Up Call] Answered — we talked",
+        "createdAt": "2025-06-06T14:05:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbtgaj2q_351rvn",
+        "type": "Text",
+        "content": "[Lunch & Learn Follow-Up · Check-In Text] Text sent",
+        "createdAt": "2025-06-12T14:05:00.050Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbz61xpn_3p9dvc",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-06-16T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mc0lhsdm_wz2v0z",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2025-06-17T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mct5h8wh_qfh4r5",
+        "type": "Note",
+        "content": "Referred Lena Lanier.",
+        "createdAt": "2025-07-07T13:42:00.018Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me8n6sbb_6n3l75",
+        "type": "Note",
+        "content": "Referred Marcus Harrelson.",
+        "createdAt": "2025-08-12T14:34:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhaw60lv_bhxf5i",
+        "type": "Note",
+        "content": "Referred Hazel Mauney.",
+        "createdAt": "2025-10-28T18:20:00.019Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_middqf1y_00kxtl",
+        "type": "Note",
+        "content": "Referred June Ashworth.",
+        "createdAt": "2025-11-24T16:47:00.022Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mlazyk8s_hvj4tk",
+        "type": "Note",
+        "content": "Referred Callum Durham-Ray (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-02-06T14:45:00.028Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mlk0ynya_444s9o",
+        "type": "Note",
+        "content": "Referred Wade Fogleman.",
+        "createdAt": "2026-02-12T22:23:00.034Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mlpbm3a0_h5aig1",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Hillsborough) and spoke with Meredith Ormond. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-02-16T15:20:00.010Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm9bs0mz_4luge7",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Chapel Hill) and spoke with Meredith Ormond. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-03-02T15:20:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mq87rwzm_vcoizz",
+        "type": "Note",
+        "content": "Referred Esme Wooten.",
+        "createdAt": "2026-06-10T15:19:00.034Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqwjq4gr_h1zcv1",
+        "type": "Note",
+        "content": "Referred Bennett Quinlan.",
+        "createdAt": "2026-06-27T16:00:00.027Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mrpcqxz1_vj898z",
+        "type": "In Person",
+        "content": "Stopped in at Triangle Placeholder Group (Durham) and spoke with Meredith Ormond. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-17T19:50:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mu7epc0k_xam6y0",
+        "type": "Note",
+        "content": "Referred Keiko Kornegay.",
+        "createdAt": "2026-09-18T20:24:00.020Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_muv9negh_g0siq5",
+        "type": "Note",
+        "content": "Referred Marcus Jernigan.",
+        "createdAt": "2026-10-05T13:09:00.017Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mwqlrx4o_avdb3r",
+        "type": "Note",
+        "content": "Referred Yara Fennell.",
+        "createdAt": "2026-11-21T16:09:00.024Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Lunch & Learn",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.217Z",
+    "updatedAt": "2026-11-21T16:09:00.024Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-07-17T19:50:00.028Z"
+  },
+  {
+    "id": "r_mbat8va4_h8p9c7",
+    "name": "Javier Fogleman",
+    "agency": "Ninth Street Sample Homes",
+    "phone": "555-019-9339",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "javier.fogleman@ninthstreetsamplehomes.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0ek_z1bnpf",
+        "type": "Email",
+        "content": "[Open House Follow-Up · Open House Follow-Up Email] Email sent",
+        "createdAt": "2025-06-02T14:05:00.044Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbjg7keh_ywc3bc",
+        "type": "Text",
+        "content": "[Open House Follow-Up · Check-In Text] Text sent",
+        "createdAt": "2025-06-05T14:05:00.041Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbtgaj3g_ag7b90",
+        "type": "Voicemail",
+        "content": "[Open House Follow-Up · Follow-Up Call] Left voicemail",
+        "createdAt": "2025-06-12T14:05:00.076Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbz61xqe_hnj2zl",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-06-16T14:05:00.038Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mct6u45n_1u2dn7",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Javier Fogleman. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-07-07T14:20:00.008Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mdrgv9q0_40pss6",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-07-31T14:05:00.024Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfcyt0m7_aipkfa",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Morrisville) and spoke with Javier Fogleman. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-09-09T19:50:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfl74gfr_xk0mld",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-09-15T14:05:00.087Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mfmmkb1w_vmwlpl",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-16T14:05:00.020Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhexdn3f_nbnr0i",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-10-31T14:05:00.075Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhyz5fqt_whbyaf",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Javier Fogleman. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-11-14T14:50:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mj7ac4ut_p5f7gp",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2025-12-15T15:05:00.053Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mj8przkp_iygsom",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-12-16T15:05:00.121Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mja57u7u_o41dul",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-12-17T15:05:00.090Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mjn06i5w_3x7ks1",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2025-12-26T15:05:00.020Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mk70cfjf_pir58e",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2026-01-09T15:05:00.075Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mkbanzi4_g28gsh",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-01-12T15:05:00.028Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm3lhbjz_hufn49",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Meeting scheduled",
+        "createdAt": "2026-02-26T15:05:00.095Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mm50x68w_r2ir7x",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-02-27T15:05:00.128Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mosoqsmr_cuw7sb",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Chapel Hill) and spoke with Javier Fogleman. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-05-05T13:50:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpmozomm_lv0stn",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Javier Fogleman. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-26T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ms3o81j3_g5ohbh",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Javier Fogleman. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-27T20:20:00.026Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mv10gxt6_ysh447",
+        "type": "Note",
+        "content": "Referred Gavin Barefoot (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-10-09T13:38:39.018Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Open house",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.220Z",
+    "updatedAt": "2026-10-09T13:38:39.018Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-07-27T20:20:00.026Z"
+  },
+  {
+    "id": "r_mbat8va8_ktb93n",
+    "name": "Opal Gurganus",
+    "agency": "Eno River Demo Realty",
+    "phone": "555-017-5556",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "opal.gurganus@enoriverdemorealty.example",
+    "status": "Active Referral Partner",
+    "nextFollowUpAt": "2026-12-27T16:00:00.000Z",
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0ge_xkza3r",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Interested",
+        "createdAt": "2025-06-02T14:05:00.110Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbglbv3q_9vss2p",
+        "type": "Voicemail",
+        "content": "[Yard Sign Realtor Outreach · Send Seller's Solutions info] Left voicemail",
+        "createdAt": "2025-06-03T14:05:00.086Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbi0rprn_xdi1fb",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Interested",
+        "createdAt": "2025-06-04T14:05:00.083Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbi6rrhm_eh93cs",
+        "type": "Note",
+        "content": "Referred Harper Overby (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-06-04T16:53:00.010Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbtfr8ma_2jqeyi",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-06-12T13:50:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbtgaj4d_svr44m",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-12T14:05:00.109Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbz61xqo_hri63r",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-06-16T14:05:00.048Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_md36dseh_1kbmq1",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-14T14:05:00.041Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mdd701hl_wugakn",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-07-21T14:20:00.009Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mea1lcdx_q3ijrg",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Referral received",
+        "createdAt": "2025-08-13T14:05:00.021Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mebh171t_bkkr5c",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2025-08-14T14:05:00.017Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mecwh1pz_8q4ln4",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-08-15T14:05:00.023Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_meh6slq2_xba5q7",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-08-18T14:05:00.026Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mer6vkf1_koypp2",
+        "type": "Voicemail",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Left voicemail",
+        "createdAt": "2025-08-25T14:05:00.061Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mfb71hpr_26yo66",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-09-08T14:05:00.015Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mfcmhceh_d2j5rc",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-09-09T14:05:00.041Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mg9lcytp_qpsuf1",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Opal Gurganus. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-10-02T15:50:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgl9gfa6_p66sdg",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Morrisville) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-10-10T19:50:00.028Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mh4xaodw_9fbshv",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-10-24T14:05:00.020Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhjm611r_hbjk6n",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Opal Gurganus. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-11-03T20:50:00.013Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mi8xy3pq_hlen1p",
+        "type": "Note",
+        "content": "Referred Miles Mauney (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-11-21T14:14:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mixa966n_ttkel4",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2025-12-08T15:05:00.047Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_miypp0uh_2dmsxa",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Referral received",
+        "createdAt": "2025-12-09T15:05:00.041Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj054vid_i6t4jg",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-12-10T15:05:00.037Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mj8przli_7drbjt",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-12-16T15:05:00.150Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mkcq3u8w_obw2wr",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-01-13T15:05:00.128Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mkfj23hp_gnsyej",
+        "type": "Note",
+        "content": "Referred Marcus Beasley.",
+        "createdAt": "2026-01-15T14:11:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_ml17iszi_c0k9to",
+        "type": "Note",
+        "content": "Referred Brooks Fennell (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-01-30T18:19:00.030Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mlfnbidr_wh1hy4",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Opal Gurganus. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-02-09T20:50:00.010Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mljlbe7s_ovbdot",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Meeting completed",
+        "createdAt": "2026-02-12T15:05:00.088Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mll0r8v0_ds2co5",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-02-13T15:05:00.060Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmfdbt2y_qm8n96",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-03-06T20:50:00.049Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmt8z7fe_ha0dxi",
+        "type": "Note",
+        "content": "Referred Wade Hamby.",
+        "createdAt": "2026-03-16T13:57:00.122Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mneov9q7_tshq2w",
+        "type": "Voicemail",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Left voicemail",
+        "createdAt": "2026-03-31T14:05:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mo783q08_d7s2f2",
+        "type": "Note",
+        "content": "Referred Mateo Ashworth.",
+        "createdAt": "2026-04-20T13:21:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mo7lzz9v_p8386k",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Morrisville) and spoke with Opal Gurganus. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-04-20T19:50:00.009Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_moa6evsb_p8d5ff",
+        "type": "Note",
+        "content": "Referred Daphne Carraway.",
+        "createdAt": "2026-04-22T14:57:00.011Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mowza2dt_4vimr0",
+        "type": "Note",
+        "content": "Referred Olga Mauney.",
+        "createdAt": "2026-05-08T13:56:00.017Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mp4h4kmg_eeb46a",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Chapel Hill) and spoke with Opal Gurganus. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-13T19:50:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mp6zolt8_mf67lg",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-05-15T14:05:00.140Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpba05qu_igxlir",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Meeting scheduled",
+        "createdAt": "2026-05-18T14:05:00.054Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpcpg0kc_p25ai1",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Referral received",
+        "createdAt": "2026-05-19T14:05:00.252Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpe4vv68_x4pivu",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-05-20T14:05:00.176Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mpmpiz5b_t04l0u",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2026-05-26T14:05:00.143Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqpaez55_x15rk1",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-06-22T14:05:00.137Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mr3rgoua_e295qv",
+        "type": "Note",
+        "content": "Referred Daphne Ivey.",
+        "createdAt": "2026-07-02T17:11:00.034Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrw5mj42_vg8jp7",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2026-07-22T14:05:00.098Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mrz0i8gb_lcyb4i",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-07-24T14:05:00.107Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_msnqpk3g_ev0rdl",
+        "type": "Note",
+        "content": "Referred Noemi Westmoreland.",
+        "createdAt": "2026-08-10T21:25:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_msxblytt_aseid7",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Hillsborough) and spoke with Opal Gurganus. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-17T14:20:00.012Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mt08yem1_6m8l7g",
+        "type": "Note",
+        "content": "Referred Rowan Jernigan (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-08-19T15:29:00.025Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mtsqrf5z_e1r0oz",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Referral received",
+        "createdAt": "2026-09-08T14:05:00.167Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mtu679ri_rmnszy",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2026-09-09T14:05:00.078Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mtvl3ty6_mk19ls",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-09-10T13:50:00.024Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mu1bej2v_mi3yjm",
+        "type": "Voicemail",
+        "content": "[Active Referral Partner · Client Update Call] Left voicemail",
+        "createdAt": "2026-09-14T14:05:00.055Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv5bqduk_3l7wv1",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2026-10-12T14:05:00.188Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mvzhvgm3_ais0c8",
+        "type": "In Person",
+        "content": "Stopped in at Eno River Demo Realty (Durham) and spoke with Opal Gurganus. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-11-02T16:50:00.020Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mwc933iu_matni1",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Meeting completed",
+        "createdAt": "2026-11-11T15:05:00.054Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mwdoiy7f_ar5zds",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-11-12T15:05:00.075Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.224Z",
+    "updatedAt": "2026-11-12T15:05:00.095Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-11-12T15:05:00.075Z"
+  },
+  {
+    "id": "r_mbat8vac_su84oo",
+    "name": "Trent Bynum",
+    "agency": "Hillside Example Partners",
+    "phone": "555-019-4403",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "trent.bynum@hillsideexamplepartners.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Dana Whitfield",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbglbv1z_zg91ji",
+        "type": "Phone Call",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Referral received",
+        "createdAt": "2025-06-03T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbi0rppl_7ctuyl",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-06-04T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbjjw0w7_nykz0b",
+        "type": "Note",
+        "content": "Referred Iris Wooten (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-06-05T15:48:00.007Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mbp5yz1z_9h2azj",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] Answered — we talked",
+        "createdAt": "2025-06-09T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mcevd0lk_4iedzm",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Trent Bynum. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-06-27T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mct6atpm_t4eoi5",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-07-07T14:05:00.010Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mct6u45m_2fiele",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Trent Bynum. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-07-07T14:20:00.010Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mdyptk5k_oribhn",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Trent Bynum. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-08-05T15:50:00.007Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me01idpq_j4ttec",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Meeting completed",
+        "createdAt": "2025-08-06T14:05:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me7ago5l_2w6ado",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Trent Bynum. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-08-11T15:50:00.007Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_me8m5hpn_q2jpmm",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-08-12T14:05:00.011Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_meh5xqll_ug4amf",
+        "type": "Note",
+        "content": "Referred Harper Pegram (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-08-18T13:41:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfilyjn1_xlwncb",
+        "type": "Note",
+        "content": "Referred Shane Lanier.",
+        "createdAt": "2025-09-13T18:37:00.013Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg0wytpo_yxpt4q",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-09-26T14:05:00.012Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mggwb9v0_ac6v9k",
+        "type": "Note",
+        "content": "Referred Silas Teague.",
+        "createdAt": "2025-10-07T18:31:00.012Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgp5f05p_ov785f",
+        "type": "Note",
+        "content": "Referred Rafael Dellinger.",
+        "createdAt": "2025-10-13T13:08:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mht9xbht_tl99l2",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2025-11-10T15:05:00.017Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhw4t0u9_qcrd7d",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-11-12T15:05:00.033Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhxk8vhs_0qoev3",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-11-13T15:05:00.016Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mi7kbu5o_8db77y",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] Interested",
+        "createdAt": "2025-11-20T15:05:00.012Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_miq4imdx_j4n4o3",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Trent Bynum. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-12-03T14:50:00.016Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_miq8sxxq_qyqixf",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Hillsborough) and spoke with Trent Bynum. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-12-03T16:50:00.012Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_miszxm5w_cxdez7",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-12-05T15:05:00.020Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mixa9660_t0xhgc",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-12-08T15:05:00.024Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mk5ixupk_9w2yzs",
+        "type": "Note",
+        "content": "Referred Brooks Keever.",
+        "createdAt": "2026-01-08T14:10:00.248Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mkr0icts_mltmlb",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Answered — we talked",
+        "createdAt": "2026-01-23T15:05:00.016Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmj96j1z_095xpo",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Meeting scheduled",
+        "createdAt": "2026-03-09T14:05:00.023Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmkomdpr_78qlvu",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-03-10T14:05:00.015Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mntblglu_n0y4el",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Morrisville) and spoke with Trent Bynum. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-04-10T19:50:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mo8zsobk_8clx75",
+        "type": "Note",
+        "content": "Referred Nora Keever.",
+        "createdAt": "2026-04-21T19:04:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mq13adki_9xoeql",
+        "type": "Note",
+        "content": "Referred Ezra Durham-Ray.",
+        "createdAt": "2026-06-05T15:39:00.018Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqqww63f_4kztod",
+        "type": "Note",
+        "content": "Referred Wade Jernigan.",
+        "createdAt": "2026-06-23T17:22:00.027Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mrja4kml_vsfec8",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Trent Bynum. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-07-13T13:50:00.039Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtbp885x_hdfnck",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Trent Bynum. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-27T15:50:00.014Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mtj304m3_r8pvyk",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Chapel Hill) and spoke with Trent Bynum. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-09-01T19:50:00.013Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mtt31szi_oky5yh",
+        "type": "Note",
+        "content": "Referred June Gaskins.",
+        "createdAt": "2026-09-08T19:49:00.030Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mv10vjae_l62bno",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Durham) and spoke with Trent Bynum. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-10-09T13:50:00.028Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mv9ydlzf_ojhnk7",
+        "type": "In Person",
+        "content": "Stopped in at Hillside Example Partners (Hillsborough) and spoke with Trent Bynum. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-10-15T19:50:00.053Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mvzqze70_8k28hk",
+        "type": "Note",
+        "content": "Referred Leah Clodfelter (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-11-02T21:05:00.060Z",
+        "createdBy": "Avery Calloway"
+      }
+    ],
+    "addedBy": "Dana Whitfield",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.228Z",
+    "updatedAt": "2026-11-02T21:05:00.060Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-10-15T19:50:00.053Z"
+  },
+  {
+    "id": "r_mbat8vag_ebrmx1",
+    "name": "Shauna Ledford",
+    "agency": "Ninth Street Sample Homes",
+    "phone": "555-016-1526",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "shauna.ledford@ninthstreetsamplehomes.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Avery Calloway",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbglbv2o_066n0v",
+        "type": "Email",
+        "content": "[Lunch & Learn Follow-Up · Lunch & Learn Thank-You Email] Meeting scheduled",
+        "createdAt": "2025-06-03T14:05:00.048Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbi0rpqp_wbim86",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2025-06-04T14:05:00.049Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mbzidlxp_0bhzo8",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Shauna Ledford. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-06-16T19:50:00.013Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mct6u45l_zqbd29",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Shauna Ledford. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-07-07T14:20:00.008Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_me4nz6g9_0ism5o",
+        "type": "Note",
+        "content": "Referred Kwame Dellinger.",
+        "createdAt": "2025-08-09T19:45:00.009Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfcyt0ls_nqpp6r",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Morrisville) and spoke with Shauna Ledford. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-09-09T19:50:00.014Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mg9h2n9m_9pz91e",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Morrisville) and spoke with Shauna Ledford. Dropped off sample boards and program flyers.",
+        "createdAt": "2025-10-02T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mhyz5fqg_bzjhem",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Shauna Ledford. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2025-11-14T14:50:00.032Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_miop2rq5_mvqjc7",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Shauna Ledford. Brought coffee; talked about listing prep.",
+        "createdAt": "2025-12-02T14:50:00.026Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mjerpx7s_77o6z5",
+        "type": "Note",
+        "content": "Referred Rowan Upchurch (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2025-12-20T20:46:00.040Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_moesce30_xddiyp",
+        "type": "Note",
+        "content": "Referred Leah Kendrick.",
+        "createdAt": "2026-04-25T20:22:00.012Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mosoqsm3_f74lfm",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Chapel Hill) and spoke with Shauna Ledford. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-05-05T13:50:00.019Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mpmozom2_piyb0i",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Shauna Ledford. Left Seller’s Solutions info for the team meeting.",
+        "createdAt": "2026-05-26T13:50:00.008Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_mppmozcb_t05she",
+        "type": "Note",
+        "content": "Referred Elias Satterfield (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-05-28T15:09:00.011Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mqpay9if_is3jcs",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Durham) and spoke with Shauna Ledford. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-06-22T14:20:00.025Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_ms3o81id_knj61e",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Hillsborough) and spoke with Shauna Ledford. Dropped off sample boards and program flyers.",
+        "createdAt": "2026-07-27T20:20:00.026Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mt1kuxyw_4ps0mw",
+        "type": "In Person",
+        "content": "Stopped in at Ninth Street Sample Homes (Chapel Hill) and spoke with Shauna Ledford. Brought coffee; talked about listing prep.",
+        "createdAt": "2026-08-20T13:50:00.046Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mu77lf22_d9p8mg",
+        "type": "Note",
+        "content": "Referred Kwame Ormond (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-09-18T17:05:00.026Z",
+        "createdBy": "Avery Calloway"
+      },
+      {
+        "id": "a_muh0519o_u71xz5",
+        "type": "Note",
+        "content": "Referred Dev Albright (listing their home — Seller’s Solutions candidate).",
+        "createdAt": "2026-09-25T13:34:00.108Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Avery Calloway",
+    "source": "Lunch & Learn",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.232Z",
+    "updatedAt": "2026-09-25T13:34:00.108Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-08-20T13:50:00.046Z"
+  },
+  {
+    "id": "r_mbat8vak_v4s4ci",
+    "name": "Wes Ledford",
+    "agency": "Eno River Demo Realty",
+    "phone": "555-018-4726",
+    "phoneType": "",
+    "phone2": "",
+    "phone2Type": "",
+    "email": "wes.ledford@enoriverdemorealty.example",
+    "status": "Inactive",
+    "nextFollowUpAt": null,
+    "notes": "",
+    "assignedTo": "Jordan Prescott",
+    "listings": [],
+    "activities": [
+      {
+        "id": "a_mbf5w0gr_btsxnf",
+        "type": "Voicemail",
+        "content": "[Yard Sign Realtor Outreach · Initial Phone Call] Left voicemail",
+        "createdAt": "2025-06-02T14:05:00.123Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbglbv3w_tkgbjg",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Personalized Text Message] Interested",
+        "createdAt": "2025-06-03T14:05:00.092Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbi0rprh_97am56",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Send Seller's Solutions info] Sent Seller's Solutions info",
+        "createdAt": "2025-06-04T14:05:00.077Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbjg7kfw_qljc7p",
+        "type": "Text",
+        "content": "[Yard Sign Realtor Outreach · Value-Based Follow-Up] Meeting scheduled",
+        "createdAt": "2025-06-05T14:05:00.092Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbp5yz2e_1lcx88",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Meeting completed",
+        "createdAt": "2025-06-09T14:05:00.038Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mbqletsm_drmjr3",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Thank-You Text] Text sent",
+        "createdAt": "2025-06-10T14:05:00.118Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mc0lhses_dfgqm1",
+        "type": "Phone Call",
+        "content": "[Meeting Follow-Up · One-Week Follow-Up Call] No answer",
+        "createdAt": "2025-06-17T14:05:00.052Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcklnppy_efatdd",
+        "type": "Text",
+        "content": "[Meeting Follow-Up · Value Touch] Text sent",
+        "createdAt": "2025-07-01T14:05:00.022Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mcm13kem_uk5iyg",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-07-02T14:05:00.046Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_meh6slqj_6n59gu",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2025-08-18T14:05:00.043Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mg9hlxq7_agy9py",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Referral received",
+        "createdAt": "2025-10-02T14:05:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mgax1seo_7wx8na",
+        "type": "Text",
+        "content": "[Active Referral Partner · Thank You for the Referral] Text sent",
+        "createdAt": "2025-10-03T14:05:00.048Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mggmt736_8jo80j",
+        "type": "Phone Call",
+        "content": "[Active Referral Partner · Client Update Call] No answer",
+        "createdAt": "2025-10-07T14:05:00.066Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mhj9ucuj_semhzh",
+        "type": "Text",
+        "content": "[Active Referral Partner · Partner Check-In] Text sent",
+        "createdAt": "2025-11-03T15:05:00.043Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_miq51wu7_8fczt4",
+        "type": "In Person",
+        "content": "[Active Referral Partner · Coffee or Lunch] Answered — we talked",
+        "createdAt": "2025-12-03T15:05:00.031Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mirkhriv_3d3n0l",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2025-12-04T15:05:00.055Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mklaqy7y_f535e9",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] No answer",
+        "createdAt": "2026-01-19T15:05:00.094Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmdlka62_rs2y4c",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · No-Ask Touch] Text sent",
+        "createdAt": "2026-03-05T15:05:00.026Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mmf104u3_dvoj1w",
+        "type": "Text",
+        "content": "[Long-Term Relationship Maintenance · Value Text] Text sent",
+        "createdAt": "2026-03-06T15:05:00.027Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mo79ob4a_85zwer",
+        "type": "Phone Call",
+        "content": "[Long-Term Relationship Maintenance · Check-In Call] Meeting scheduled",
+        "createdAt": "2026-04-20T14:05:00.106Z",
+        "createdBy": "Jordan Prescott"
+      },
+      {
+        "id": "a_mo8p45qq_vgms59",
+        "type": "In Person",
+        "content": "[Meeting Follow-Up · Meeting] Not interested",
+        "createdAt": "2026-04-21T14:05:00.050Z",
+        "createdBy": "Jordan Prescott"
+      }
+    ],
+    "addedBy": "Jordan Prescott",
+    "source": "Client referral",
+    "referredBy": "",
+    "createdAt": "2025-05-30T13:00:00.236Z",
+    "updatedAt": "2026-04-21T14:05:00.068Z",
+    "optOut": null,
+    "commPrefs": {},
+    "consentNotes": "",
+    "lastContactedAt": "2026-04-21T14:05:00.050Z"
+  }
+]

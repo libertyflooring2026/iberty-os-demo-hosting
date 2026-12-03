@@ -1,0 +1,28 @@
+{
+  "at": 1792606506056,
+  "map": {
+    "10": "CARPET - SY",
+    "12": "CARPET TILE - SY",
+    "18": "PAD",
+    "42": "LVP/LVT - SF",
+    "44": "LAMINATE - SF",
+    "50": "HARDWOOD - SF",
+    "60": "TILE - SF",
+    "62": "SUNDRIES - EA",
+    "70": "TRIM - EA",
+    "88": "MOLDING - LF",
+    "89": "MOLDING - LF",
+    "94": "UNDERLAYMENT - EA",
+    "S1": "SUNDRIES - EA",
+    "N2": "UNDERLAYMENT - EA",
+    "L1": "LABOR - CARPET",
+    "L2": "LABOR - SHEET VINYL",
+    "L3": "LABOR - PAINT",
+    "L4": "LABOR - CERAMIC",
+    "L5": "LABOR - HARDWOOD",
+    "L6": "LABOR - LAMINATE",
+    "L7": "LABOR - LVP",
+    "L8": "LABOR - REFINISH",
+    "L9": "LABOR - MISC"
+  }
+}

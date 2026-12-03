@@ -1,0 +1,24 @@
+# Render Blueprint for the hosted Liberty OS demo: a NEW web service, separate from the production Liberty OS service.
+# Put this file at the root of a private repository that holds the unzipped demo package (see HOSTED.md, "Render").
+# Nothing here is created until someone with the Render account applies the Blueprint (paid: see the plan below).
+services:
+  - type: web
+    name: liberty-os-demo
+    runtime: docker
+    dockerfilePath: ./commercial-demo/hosted/Dockerfile
+    dockerContext: .
+    plan: 2c-8g            # 2 CPU / 8 GB, $135/month: 8 visitors at once (tested). 2c-4g ($85): DEMO_MAX_ACTIVE 4, DEMO_MEMORY_MB 3300. See HOSTED.md
+    region: virginia
+    healthCheckPath: /robots.txt
+    autoDeployTrigger: off # deploy only when you choose to
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DEMO_PRESENTER_KEY
+        generateValue: true          # read it in the Render dashboard (Environment) to sign in to /presenter
+      - key: DEMO_MAX_ACTIVE
+        value: "8"
+      - key: DEMO_MEMORY_MB
+        value: "6800"
+      - key: DEMO_CONTACT_JSON
+        sync: false                  # asked once when the Blueprint is created

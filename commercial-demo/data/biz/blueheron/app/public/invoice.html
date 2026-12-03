@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Invoice — Blue Heron Flooring Group</title>
+<!-- Solid white logo tiles (not the see-through SVG), so the logo shows whole and clear on a dark text-message bubble -->
+<link rel="icon" href="/brand/favicon-32.png?v=2" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/brand/icon-192.png?v=2" type="image/png" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2"/>
+<meta name="theme-color" content="#172e56">
+<style>
+:root{--navy:#172e56;--green:#0f7a3d;--gold:#b45309;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+.hd{background:var(--navy);color:#fff;padding:18px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hd h1{margin:0;line-height:0;flex:none}.hd-logo{display:block;height:72px;width:auto}.hd-txt{min-width:0;flex:1 1 220px}
+.hd .t{font-size:20px;font-weight:800}.hd .p{opacity:.85;font-size:13px;margin-top:3px}
+@media (max-width:520px){.hd{gap:10px;padding:16px}.hd-logo{height:56px}.hd-txt{flex-basis:100%}}
+.wrap{padding:14px 12px;max-width:680px;margin:0 auto}
+.hello{font-size:15px;line-height:1.45;margin:2px 4px 14px;color:#374151}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.note{background:#fff8ec;border-color:#f0c27a;color:#6b4300;font-size:14.5px;line-height:1.45}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:14px 2px 6px}
+.card>h2:first-child{margin-top:0}
+.ohead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0}
+.ohead b{font-size:16px}
+.rm{padding:9px 0;border-top:1px solid var(--line)}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rh b{font-size:14.5px}.rh .amt{font-weight:700;white-space:nowrap}
+.sub{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.35}
+.ex{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.ex b{white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin:6px 0}
+.row .m{color:var(--mut)}
+.row.paid span:last-child{color:var(--green);font-weight:700}
+.row.tot{font-size:21px;font-weight:800;border-top:2px solid var(--line);padding-top:10px;margin-top:10px}
+.jobh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}.jobh b{font-size:17px;color:var(--navy)}.jobh span{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#92400e;background:#fef3c7;border-radius:6px;padding:1px 6px;margin-right:6px}
+.lnk{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--navy);font-weight:700}
+.thanks{font-size:15px;line-height:1.55;color:#374151}
+.thanks p{margin:0 0 10px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:15px;border-radius:10px;border:0;font-size:16.5px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn.rev{background:#fff;color:#1a73e8;border:2px solid #1a73e8}
+.btn.rev .st{color:#f5b400;letter-spacing:2px}
+.btn.pay{background:var(--green);color:#fff}
+.offpay{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:12px 14px;margin-top:12px;line-height:1.5}.offpay p{margin:6px 0 0;font-weight:400}
+.paidfull{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:12px;font-weight:700;text-align:center;margin-top:12px}
+.foot{color:#9ca3af;font-size:11.5px;text-align:center;padding:16px;line-height:1.5}
+.center{text-align:center;padding:60px 20px;color:var(--mut)}
+.pif{background:#f0fdf4;border:2px solid #16a34a;text-align:center;padding:18px 14px}
+.pif-stamp{display:inline-block;font-size:26px;font-weight:900;letter-spacing:.08em;color:#15803d;border:3px solid #15803d;border-radius:10px;padding:6px 16px;transform:rotate(-2deg)}
+.pif-sub{margin-top:10px;font-size:15px;line-height:1.45;color:#166534}
+.btn.print{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:15px;padding:12px}
+.print-only{display:none}
+@media print{.btn,.lnk{display:none!important}body{background:#fff;padding:0}.print-only{display:block}.card{break-inside:avoid}.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pif-stamp{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="center">Loading your invoice…</div></div>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var m=location.pathname.match(/\/i\/([a-f0-9]{32})/), token=m?m[1]:'';
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function money(n){n=Number(n||0);return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function day(s){ var d=/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?new Date(s+'T12:00:00'):new Date(s); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
+  var Q0=(location.search||'');
+  // invoice number, due date and anything the customer should know before the numbers (replaced, void, processing, overpaid)
+  function idLine(D){ return D.number?[D.date?'Issued '+day(D.date):'',D.paidInFull&&!D.void&&!(Number(D.balance)>0)?'':D.dueDate?'Due '+day(D.dueDate):(D.program==='100down'&&D.balance>0?'Due when your home sells':'')].filter(Boolean).join(' · '):''; }
+  function notices(D){
+    var h='';
+    if(D.replaced)h+='<div class="card note">This invoice was replaced by invoice '+esc(D.replaced.number)+', shown below.</div>';
+    if(D.void)h+='<div class="card note">This invoice has been cancelled. Nothing is owed on it. Please contact us with any questions.</div>';
+    var confirming=!!D.verifying||/pay=verifying/.test(Q0);
+    if(D.legacy&&confirming)h+='<div class="card note"><b>We are confirming your up-to-date balance.</b> This invoice shows the amount as of '+esc(day(D.balanceAsOf))+' and may not include payments made since then. You do not need to do anything now — we will send you an updated invoice with a payment link. Questions? Call us at (555) 012-4000.</div>';
+    else if(D.legacy&&D.balanceAsOf&&!isPaidFull(D))h+='<div class="card note">Balance as of '+esc(day(D.balanceAsOf))+'. If you have paid since then, thank you — it will show once it is recorded.</div>';
+    else if(confirming)h+='<div class="card note"><b>We are confirming your balance</b> before taking payment online. You do not need to do anything now — we will send you a payment link. Questions? Call us at (555) 012-4000.</div>';
+    if(!confirming&&(D.paused||/pay=paused/.test(Q0)))h+='<div class="card note">Online payment is temporarily unavailable. To pay now, please call us at (555) 012-4000.</div>';
+    if(/pay=pending/.test(Q0)||Number(D.pending)>0)h+='<div class="card note">A payment of '+money(D.pending)+' is processing. You do not need to pay again.</div>';
+    if(/pay=unavailable/.test(Q0))h+='<div class="card note">We could not open the payment page just now. Please try again in a few minutes, or call us at (555) 012-4000.</div>';
+    return h;
+  }
+  // paid in full: a clear stamp at the top, the day it was paid, and a button to save or print their copy
+  function isPaidFull(D){ return !!D.paidInFull&&!D.void&&!(Number(D.pending)>0)&&!(Number(D.balance)>0); }
+  function paidBanner(D){
+    if(!isPaidFull(D))return '';
+    return '<div class="card pif"><div class="pif-stamp">✔ PAID IN FULL</div><div class="pif-sub">'+(D.paidOn?'Paid '+esc(day(D.paidOn))+'. ':'')+'Thank you! This is your invoice for your records.</div>'+
+      '<button class="btn print" type="button" onclick="window.print()">Save or print your copy</button></div>';
+  }
+  function payRow(p,label){ return '<div class="row paid"><span class="m">'+(p.refund?'Refunded':p.pending?'Processing':label)+(p.at?' · '+esc(day(p.at)):'')+(p.method?' · '+esc(p.method):'')+'</span><span>'+(p.refund?'+':'−')+money(Math.abs(p.amount))+'</span></div>'; }
+  function balRow(D){ return Number(D.overpaid)>0?'<div class="row tot"><span>Credit owed to you</span><span>'+money(D.overpaid)+'</span></div>':'<div class="row tot"><span>'+(isPaidFull(D)?'Balance (paid in full)':D.legacy&&D.verifying?'Balance shown on '+esc(day(D.balanceAsOf)):(D.verifying?'Balance (being confirmed)':'Balance due'))+'</span><span>'+money(D.balance)+'</span></div>'; }
+  // the quote they signed: each option as it was signed (no amounts on lines when the quote showed just the total)
+  function optionHTML(o,several){
+    var h='';
+    if(several)h+='<div class="ohead"><b>'+esc(o.name)+'</b><b>'+money(o.total)+'</b></div>';
+    if(o.totalOnly){
+      (o.totalOnly||[]).forEach(function(b){ h+='<div class="rm"><div class="rh"><b>'+esc(b.product||'Flooring')+'</b></div>'+(b.includes?'<div class="sub">'+esc(b.includes)+'</div>':'')+'</div>'; });
+      (o.extras||[]).forEach(function(e){ h+='<div class="ex"><span>'+esc(e.label)+'</span></div>'; });
+    } else {
+      (o.rooms||[]).forEach(function(r){ h+='<div class="rm"><div class="rh"><b>'+esc(r.name)+'</b><span class="amt">'+money(r.amount)+'</span></div>'+(r.product?'<div class="sub">'+esc(r.product)+'</div>':'')+(r.includes?'<div class="sub">'+esc(r.includes)+'</div>':'')+'</div>'; });
+      (o.extras||[]).forEach(function(e){ h+='<div class="ex"><span>'+esc(e.label)+'</span><b>'+money(e.amount)+'</b></div>'; });
+    }
+    if(o.padUp)h+='<div class="ex"><span>Pad upgrade: '+esc(o.padUp.name)+'</span><b>+'+money(o.padUp.add)+'</b></div>';
+    if(o.paintOff)h+='<div class="ex"><span>Painting removed (you chose not to have us caulk &amp; paint)</span><b>Removed</b></div>';
+    if(o.addonsOff&&o.addonsOff.labels&&o.addonsOff.labels.length)h+='<div class="ex"><span>Optional add-ons left out: '+esc(o.addonsOff.labels.join(', '))+'</span><b>Removed</b></div>';
+    if(Number(o.disc)>0)h+='<div class="ex"><span>Discount'+(o.discPct?' ('+esc(o.discPct)+'%)':'')+'</span><b>−'+money(o.disc)+'</b></div>';
+    if(Number(o.tax)>0)h+='<div class="ex"><span>'+esc(o.taxLabel||'Sales tax')+'</span><b>'+money(o.tax)+'</b></div>';
+    if(Number(o.ship)>0)h+='<div class="ex"><span>Shipping</span><b>'+money(o.ship)+'</b></div>';
+    return h;
+  }
+  // Things added after signing: each at its price BEFORE tax, and their sales tax kept apart so it can go with the tax.
+  // (older invoices sent the tax as its own "Sales tax on the added items" line; that is read as tax too)
+  var ADD_TAX_RE=/^Sales tax on the added items/i;
+  function splitAdds(list){
+    var items=[], tax=0, net=0;
+    (list||[]).forEach(function(a){
+      if(ADD_TAX_RE.test(String(a.label||''))){ tax+=Number(a.amount)||0; return; }
+      var n=(a.net!=null&&a.tax!=null)?Number(a.net):Number(a.amount)||0; tax+=(a.net!=null&&a.tax!=null)?Number(a.tax)||0:0; net+=n;
+      items.push({label:a.label,amount:n});
+    });
+    return {items:items,tax:Math.round(tax*100)/100,net:Math.round(net*100)/100};
+  }
+  function addItemsHTML(items){ return items.map(function(a){ return '<div class="ex"><span>'+(a.amount>0?'<span class="tag">Added</span>':'')+esc(a.label)+'</span><b>'+money(a.amount)+'</b></div>'; }).join(''); }
+  // the signed quote's tax (and its label, e.g. "Tax (8.25%)"), when every option shows it; null when it is not known
+  function quoteTax(Q){
+    if(!Q||!Q.options||!Q.options.length)return null;
+    var t=0, labels={}; for(var i=0;i<Q.options.length;i++){ var o=Q.options[i]; if(o.tax==null||o.totalOnly&&!(Number(o.tax)>0))return null; t+=Number(o.tax)||0; labels[o.taxLabel||'Sales tax']=1; }
+    var L=Object.keys(labels); return {tax:Math.round(t*100)/100,label:L.length===1?L[0]:'Sales tax'};
+  }
+  // a note typed on the invoice for the customer
+  function noteHTML(D){ return D.note?'<div class="card"><h2>A note from Blue Heron</h2><p style="margin:6px 0 0;line-height:1.5">'+esc(D.note).replace(/\n/g,'<br>')+'</p></div>':''; }
+  // no Pay button on this invoice: how to pay by check or bank transfer
+  function offlineHTML(D){ return '<div class="offpay"><b>How to pay your balance of '+money(D.balance)+'</b><p>'+esc(D.payOffline.note).replace(/\n/g,'<br>')+'</p></div>'; }
+  // the part every invoice ends with: thank you, the review button, then the payment
+  function closing(D){
+    var R=D.review||{}, h='';
+    h+='<div class="card thanks"><p>'+esc(R.thanks)+'</p><p>'+esc(R.ask)+'</p>';
+    if(R.url)h+='<a class="btn rev" href="'+esc(R.url)+'" target="_blank" rel="noopener"><span class="st">★★★★★</span><br>Leave us a Google review</a><div class="print-only sub" style="margin-top:8px">Leave us a Google review: '+esc(R.url)+'</div>';
+    if(D.balance>0&&D.payHref)h+='<a class="btn pay" href="'+esc(D.payHref)+'">Pay your balance of '+money(D.balance)+'</a>';
+    else if(!(D.balance>0)&&!(Number(D.pending)>0)&&!D.void)h+='<div class="paidfull">✔ Paid in full'+(D.paidOn?' on '+esc(day(D.paidOn)):'')+'. Thank you!</div>';
+    else if(D.payOffline&&D.balance>0&&!D.void)h+=offlineHTML(D);
+    h+='</div>';
+    h+='<div class="foot">Blue Heron Flooring Group · 75 Harbor Works Way, Wilmington, NC 28401<br>Questions about your invoice? Reply to the message this came in, or call us at (555) 012-4000.</div></div>';
+    return h;
+  }
+  function header(D,title,line2){
+    return '<div class="hd"><h1><img class="hd-logo" src="/brand/liberty-logo-white.svg?v=3" alt="'+esc(D.company)+'" width="178" height="72"></h1><div class="hd-txt"><div class="t">'+esc(title)+'</div><div class="p">'+
+      esc([D.client,D.address].filter(Boolean).join(' · '))+'</div>'+(D.forClient?'<div class="p">Project for '+esc(D.forClient)+'</div>':'')+'<div class="p">'+esc(line2)+'</div></div></div>';
+  }
+  // one invoice for several jobs: each job with its signed quote, what was added and what was paid, then one balance for all of them
+  function renderGroup(D){
+    var jobs=D.jobs||[];
+    var PF=isPaidFull(D);
+    document.title=(PF?'Paid-in-full invoice':'Invoice')+' — '+jobs.length+' jobs — '+D.company;
+    var h=header(D,(PF?'Paid-in-full invoice':'Invoice')+(D.number?' '+D.number:''),[jobs.map(function(j){return j.jobNo?'Job #'+j.jobNo:'';}).filter(Boolean).join(', '),D.number?idLine(D):day(D.date)].filter(Boolean).join(' · '));
+    h+='<div class="wrap">'+notices(D)+paidBanner(D)+'<div class="hello">Hi '+esc(D.firstName||'there')+(PF?', thank you! Your '+jobs.length+' flooring projects are paid in full. Here is your invoice for your records.':', here is one invoice for your '+jobs.length+' flooring projects.')+'</div>';
+    jobs.forEach(function(J){
+      h+='<div class="card"><div class="jobh"><b>'+(J.jobNo?'Job #'+esc(J.jobNo):'Project')+'</b><span>'+(J.quoteNo?'Quote #'+esc(J.quoteNo):'')+'</span></div>';
+      var Q=J.quote;
+      if(Q&&Q.options&&Q.options.length){
+        Q.options.forEach(function(o){ h+=optionHTML(o,Q.options.length>1); });
+        if(Q.signedAt)h+='<div class="sub" style="margin-top:8px">Accepted '+esc(day(Q.signedAt))+(Q.signedBy?' by '+esc(Q.signedBy):'')+'</div>';
+      }
+      h+='<div class="row" style="margin-top:10px"><span class="m">Quote total</span><span>'+money(J.signedTotal)+'</span></div>';
+      var JA=splitAdds(J.additions); h+=addItemsHTML(JA.items);
+      if(JA.tax>0)h+='<div class="ex"><span>Sales tax on what was added</span><b>'+money(JA.tax)+'</b></div>';
+      if((J.additions||[]).length)h+='<div class="row"><span>Project total</span><span><b>'+money(J.total)+'</b></span></div>';
+      (J.payments||[]).forEach(function(p){ h+=payRow(p,'Paid'); });
+      h+='<div class="row"><span>Balance for this job</span><span><b>'+money(J.balance)+'</b></span></div>';
+      if(J.quoteLink)h+='<a class="lnk" href="'+esc(J.quoteLink)+'" target="_blank" rel="noopener">View the signed quote ↗</a>';
+      h+='</div>';
+    });
+    h+='<div class="card"><h2>Summary</h2>';
+    jobs.forEach(function(J){ h+='<div class="row"><span class="m">'+(J.jobNo?'Job #'+esc(J.jobNo):'Project')+(J.quoteNo?' · Quote #'+esc(J.quoteNo):'')+'</span><span>'+money(J.total)+'</span></div>'; });
+    (D.credits||[]).forEach(function(a){ h+='<div class="ex"><span>'+esc(a.label)+'</span><b>'+money(a.amount)+'</b></div>'; });
+    (D.extras||[]).forEach(function(a){ h+='<div class="ex"><span>'+(a.amount>0?'<span class="tag">Added</span>':'')+esc(a.label)+'</span><b>'+money(a.amount)+'</b></div>'; });
+    h+='<div class="row"><span>Total for all projects</span><span><b>'+money(D.total)+'</b></span></div>';
+    if(D.ledger)(D.payments||[]).forEach(function(p){ h+=payRow(p,'Payment received'); });
+    h+='<div class="row paid"><span class="m">Paid so far</span><span>−'+money(D.paid)+'</span></div>';
+    h+=balRow(D)+'</div>';
+    h+=noteHTML(D);
+    h+=closing(D);
+    app.innerHTML=h;
+  }
+  function render(D){
+    if(D.group){ renderGroup(D); return; }
+    var PF=isPaidFull(D);
+    document.title=(PF?'Paid-in-full invoice':'Invoice')+(D.jobNo?' — Job #'+D.jobNo:'')+' — '+D.company;
+    var h='<div class="hd"><h1><img class="hd-logo" src="/brand/liberty-logo-white.svg?v=3" alt="'+esc(D.company)+'" width="178" height="72"></h1><div class="hd-txt"><div class="t">'+(PF?'Paid-in-full invoice':'Invoice')+(D.number?' '+esc(D.number):'')+'</div><div class="p">'+
+      esc([D.client,D.address].filter(Boolean).join(' · '))+'</div>'+(D.forClient?'<div class="p">Project for '+esc(D.forClient)+'</div>':'')+'<div class="p">'+esc([D.jobNo?'Job #'+D.jobNo:'',D.quoteNo?'Quote #'+D.quoteNo:'',D.number?idLine(D):day(D.date)].filter(Boolean).join(' · '))+'</div></div></div>';
+    h+='<div class="wrap">'+notices(D)+paidBanner(D)+'<div class="hello">Hi '+esc(D.firstName||'there')+(PF?', thank you! Your flooring project is paid in full. Here is your invoice for your records.':', here is the invoice for your flooring project.')+'</div>';
+    // the quote
+    h+='<div class="card"><h2>Your quote</h2>';
+    var Q=D.quote;
+    if(Q&&Q.options&&Q.options.length){
+      Q.options.forEach(function(o){ h+=optionHTML(o,Q.options.length>1); });
+      if(Q.signedAt)h+='<div class="sub" style="margin-top:8px">Accepted '+esc(day(Q.signedAt))+(Q.signedBy?' by '+esc(Q.signedBy):'')+'</div>';
+    }
+    h+='<div class="row" style="margin-top:10px"><span class="m">Quote total</span><span>'+money(D.signedTotal)+'</span></div>';
+    if(D.quoteLink)h+='<a class="lnk" href="'+esc(D.quoteLink)+'" target="_blank" rel="noopener">View your signed quote ↗</a>';
+    h+='</div>';
+    // anything added after signing
+    var AD=splitAdds(D.additions);
+    if(AD.items.length){
+      h+='<div class="card"><h2>Added to your project</h2>'+addItemsHTML(AD.items);
+      if(AD.tax>0)h+='<div class="sub" style="margin-top:6px">Sales tax on these is in the tax line below.</div>';
+      h+='</div>';
+    }
+    // what is owed: the quote before tax, what was added at its real price, then ONE tax line for all of it
+    h+='<div class="card"><h2>Summary</h2>';
+    var QT=AD.tax>0?quoteTax(Q):null;
+    if(QT){
+      h+='<div class="row"><span class="m">Your quote, before tax</span><span>'+money(D.signedTotal-QT.tax)+'</span></div>';
+      h+='<div class="row"><span class="m">Added to your project</span><span>'+money(AD.net)+'</span></div>';
+      h+='<div class="row"><span class="m">'+esc(QT.label)+'</span><span>'+money(QT.tax+AD.tax)+'</span></div>';
+    } else {
+      h+='<div class="row"><span class="m">Quote total</span><span>'+money(D.signedTotal)+'</span></div>';
+      if(AD.items.length)h+='<div class="row"><span class="m">Added to your project</span><span>'+money(AD.net)+'</span></div>';
+      if(AD.tax>0)h+='<div class="row"><span class="m">Sales tax on what was added</span><span>'+money(AD.tax)+'</span></div>';
+    }
+    h+='<div class="row"><span>Project total</span><span><b>'+money(D.total)+'</b></span></div>';
+    if((D.payments||[]).length)D.payments.forEach(function(p,i){ h+=payRow(p,i===0&&D.payments.length===1?'Deposit paid':'Payment received'); });
+    else h+='<div class="row paid"><span class="m">Paid so far</span><span>'+money(0)+'</span></div>';
+    h+=balRow(D);
+    h+='</div>';
+    h+=noteHTML(D);
+    // thank you, the review, then the payment
+    h+=closing(D);
+    app.innerHTML=h;
+  }
+  if(!token){ app.innerHTML='<div class="center">This invoice link is not valid.</div>'; return; }
+  var staff=false; try{ staff=localStorage.getItem('lfs_staff')==='1'; }catch(e){}
+  fetch('/api/invoices/public?t='+encodeURIComponent(token)+(staff?'&staff=1':'')).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); }).then(function(x){
+    if(!x.ok||!x.j){ app.innerHTML='<div class="center">'+esc((x.j&&x.j.message)||'This invoice link is not valid.')+'</div>'; return; }
+    render(x.j);
+  }).catch(function(){ app.innerHTML='<div class="center">Could not load your invoice. Check your connection and try again.</div>'; });
+})();
+</script>
+</body>
+</html>

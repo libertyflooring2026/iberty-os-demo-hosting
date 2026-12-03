@@ -1,0 +1,40 @@
+{
+  "tokens": {
+    "crew": {
+      "atlantic-install-crew": {
+        "name": "Atlantic Install Crew",
+        "token": "2c996a75e0ed86c8513246151881b5d4"
+      },
+      "cape-fear-install-group": {
+        "name": "Cape Fear Install Group",
+        "token": "bc475a1614e588778704ea671a2a2045"
+      },
+      "coastline-commercial-crew": {
+        "name": "Coastline Commercial Crew",
+        "token": "f4af4bb0caf2337ef33f20a8fd8ea0b7"
+      },
+      "delta-tile-subcontractors": {
+        "name": "Delta Tile Subcontractors",
+        "token": "c4fe0782c9206c11f47a59c2ed6e9aa9"
+      },
+      "harbor-carpet-crew": {
+        "name": "Harbor Carpet Crew",
+        "token": "269c82ea837a61f903ea5a9fc239c266"
+      },
+      "marsh-point-flooring": {
+        "name": "Marsh Point Flooring",
+        "token": "eef4cc08bce1f98a91fc2a67dbeb1dfd"
+      },
+      "seabrook-hardwood-co": {
+        "name": "Seabrook Hardwood Co.",
+        "token": "6c3efe85074531dbe5f9d2a5d2404964"
+      },
+      "tideline-tile-stone": {
+        "name": "Tideline Tile & Stone",
+        "token": "b3768c3a07177f40087cde888cf3dbf4"
+      }
+    },
+    "company": "0e034a59f45cdb00fec81654dfde93ff",
+    "companyShort": "se6799tdyv"
+  }
+}

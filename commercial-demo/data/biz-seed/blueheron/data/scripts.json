@@ -1,0 +1,328 @@
+{
+  "overrides": {
+    "bld_award": {
+      "text": "Hi [First Name], [Intro]. Thank you for trusting us with the flooring{ at [Community]}! We're looking forward to working with you.\n\nPlease send me the lot numbers and addresses, target dates for each house, and the site contact's name and number. Let me know how we'll arrange access as well. I'll work through the schedule with you from there.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.067Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_call": {
+      "text": "Hi [First Name], this is [My Name] with Blue Heron Flooring Group here in Wilmington. Do you have a quick minute?\n\nIf they have time: We're a local, family-owned flooring company, and I'd appreciate the opportunity to bid on your upcoming homes{ at [Community]}. Do you handle the flooring, or is there someone else I should connect with?\n\nOnce you're speaking with the right person, ask a few questions and listen:\n- What types of homes are you building, and what's coming up next?\n- Who handles selections, and are there standard products or allowances we should work from?\n- What matters most when you choose a flooring company?\n- How do you handle bids and install scheduling?\n\nNext step: Would it make sense for me to review a set of plans or walk an upcoming house with you?\n\nIf they already have a flooring company: I'm glad you have someone you trust. I'd be happy to be another resource when you need one. Would you be open to having us price a future job?\n\nIf they're busy, ask for a better time to call. If no answer, leave a brief introduction and say you'd appreciate the opportunity to quote an upcoming home.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.075Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_delay": {
+      "text": "Hi [First Name], [Intro]. I wanted to let you know promptly that we need to reschedule the flooring installation{ at [Address]}. I know that affects the rest of the build, and I apologize for the disruption.\n\nCan we connect today to review the timing and work through a new date? I'll confirm the revised schedule with you once it's arranged.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.087Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_done": {
+      "text": "Hi [First Name], [Intro]. The flooring installation{ at [Address]} is complete. When you have a chance to walk it, please send me any punch-list items with the room or location and a photo if possible. I'll review them with you and coordinate anything that needs attention.\n\nThank you for trusting us with the job!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.095Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_email": {
+      "text": "Hi [First Name],\n\n[Intro]. We're a local, family-owned flooring company here in Wilmington, serving builders throughout the Cape Fear area. I'd love the opportunity to learn more about your upcoming homes{ at [Community]} and see how we can help.\n\nWe handle flooring selections, materials and installation, with clear quotes and communication from the initial bid through the final punch list. We know flooring has to fit the budget and the build schedule, and we want to make that part of the job easier for you.\n\nDo you have an upcoming home we could price, or someone on your team I should connect with about bidding? I'm happy to review plans or meet you on site.\n\nThank you for the opportunity,\n[My Name]",
+      "subject": "An opportunity to bid on your flooring{ at [Community]}",
+      "updatedAt": "2026-09-29T12:00:00.100Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_f1": {
+      "text": "Hi [First Name], [Intro]. Have you had a chance to review the flooring quote{ for [Community]}? I'd like to hear what you think and answer any questions about the scope or selections. Here's the link again: [Quote Link]\n\nWhen are you hoping to make a decision?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.108Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_f2": {
+      "text": "Hi [First Name], [Intro]. Is the flooring still being considered, or has the project timing changed? If there's anything you'd like to revisit in the quote, I'm happy to talk it through: [Quote Link]\n\nI appreciate the opportunity to earn your business!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.113Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_fcall": {
+      "text": "Hi [First Name], it's [My Name] with Blue Heron Flooring Group. I wanted to follow up on the flooring quote{ for [Community]}. Have you had a chance to look it over?\n\nPause and listen.\n\nIf they're still deciding: Is there anything you need from me to help with the decision? What's your expected timing? Agree on a follow-up date.\n\nIf price is a concern: Is it the total budget, or are you comparing another bid? Review the product, quantities, prep, trim and installation scope before discussing alternatives. Offer options that fit the project without promising a discount.\n\nIf the project is on hold: Thanks for letting me know. When would it make sense for me to check back?\n\nIf they chose someone else: I appreciate you considering us. Would you mind sharing what made the difference? I'd like the opportunity to earn a future job.\n\nVoicemail: Hi [First Name], this is [My Name] with Blue Heron Flooring Group. I'm following up on your flooring quote and would be happy to answer any questions. You can call or reply to my text whenever you have a chance. Thank you!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.118Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_info": {
+      "text": "Hi [First Name], [Intro]. To put your flooring quote together, please send me the current plans, room-by-room selections or allowances, and the lots or addresses with your target install dates. Include any stairs, trim or prep work you want us to cover.\n\nSend what you have and I'll let you know if anything else is needed. I appreciate the opportunity to quote it!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.122Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_intro": {
+      "text": "Hi [First Name], [Intro]. We're a local, family-owned flooring company here in Wilmington. I'd appreciate the opportunity to quote your upcoming homes{ at [Community]}. We can help with selections, materials and installation. Who would be the best person to speak with about getting on your bid list?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.125Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_next": {
+      "text": "Hi [First Name], [Intro]. How are things going{ at [Community]}? I'd love to help with the next homes or phase. What do you have coming up, and when are you expecting to need flooring? Send me the plans when you're ready and we can get ahead of the selections and scheduling.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.131Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_quote": {
+      "text": "Hi [First Name], [Intro]. Thank you for the opportunity to quote the flooring{ for [Community]}! Here are the details: [Quote Link]\n\nYou can review the scope and sign right from the link. Let me know if you'd like to walk through the selections, quantities or allowances together. I look forward to working with you!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.135Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_ready": {
+      "text": "Hi [First Name], [Intro]. Are we still on track for flooring{ at [Address]} on [Install Date]? Please confirm the areas are clear, the required work ahead of us is complete, and site access and power are available.\n\nLet me know about any remaining work or overlapping trades so we can coordinate before the crew heads out. Thank you!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.138Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_review": {
+      "text": "Hi [First Name], [Intro]. Thank you again for trusting us with the flooring{ at [Community]}! Would you take a minute to share your experience working with us in a Google review? Hearing from a builder helps others understand what it's like to have us on their job.\n\n[Review Link]\n\nYour recommendation means a lot to our family-owned business. I really appreciate it!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.141Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_sched": {
+      "text": "Hi [First Name], [Intro]. We have the flooring installation{ at [Address]} scheduled for [Install Date]{ at [Install Time]}.{ [Installer] will be your installer.}\n\nPlease confirm site access and let me know if anything has changed with the build schedule. We'll check readiness with you before the crew heads out. Looking forward to getting it done!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.144Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "bld_walk": {
+      "text": "Hi [First Name], [Intro]. I'd like to walk the job{ at [Community]} with you so we can review the flooring scope, site conditions and timing before I finalize the quote. What day works best for you this week?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.149Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_f1": {
+      "text": "Hi [First Name], [Intro]. Have you had a chance to look over [Project]? I'd love to hear what you think and answer any questions. Here's the link again so you have it handy: [Quote Link]",
+      "subject": "Your flooring quote from Blue Heron Flooring Group",
+      "updatedAt": "2026-09-29T12:00:00.162Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_f2": {
+      "text": "Hi [First Name], [Intro]. Are you still considering [Project], or has your timing changed? If there's something you'd like to revisit, I'm happy to talk it through. Here's the link: [Quote Link]\n\nI appreciate the opportunity to earn your business!",
+      "subject": "Your flooring quote from Blue Heron Flooring Group",
+      "updatedAt": "2026-09-29T12:00:00.166Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_quote": {
+      "text": "Hi [First Name], [Intro]. Thank you for the opportunity to help with your flooring! Here is [Project]: [Quote Link]\n\nYou can review the details, choose your option and sign right from the link. I look forward to working with you and am happy to answer any questions!",
+      "subject": "Your flooring quote from Blue Heron Flooring Group",
+      "updatedAt": "2026-09-29T12:00:00.169Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_remind": {
+      "text": "Hi [First Name], [Intro]. We're looking forward to your flooring installation [When]{ at [Install Time]}.{ [Installer] will be there.}\n\nPlease have the areas ready as discussed and make sure we can access the home. If you have any questions about getting ready, just let me know!",
+      "subject": "Your flooring installation",
+      "updatedAt": "2026-09-29T12:00:00.172Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_review": {
+      "text": "Hi [First Name], [Intro]. Thank you again for trusting us with your flooring! Would you take a minute to share your experience in a Google review? Mentioning what we helped you with is especially helpful to others considering us.\n\n[Review Link]\n\nYour recommendation means a lot to our family-owned business. I really appreciate it!",
+      "subject": "Thank you for choosing Blue Heron Flooring Group",
+      "updatedAt": "2026-09-29T12:00:00.175Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "client_sched": {
+      "text": "Hi [First Name], [Intro]. We have your flooring installation scheduled for [Install Date]{ at [Install Time]}{ at [Address]}.{ [Installer] will be your installer.}\n\nWe look forward to getting your new floors in! If you have any questions before then, just reply here.",
+      "subject": "Your flooring installation",
+      "updatedAt": "2026-09-29T12:00:00.178Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_call": {
+      "text": "Hi [First Name], this is [My Name] with Blue Heron Flooring Group here in Wilmington. Do you have a quick minute?\n\nIf they have time: We supply flooring materials to contractors who handle their own installation, and I'd appreciate the opportunity to quote an upcoming job for you.\n\nAsk and listen:\n- What types of jobs are you working on?\n- Which flooring products do you buy most often?\n- What matters most when choosing a supplier: price, availability, product options or help with the order?\n- Do you have a job coming up that I could price?\n\nNext step: Send me the product and color, quantity or measurements, and when you need it. I'll check pricing and availability and get a written quote together for you.\n\nIf they're happy with their supplier: I understand. I'd be glad to be another option when you need one. May I send you my contact information?\n\nIf they're busy, ask for a better time to connect. For voicemail, leave a brief introduction and offer to price their next materials order.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.182Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_check": {
+      "text": "Hi [First Name], [Intro]. How did the flooring job go{ at [Address]}? I'd like to hear how the material worked out and whether there was anything we could have done better with your order. I appreciate the opportunity to work with you!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.185Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_email": {
+      "text": "Hi [First Name],\n\n[Intro]. We're a local, family-owned flooring company here in Wilmington, and we supply hardwood, LVP, laminate, tile and carpet to contractors throughout the Cape Fear area.\n\nIf you handle your own installation, we'd appreciate the opportunity to be your source for materials{ at [Their Company]}. Send me the product and color, the quantity or measurements, and when you need it. I'll put together a written quote and check availability so you can plan the job.\n\nWe're also happy to help compare products and make sure the quote includes the accessories you need.\n\nDo you have an upcoming job I could price for you?\n\nThank you,\n[My Name]",
+      "subject": "Flooring materials for your next job{ at [Their Company]}",
+      "updatedAt": "2026-09-29T12:00:00.188Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_eta": {
+      "text": "Hi [First Name], [Intro]. Your [Material]{ for [Address]} is expected to arrive on [Delivery Date]. I'll confirm when it's received and ready so we can coordinate pickup or delivery. Let me know if your job timing has changed.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.191Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_f1": {
+      "text": "Hi [First Name], [Intro]. Have you had a chance to review your materials quote? Here's the link again: [Quote Link]\n\nIs the product and quantity still what you need, and when are you planning to start the job? I'm happy to answer any questions.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.194Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_f2": {
+      "text": "Hi [First Name], [Intro]. Are you still considering the materials quote, or has something changed with the job? Here's the link if you need it: [Quote Link]\n\nIf you'd like to compare another product or revisit the quantities, I'm happy to help. I appreciate the opportunity to earn your business!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.197Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_in": {
+      "text": "Hi [First Name], [Intro]. Your [Material] has arrived! Let me know what works for pickup or delivery and we'll coordinate the details.\n\nWhen you receive it, please check the product, color, quantity and condition before installation. If anything looks off, send me a photo and let me know right away so we can help resolve it. Thank you!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.201Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_intro": {
+      "text": "Hi [First Name], [Intro]. We're a local, family-owned flooring company here in Wilmington, and we also supply materials to contractors. If you have an upcoming job, I'd appreciate the opportunity to price the flooring for you. What types of flooring do you buy most often?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.205Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_next": {
+      "text": "Hi [First Name], [Intro]. How's business? I'd appreciate the opportunity to price the materials for your next job. Send me the product, quantity and when you need it, and I'll check pricing and availability for you. If you're still working through selections, I'm happy to help with that too!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.208Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_order": {
+      "text": "Hi [First Name], [Intro]. Thank you for your order! We have your [Material] order confirmed. I'll send you the expected arrival date once it's confirmed with the supplier and keep you updated if anything changes. I appreciate your business!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.212Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_price": {
+      "text": "I understand. Can you tell me a little more about what you're comparing our quote with?\n\nListen before responding. Ask whether the concern is the total budget or a lower quote on the same product.\n\nIf they're comparing quotes: Let's make sure we're looking at the same thing. Is it the same manufacturer, style, color, size and grade, with the same order quantity? Are accessories, freight, delivery and tax included in both totals?\n\nReview the actual quotes if they're willing to share. Explain any differences plainly, without assuming the other supplier missed something. Check availability and lead times as part of the comparison.\n\nIf the total is beyond budget: What budget are you trying to stay within? I can see whether there's another product that fits the look and performance you need.\n\nIf they ask for a lower price: I'll review the pricing and let you know what's possible. Don't promise a match or discount before checking. Don't reduce the required material quantity just to lower the total.\n\nIf they decide to buy elsewhere: Thank you for giving us the opportunity. I'd still appreciate the chance to quote your next job.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.216Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_quote": {
+      "text": "Hi [First Name], [Intro]. Thank you for the opportunity to price your materials! Here's the quote: [Quote Link]\n\nThis is for materials only. Please review the product, color, quantities and included accessories, and let me know if anything needs adjusting. When you're ready, we'll confirm availability and timing before placing the order.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.219Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_review": {
+      "text": "Hi [First Name], [Intro]. Thank you again for purchasing your flooring materials through us! Would you take a minute to share your experience in a Google review? A few words about the materials and service we provided would be a big help to other contractors considering us.\n\n[Review Link]\n\nI really appreciate your business and your recommendation!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.224Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "con_takeoff": {
+      "text": "I'd be happy to price it for you. Let me get a few details so the quote covers what you need.\n\nAsk and record:\n- What product, style, color and size are you using? Is there an exact SKU, or would you like options?\n- What's the measured area? Is your quantity net square footage, or does it already include waste? Who measured it?\n- What's the layout: straight, diagonal, herringbone or another pattern? Are there multiple widths, stairs or a carpet pattern match?\n- What accessories do you need: underlayment, moisture barrier, adhesive, pad, transitions, stair parts or trim? Confirm quantities and compatibility.\n- When do you need it, and is this pickup or delivery? Confirm the location and any access or unloading requirements.\n- Whose name and company should the quote be under?\n\nWaste discussion: Does your quantity already include waste, or would you like us to calculate it? We normally allow 10% for straight-lay hardwood, LVP and laminate; 15% for tile; and 18% for diagonal or herringbone. Carpet is figured from the layout and quote sheet, including roll width and pattern match. Confirm the allowance for the actual product and layout before finalizing. Don't add waste twice.\n\nBefore ending the call, repeat the product, net area, waste allowance, order quantity, accessories and required date. Round the order to full cartons or the product's selling unit and have the contractor confirm the final quantity.\n\nClose: I'll check pricing and availability and send you a written quote. We'll confirm the order details and timing before anything is placed.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.228Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "quote_email": {
+      "text": "Thank you for the opportunity to help with your flooring! Your quote is ready below.{ We've included [Options Count] options so you can compare them side by side.}\n\nTake a look when you have a chance and let us know what you think. We're happy to answer questions or walk through the options with you, and we look forward to working together!",
+      "subject": "Your flooring quote from [Company]{: [Project Name]}",
+      "updatedAt": "2026-09-29T12:00:00.232Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "quote_sms": {
+      "text": "Hi{ [First Name]}, thank you for the opportunity to help with your flooring! Your quote from [Company] is ready{, with [Options Count] options to compare}: [Quote Link]\n\nYou can review the details and sign right from the link. We're happy to answer any questions!{ [Contact Line]}",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.238Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_checkin": {
+      "text": "Hi [First Name], [Intro]. I hope you're doing well and business is going strong! I look forward to staying connected. We're here whenever you or your clients need help with flooring.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.242Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_down": {
+      "text": "Hi [First Name], [Intro]. I wanted to share our Seller's Solutions Program for your next listing. Sellers put $100 down, we typically install within two weeks, and the balance is paid at closing. Here's the flyer: [Program Link]\n\nDo you have a seller this could help?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.245Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_e_lunch": {
+      "text": "Hi [First Name],\n\nI wanted to reach out and see if we could schedule a Lunch & Learn with your team at [Agency].\n\nAt Blue Heron Flooring Group, we work closely with local real estate professionals to help their clients make smart flooring decisions when buying or selling a home.\n\nWe’d love to bring lunch for your office and spend about 20 minutes covering a few topics that can help your agents better serve their clients:\n\n* How flooring impacts a home’s value and marketability\n* What today’s buyers are looking for in flooring\n* How to navigate flooring concerns during inspections and negotiations\n* Our Seller’s Solutions Program, which allows sellers to update their flooring for just $100 down, with the remaining balance paid at closing\n\nOur goal is to be a valuable resource for your team, whether that’s helping prepare a listing for the market or assisting buyers after closing.\n\nWould your team have some availability in the next few weeks? We’d be happy to work around your schedule.\n\nThank you,",
+      "subject": "A free Lunch & Learn for your office",
+      "updatedAt": "2026-09-29T12:00:00.249Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_e_lunch_after": {
+      "text": "Hi [First Name],\n\nThank you for taking the time to join us for our Lunch & Learn at your office! It was a pleasure meeting you and your team. I hope you walked away with a few ideas that will help you better serve your clients and get the most value out of their homes.\n\nI wanted to follow up with a quick reminder of a few ways we can be a resource for you and your clients:\n\n* Free Pre-Listing Flooring Consultations: We’ll evaluate the existing floors and help determine which improvements are worth making before listing. Sometimes the best advice is to leave things alone!\n* Seller’s Solutions Program: Sellers can have their flooring replaced for just $100 down, with most projects completed within two weeks and the remaining balance paid at closing. It’s a great way to help sellers maximize their home’s appeal without the upfront expense. ([View Our Seller's Solutions Program]([Program Link])\n* Fast, Reliable Quotes: We aim to have proposals back within 24 hours so you and your clients can make decisions quickly.\n* Buyer Consultations: Whether your buyers want to replace flooring before moving in or need help understanding renovation costs before making an offer, we’re happy to help.\n\nOur goal is simple: Make your job easier, help your clients make smart decisions, and be a flooring resource you can confidently recommend.\n\nIf you have an upcoming listing or a buyer who could use our help, just send me the address and we’ll take it from there.\n\nI appreciate the opportunity to get to know your team and look forward to working together!\n\nThank you,",
+      "subject": "Thank you for joining our Lunch & Learn",
+      "updatedAt": "2026-09-29T12:00:00.253Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_f1": {
+      "text": "Hi [First Name], [Intro]. I wanted to follow up on my introduction. I'd love to be a resource when flooring comes up with one of your buyers or sellers. Would you like me to send over our Seller's Solutions Program flyer so you have it handy?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.257Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_f2": {
+      "text": "Hi [First Name], [My Name] with Blue Heron Flooring Group. I'll leave this with you for now, but I'd appreciate the opportunity to help whenever a client needs flooring. Feel free to save my number and reach out when the time is right!",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.260Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_inspect": {
+      "text": "Hi [First Name], [Intro]. If flooring comes up on an inspection or repair request, we're happy to take a look and help you work through the options. We provide a written quote within 24 hours of the consultation so you have something clear to work with. Just send me the address and the flooring concern.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.264Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_intro": {
+      "text": "Hi [First Name], [Intro]. We're a local, family-owned flooring company here in Wilmington, and I'd love to be a resource for you and your clients. We help with everything from getting a listing ready to updating a buyer's new home. Would it be helpful if I sent you a little information about us?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.267Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_lunch": {
+      "text": "Hi [First Name], [Intro]. We'd love to bring lunch to your office{ at [Agency]} and spend about 20 minutes sharing practical flooring advice for your listings, including our $100-down Seller's Solutions Program. Who would be the best person to coordinate that with?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.271Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_met": {
+      "text": "Hi [First Name], [Intro]. It was a pleasure meeting with you! I appreciate your time and look forward to being a resource for you and your clients. Feel free to save my number and reach out whenever I can help.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.274Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_offer": {
+      "text": "Hi [First Name], [Intro]. If you have a seller who's unsure whether to replace their floors before listing, we're happy to walk the home and give an honest recommendation at no charge. Sometimes the floors are fine as they are. Do you have an upcoming listing where that would be helpful?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.278Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_open": {
+      "text": "Hi [First Name], [Intro]. I saw you have an open house coming up{ at [Listing Address]} and would love to stop by, introduce myself and leave you some information about our Seller's Solutions Program. Is there a good time for a quick hello?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.282Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_sign": {
+      "text": "Hi [First Name], [Intro]. I saw your sign [Sign Place] and wanted to introduce myself. We're a local, family-owned flooring company here in Wilmington. Our Seller's Solutions Program lets sellers update their floors with $100 down and pay the balance at closing. Would you like me to send you the details?",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.287Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_sold": {
+      "text": "Hi [First Name], [Intro]. Congratulations on the sale of [Listing]! I hope everything went smoothly. If your buyers need help making their new home their own, we'd be happy to be a resource.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.291Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_thanks": {
+      "text": "Hi [First Name], [Intro]. Thank you for sending [Client Name] our way! I really appreciate you trusting us with your clients. We'll take great care of them and keep you informed along the way.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.306Z",
+      "updatedBy": "Marcus Reid"
+    },
+    "rtx_update": {
+      "text": "Hi [First Name], [Intro]. I wanted to touch base about [Client Name]'s flooring project. Is there a listing or closing deadline we should keep in mind? I appreciate the referral and want to make sure we're keeping you informed on what matters to you.",
+      "subject": "",
+      "updatedAt": "2026-09-29T12:00:00.310Z",
+      "updatedBy": "Marcus Reid"
+    }
+  }
+}

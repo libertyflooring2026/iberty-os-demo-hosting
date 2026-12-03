@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Finance · Liberty OS</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#fff;--ink:#111318;--ink-2:#3b414b;--muted:#6b7280;--faint:#9aa2ad;
+  --line:#e8eaee;--line-strong:#dfe3e8;--accent:#185FA5;--accent-050:#eef5fc;--navy:#172e56;
+  --ok:#1a7f5a;--ok-bg:#e8f6ef;--warn:#b45309;--warn-bg:#fdf3e6;--err:#c0392b;--err-bg:#fdeceb;
+  --r:12px;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.top{background:var(--navy);color:#fff;padding:12px 16px calc(12px) ;padding-top:calc(12px + env(safe-area-inset-top));position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
+.top img{height:26px}
+.top .t{font-weight:700;font-size:15px;letter-spacing:-.01em;flex:1}
+.top .t small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.top button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:15;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;font:inherit;font-size:13.5px;color:var(--muted);padding:12px 14px;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer;font-weight:550}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:650}
+nav .badge{background:var(--err);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;margin-left:4px}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:4px 0 4px}
+h3{font-size:15px;font-weight:650;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);cursor:default}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.link{cursor:pointer}.stat.link:hover{border-color:var(--accent)}
+label{display:block;font-size:12.5px;color:var(--ink-2);font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-050)}
+input[type=checkbox]{width:auto;min-height:0;margin-right:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;min-height:42px;text-decoration:none}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.d{color:var(--err);border-color:#f0c4bf}
+.btn.s{min-height:34px;padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:13px;color:var(--ink-2);background:var(--accent-050);border-radius:8px;padding:10px 12px;margin:10px 0}
+.warn{background:var(--warn-bg);color:#7a3e05}
+.err{background:var(--err-bg);color:#8a1f15}
+.okn{background:var(--ok-bg);color:#0f5a3e}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:650;background:#eef0f3;color:var(--ink-2);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.err{background:var(--err-bg);color:var(--err)}.pill.blue{background:var(--accent-050);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--err)}.posv{color:var(--ok)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all}
+.list .it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.list .it .m{flex:1;min-width:0}
+.list .it .m b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.list .it .m span{font-size:12.5px;color:var(--muted)}
+.rowcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.rowcard.ex{opacity:.55}
+.rowcard .h{display:flex;gap:8px;align-items:baseline}
+.rowcard .h .d{flex:1;min-width:0;font-weight:600}
+.rowcard .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.months{display:grid;grid-template-columns:44px repeat(12,1fr);gap:3px;font-size:11px;align-items:center}
+.months .c{height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px}
+.c.validated{background:var(--ok)}.c.statement_unvalidated{background:#3f8f74}.c.exception{background:#7a2f8f}.c.transactions_only{background:#5b9bd5}.c.partial{background:#e0a33a}.c.missing{background:var(--err)}.c.before_records{background:#d6dae0;color:#666}.c.future,.c.none{background:#f0f2f5}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.up{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.up .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:4px;background:#e8eaee;border-radius:2px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--accent)}
+.gate{max-width:440px;margin:30px auto}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#f7f9fb;border-radius:8px;padding:12px}
+.modal{position:fixed;inset:0;background:rgba(17,19,24,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:400px;width:100%}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111318;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:60;max-width:92vw;box-shadow:0 10px 30px rgba(16,24,40,.2)}
+details summary{cursor:pointer;font-weight:600;font-size:13.5px}
+@media (max-width:620px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><img src="/brand/liberty-mark-white.svg" alt=""><div class="t">Finance<small>Liberty OS · owner only</small></div><button id="lockBtn" class="hide" type="button">Lock</button></div>
+<nav id="nav" class="hide"></nav>
+<main id="main"><div class="card">Loading…</div></main>
+<div id="toast" class="toast hide"></div>
+
+<script>
+'use strict';
+/*
+ * Liberty OS — Financial Command Center (Dana only), served from Finance's OWN web address.
+ * This page holds no data of its own and uses NO browser storage. Everything comes from /api/finance on this address.
+ * The session is a host-only, HttpOnly cookie (this page's scripts cannot read it; no other address receives it).
+ * Every request carries the header X-Oak & Stone-Finance (other websites cannot send it to this address).
+ * Unlocking needs Dana's Liberty OS PIN + finance passphrase + authenticator code (or a recovery code).
+ * The session ends: Lock, closing or reloading the page (best effort), 5 minutes with the page hidden,
+ * 20 minutes without activity, or 8 hours — whichever comes first.
+ */
+(function(){
+var S={ unlocked:false, view:'overview', arg:null, data:{}, idleTimer:null, hiddenTimer:null, urls:[], appUrl:null };
+var IDLE_MS=20*60*1000, HIDDEN_MS=5*60*1000;
+var $main=document.getElementById('main'), $nav=document.getElementById('nav'), $lock=document.getElementById('lockBtn');
+
+// ---------- helpers ----------
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function money(c){ if(c==null||c==='')return '—'; c=Number(c); var neg=c<0, n=Math.abs(c), w=Math.floor(n/100), f=n%100; return (neg?'-':'')+'$'+String(w).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+(f<10?'0':'')+f; }
+function amt(c){ return '<span class="'+(c<0?'neg':c>0?'posv':'')+'">'+money(c)+'</span>'; }
+function plainAmt(c){ if(c==null)return ''; var neg=c<0,n=Math.abs(c); return (neg?'-':'')+Math.floor(n/100)+'.'+((n%100)<10?'0':'')+(n%100); }
+function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.classList.remove('hide'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.add('hide'); },4200); }
+function headers(extra){ var h={'X-Oak & Stone-Finance':'1'}; for(var k in (extra||{}))h[k]=extra[k]; return h; }
+function backLink(){ return S.appUrl?'<a class="btn" href="'+esc(S.appUrl)+'" rel="noopener noreferrer">Back to Liberty OS</a>':''; }
+// Closing or reloading the page ends the session on the server (best effort; the idle timeout is the backstop).
+window.addEventListener('pagehide',function(){ if(!S.unlocked)return; try{ fetch('/api/finance/auth/logout',{method:'POST',headers:headers(),keepalive:true,cache:'no-store',credentials:'same-origin'}); }catch(e){} S.unlocked=false; });
+
+/** Forget everything financial on screen and in memory (and any file links). */
+function wipe(){
+  S.unlocked=false; S.data={};
+  S.urls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); S.urls=[];
+  $main.innerHTML=''; $nav.innerHTML=''; $nav.classList.add('hide'); $lock.classList.add('hide');
+}
+
+function api(method,path,body,opts){
+  opts=opts||{};
+  var o={method:method,headers:headers(opts.headers),cache:'no-store',credentials:'same-origin'};
+  if(opts.raw){ o.body=opts.raw; o.headers['Content-Type']='application/octet-stream'; }
+  else if(body!==undefined){ o.body=JSON.stringify(body); o.headers['Content-Type']='application/json'; }
+  return fetch(path,o).then(function(r){
+    if(opts.blob&&r.ok) return r.blob().then(function(b){ return {ok:true,blob:b,headers:r.headers}; });
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(r.status===401&&j.error==='finance_locked'&&!opts.gate){ wipe(); boot(); throw new Error('finance_locked'); }
+      if(r.status===401&&j.error==='reauth_required'&&!opts.noReauth){ return askCode('For this action, enter a fresh code from your authenticator app.').then(function(){ return api(method,path,body,Object.assign({},opts,{noReauth:true})); }); }
+      if(!r.ok){ var e=new Error(j.message||('Request failed ('+r.status+')')); e.code=j.error; e.details=j.details; e.status=r.status; throw e; }
+      return j;
+    });
+  });
+}
+
+function askCode(msg){
+  return new Promise(function(resolve,reject){
+    var m=document.createElement('div'); m.className='modal';
+    m.innerHTML='<div class="card"><h3>Authenticator code</h3><p class="sub">'+esc(msg)+'</p><input id="rc" autocomplete="one-time-code" maxlength="20" placeholder="6-digit code or a recovery code"><div class="btns"><button class="btn p" id="rcOk">Continue</button><button class="btn" id="rcNo">Cancel</button></div><div id="rcErr"></div></div>';
+    document.body.appendChild(m); m.querySelector('#rc').focus();
+    m.querySelector('#rcNo').onclick=function(){ m.remove(); reject(new Error('Cancelled')); };
+    m.querySelector('#rcOk').onclick=function(){
+      api('POST','/api/finance/auth/reauth',{code:m.querySelector('#rc').value},{noReauth:true}).then(function(){ m.remove(); resolve(); })
+        .catch(function(e){ m.querySelector('#rcErr').innerHTML='<div class="note err">'+esc(e.message)+'</div>'; });
+    };
+  });
+}
+
+// ---------- idle / hidden lock ----------
+function touch(){ clearTimeout(S.idleTimer); if(S.unlocked)S.idleTimer=setTimeout(function(){ lock('Locked after 20 minutes without activity.'); },IDLE_MS); }
+['click','keydown','touchstart','scroll'].forEach(function(ev){ document.addEventListener(ev,touch,{passive:true}); });
+document.addEventListener('visibilitychange',function(){
+  clearTimeout(S.hiddenTimer);
+  if(document.visibilityState==='hidden'&&S.unlocked) S.hiddenTimer=setTimeout(function(){ lock('Locked: the page was in the background for 5 minutes.'); },HIDDEN_MS);
+});
+window.addEventListener('pageshow',function(e){ if(e.persisted){ wipe(); boot(); } });   // never show a page restored from the back/forward cache
+function lock(msg){
+  wipe();
+  fetch('/api/finance/auth/logout',{method:'POST',headers:headers(),cache:'no-store',credentials:'same-origin'}).catch(function(){}).then(function(){ boot(); if(msg)toast(msg); });
+}
+$lock.onclick=function(){ lock('Finance locked.'); };
+
+// ---------- gate (set-up / unlock) ----------
+function renderGate(st){
+  $nav.classList.add('hide'); $lock.classList.add('hide');
+  if(!st.enrolled){
+    if(!st.storage||!st.storage.available){ $main.innerHTML='<div class="gate card"><h2>Storage unavailable</h2><div class="note err">'+esc((st.storage&&st.storage.error)||'The financial database cannot be opened on this server.')+'</div></div>'; return; }
+    if(!st.keyConfigured||!st.setupCodeConfigured) return renderServerSetup(st);
+    return renderEnroll();
+  }
+  if(st.reenrollAllowed&&S.arg==='reenroll') return renderEnroll();
+  renderUnlock();
+}
+function randHex(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+function renderServerSetup(st){
+  var key=randHex(32), code=randHex(12);
+  $main.innerHTML='<div class="gate card" style="max-width:620px"><h2>Set up Finance — step 1 of 2</h2><p class="sub">Two private values must be added to the server in the Render dashboard. They never go in chat, email or the app.</p>'+
+    (st.keyConfigured?'<div class="note okn">✓ FIN_DATA_KEY is set.</div>':'<h3>FIN_DATA_KEY — encrypts your statements and receipts</h3><p class="sub">A random key, made on this device just now (it was not sent anywhere). Save it in your password manager FIRST, then copy it into Render: without it, stored originals cannot be opened, even from a backup.</p><div class="mono" style="background:#f7f9fb;padding:10px;border-radius:8px">'+key+'</div><div class="btns"><button class="btn s" data-copy="'+key+'">Copy key</button></div>')+
+    (st.setupCodeConfigured?'<div class="note okn">✓ FIN_SETUP_CODE is set.</div>':'<h3 style="margin-top:16px">FIN_SETUP_CODE — a one-time set-up password</h3><p class="sub">Needed (with your PIN) to set up an authenticator, now and if you ever replace your phone. Save it in your password manager. Change it after set-up (and save the new one).</p><div class="mono" style="background:#f7f9fb;padding:10px;border-radius:8px">'+code+'</div><div class="btns"><button class="btn s" data-copy="'+code+'">Copy set-up code</button></div>')+
+    '<div class="note"><b>In Render:</b> open the liberty-backend service → <b>Environment</b> → <b>Add Environment Variable</b> → name and value as above → <b>Save Changes</b>. Render restarts the app (about a minute). Then reload this page.</div><div class="btns"><button class="btn p" id="reload">I added them — check again</button></div></div>';
+  $main.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick=function(){ navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ toast('Copied'); }); }; });
+  document.getElementById('reload').onclick=boot;
+}
+/* "Show what I'm typing": one tick box under a set of passphrase boxes flips them between dots and plain text (the PIN is left hidden). */
+function showBox(ids){
+  var first=document.getElementById(ids[0]); if(!first)return;
+  var last=document.getElementById(ids[ids.length-1]), lab=document.createElement('label');
+  lab.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0 2px;font-weight:600;cursor:pointer';
+  lab.innerHTML='<input type="checkbox" style="width:auto;margin:0"> Show what I’m typing';
+  lab.firstChild.onchange=function(e){ ids.forEach(function(i){ var el=document.getElementById(i); if(el){ el.type=e.target.checked?'text':'password'; el.autocapitalize='off'; el.spellcheck=false; } }); };
+  last.parentNode.insertBefore(lab,last.nextSibling);
+}
+function renderEnroll(){
+  $main.innerHTML='<div class="gate card"><h2>Set up Finance — step 2 of 2</h2><p class="sub">Finance has its own lock: your Liberty OS PIN, a passphrase, and a 6-digit code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password, or iPhone Passwords).</p>'+
+    '<label>Set-up code (FIN_SETUP_CODE from Render)</label><input id="sc" autocomplete="off"><label>Your Liberty OS PIN</label><input id="pin" inputmode="numeric" maxlength="4" type="password" autocomplete="off">'+
+    '<div class="btns"><button class="btn p" id="go">Continue</button>'+backLink()+'</div><div id="msg"></div></div>';
+  document.getElementById('go').onclick=function(){
+    api('POST','/api/finance/auth/enroll/start',{setupCode:val('sc'),pin:val('pin')},{gate:true}).then(function(r){ renderEnroll2(r); }).catch(showErr('msg'));
+  };
+}
+function renderEnroll2(r){
+  $main.innerHTML='<div class="gate card"><h2>Add Finance to your authenticator</h2>'+
+    '<p class="sub">On your phone, tap the link below (iPhone and most authenticator apps open it), or in the app choose <b>Add account → Enter a setup key</b> and type the key.</p>'+
+    '<div class="btns"><a class="btn" href="'+esc(r.otpauthUri)+'">Add to authenticator app</a></div>'+
+    '<label>Setup key</label><div class="mono" style="background:#f7f9fb;padding:10px;border-radius:8px;font-size:15px;letter-spacing:.06em">'+esc(r.secret.replace(/(.{4})/g,'$1 ').trim())+'</div>'+
+    '<label>Choose a finance passphrase (12+ characters — a short sentence works well)</label><input id="p1" type="password" autocomplete="new-password"><label>Type it again</label><input id="p2" type="password" autocomplete="new-password">'+
+    '<label>The 6-digit code your app shows now</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7">'+
+    '<div class="btns"><button class="btn p" id="fin">Finish set-up</button></div><div id="msg"></div><p class="sub" style="margin-top:10px">This set-up expires in '+r.expiresInMinutes+' minutes.</p></div>';
+  showBox(['p1','p2']);
+  document.getElementById('fin').onclick=function(){
+    if(val('p1')!==val('p2'))return showErr('msg')(new Error('The two passphrases do not match.'));
+    api('POST','/api/finance/auth/enroll/finish',{enrollId:r.enrollId,passphrase:val('p1'),code:val('code')},{gate:true}).then(function(x){ S.unlocked=true; renderRecovery(x.recoveryCodes); }).catch(showErr('msg'));
+  };
+}
+function renderRecovery(codes){
+  $main.innerHTML='<div class="gate card"><h2>Save your recovery codes</h2><p class="sub">If you lose your phone, each code below unlocks Finance ONCE (with your PIN and passphrase). Save them in your password manager or print them. They will not be shown again.</p><div class="codes">'+codes.map(function(c){ return '<div>'+esc(c)+'</div>'; }).join('')+'</div>'+
+    '<div class="btns"><button class="btn s" id="cp">Copy all</button></div><label><input type="checkbox" id="saved">I saved these codes somewhere safe</label><div class="btns"><button class="btn p" id="done" disabled>Open Finance</button></div></div>';
+  document.getElementById('cp').onclick=function(){ navigator.clipboard.writeText(codes.join('\n')).then(function(){ toast('Copied'); }); };
+  document.getElementById('saved').onchange=function(e){ document.getElementById('done').disabled=!e.target.checked; };
+  document.getElementById('done').onclick=function(){ codes.length=0; startApp(); };
+}
+function renderUnlock(){
+  $main.innerHTML='<div class="gate card"><h2>Unlock Finance</h2><p class="sub">Your Liberty OS PIN, your finance passphrase, and the 6-digit code from your authenticator app.</p>'+
+    '<label>Liberty OS PIN</label><input id="pin" inputmode="numeric" maxlength="4" type="password" autocomplete="off"><label>Passphrase</label><input id="pp" type="password" autocomplete="current-password"><label>Code (or a recovery code)</label><input id="code" autocomplete="one-time-code">'+
+    '<div class="btns"><button class="btn p" id="go">Unlock</button>'+backLink()+'</div><div id="msg"></div></div>';
+  var go=function(){ api('POST','/api/finance/auth/login',{pin:val('pin'),passphrase:val('pp'),code:val('code')},{gate:true}).then(function(x){ S.unlocked=true; if(x.usedRecoveryCode)toast('Recovery code used — '+x.recoveryCodesLeft+' left. Set up your authenticator again in Settings.'); startApp(); }).catch(showErr('msg')); };
+  showBox(['pp']);
+  document.getElementById('go').onclick=go;
+  document.getElementById('code').onkeydown=function(e){ if(e.key==='Enter')go(); };
+  document.getElementById('pin').focus();
+}
+function val(id){ var e=document.getElementById(id); return e?e.value:''; }
+function showErr(id){ return function(e){ if(e&&(e.message==='finance_locked'||e.message==='Cancelled'))return; var el=document.getElementById(id); if(el)el.innerHTML='<div class="note err">'+esc(e.message)+'</div>'; else toast(e.message); }; }
+
+function boot(){
+  clearTimeout(S.idleTimer); clearTimeout(S.hiddenTimer);
+  api('GET','/api/finance/auth/status',undefined,{gate:true}).then(function(st){
+    S.appUrl=st.appUrl||null;
+    if(st.enrolled&&st.sessionValid){ S.unlocked=true; return startApp(); }
+    S.unlocked=false;
+    renderGate(st);
+  }).catch(function(e){
+    $main.innerHTML='<div class="gate card"><div class="note err">'+esc(e.message)+'</div><div class="btns"><button class="btn" id="retry">Try again</button></div></div>';
+    document.getElementById('retry').addEventListener('click',function(){ location.reload(); });
+  });
+}
+
+// ---------- app ----------
+var VIEWS=[['overview','Overview'],['upload','Upload'],['review','Review'],['coverage','Coverage'],['transactions','Transactions'],['live','Live'],['accounts','Accounts'],['log','Activity log'],['settings','Settings']];
+function startApp(){
+  S.unlocked=true; touch(); $lock.classList.remove('hide'); $nav.classList.remove('hide');
+  var h=(location.hash||'').replace(/^#/,'').split('/'); go(h[0]||'overview',h[1]||null,true);
+}
+function renderNav(badges){
+  $nav.innerHTML=VIEWS.map(function(v){ var b=badges&&badges[v[0]]; return '<button data-v="'+v[0]+'" class="'+(S.view===v[0]?'on':'')+'">'+esc(v[1])+(b?'<span class="badge">'+b+'</span>':'')+'</button>'; }).join('');
+  $nav.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ go(b.getAttribute('data-v')); }; });
+}
+function go(view,arg,noHash){
+  S.view=view; S.arg=arg||null;
+  if(!noHash)try{ history.replaceState(null,'','#'+view+(arg?'/'+arg:'')); }catch(e){}
+  renderNav(S.data.badges);
+  $main.innerHTML='<div class="card">Loading…</div>';
+  var fn={overview:vOverview,upload:vUpload,review:vReview,coverage:vCoverage,transactions:vTransactions,live:vLive,accounts:vAccounts,log:vLog,settings:vSettings}[view]||vOverview;
+  try{ fn(arg); }catch(e){ $main.innerHTML='<div class="note err">'+esc(e.message)+'</div>'; }
+  window.scrollTo(0,0);
+}
+function accountsP(){ return api('GET','/api/finance/accounts').then(function(r){ S.data.accounts=r.accounts; S.data.types=r.types; return r.accounts; }); }
+function acctName(id){ var a=(S.data.accounts||[]).filter(function(x){ return x.id===id; })[0]; return a?a.name+(a.last4?' ·'+a.last4:''):'—'; }
+function acctOptions(sel,blank){ return (blank?'<option value="">'+esc(blank)+'</option>':'')+(S.data.accounts||[]).map(function(a){ return '<option value="'+esc(a.id)+'"'+(a.id===sel?' selected':'')+'>'+esc(a.name+(a.last4?' ·'+a.last4:''))+'</option>'; }).join(''); }
+var TYPE_LABEL={checking:'Checking',savings:'Savings',credit_card:'Credit card',line_of_credit:'Line of credit',loan:'Loan',other:'Other'};
+
+// ----- Overview
+function vOverview(){
+  Promise.all([api('GET','/api/finance/overview'),accountsP()]).then(function(x){
+    var o=x[0]; S.data.badges={review:o.needsReview||0}; renderNav(S.data.badges);
+    var c=o.capabilities;
+    $main.innerHTML='<h2>Financial Command Center</h2><p class="sub">Phase 1: secure records, statement import, review and coverage. Nothing here is posted to QuickBooks.</p>'+
+      (o.accounts===0?'<div class="note">Start by adding your bank and credit card accounts under <b>Accounts</b>, then upload statements.</div>':'')+
+      '<div class="grid">'+stat(o.needsReview,'imports to review','review')+stat(o.processing,'being read now','review')+stat(o.monthsMissingOrPartial,'months missing or partial','coverage')+stat(o.discontinuities,'balance breaks / gaps','coverage')+stat(o.transferSuggestions,'possible transfers to confirm','transactions')+stat(o.documents,'documents stored','upload')+stat(o.transactions,'transactions imported','transactions')+stat(o.accounts,'accounts','accounts')+'</div>'+
+      (o.disk&&o.disk.low?'<div class="note '+(o.disk.critical?'err':'warn')+'">Data disk: only '+Math.floor(o.disk.freeBytes/1048576)+' MB free. Increase the Render disk size before uploading more.</div>':'')+
+      (o.exceptions?'<div class="note err">'+o.exceptions+' approved statement'+(o.exceptions>1?'s have':' has')+' an unresolved exception (see Coverage).</div>':'')+
+      (o.recoveryCodesLeft<4?'<div class="note warn">Only '+o.recoveryCodesLeft+' recovery codes left. Re-run the authenticator set-up in Settings to get new ones.</div>':'')+
+      '<div class="card"><h3>What is built</h3>'+o.phases.map(function(p){ return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="pill '+(p.status==='built'?'ok':'')+'">'+(p.status==='built'?'Built':'Not started')+'</span> <b>Phase '+p.phase+'</b> — '+esc(p.title)+(p.note?'<div class="sub" style="margin:2px 0 0">'+esc(p.note)+'</div>':'')+'</div>'; }).join('')+'</div>'+
+      '<div class="card"><h3>Reading documents on this server</h3><div>'+cap(c.pdfLayout,'PDF statements with layout (best)')+cap(c.pdfText,'PDF text')+cap(c.ocr,'OCR for scanned statements')+cap(c.aiReadingEnabled,'AI reading (scans/photos) — '+(c.aiReadingEnabled?'on':'off, see Settings'))+'</div><p class="sub" style="margin-top:6px">CSV and OFX/QFX/QBO bank downloads are always supported and are the most reliable source.</p></div>'+
+      '<details class="card"><summary>Source of truth — which system is official for what</summary><div id="sot" class="sub" style="margin-top:8px">Loading…</div></details>';
+    $main.querySelectorAll('[data-go]').forEach(function(e){ e.onclick=function(){ go(e.getAttribute('data-go')); }; });
+    $main.querySelector('details').addEventListener('toggle',function(){ api('GET','/api/finance/source-of-truth').then(function(s){ document.getElementById('sot').innerHTML='<table><tr><th>Data</th><th>Official record</th><th>Liberty OS</th></tr>'+s.matrix.map(function(m){ return '<tr><td><b>'+esc(m.data)+'</b></td><td>'+esc(m.official)+'</td><td>'+esc(m.liberty)+'</td></tr>'; }).join('')+'</table>'; }); },{once:true});
+  }).catch(showErr('main'));
+}
+function stat(n,label,goView){ return '<div class="stat link" data-go="'+goView+'"><b>'+esc(n)+'</b><span>'+esc(label)+'</span></div>'; }
+function cap(on,t){ return '<div>'+(on?'<span class="pill ok">Yes</span>':'<span class="pill">No</span>')+' '+esc(t)+'</div>'; }
+
+// ----- Accounts
+function vAccounts(){
+  accountsP().then(function(list){
+    $main.innerHTML='<h2>Accounts</h2><p class="sub">Your bank, credit card, loan and credit-line accounts as they appear on statements. Only the last 4 digits are stored.</p>'+
+      '<div class="card list">'+(list.length?list.map(function(a){ return '<div class="it" data-id="'+esc(a.id)+'"><div class="m"><b>'+esc(a.name)+(a.last4?' ·'+esc(a.last4):'')+'</b><span>'+esc(TYPE_LABEL[a.type])+(a.institution?' · '+esc(a.institution):'')+(a.openingBalanceCents!=null?' · opening '+money(a.openingBalanceCents)+' on '+esc(a.openingBalanceDate)+' ('+(a.openingBalanceStatus==='reviewed'?'reviewed':'draft')+')':'')+(a.status==='closed'?' · closed':'')+'</span></div><span class="btn s">Edit</span></div>'; }).join(''):'<p class="sub">No accounts yet.</p>')+'</div>'+
+      '<div class="card" id="af"></div>';
+    acctForm(null);
+    $main.querySelectorAll('.it').forEach(function(it){ it.onclick=function(){ acctForm(list.filter(function(a){ return a.id===it.getAttribute('data-id'); })[0]); document.getElementById('af').scrollIntoView({behavior:'smooth'}); }; });
+  }).catch(showErr('main'));
+}
+function acctForm(a){
+  var f=document.getElementById('af');
+  f.innerHTML='<h3>'+(a?'Edit '+esc(a.name):'Add an account')+'</h3><div class="row"><div><label>Name</label><input id="an" value="'+esc(a?a.name:'')+'" placeholder="Operating checking"></div><div><label>Bank / issuer</label><input id="ai" value="'+esc(a?a.institution||'':'')+'"></div></div>'+
+    '<div class="row"><div><label>Type</label><select id="at">'+Object.keys(TYPE_LABEL).map(function(k){ return '<option value="'+k+'"'+(a&&a.type===k?' selected':'')+'>'+TYPE_LABEL[k]+'</option>'; }).join('')+'</select></div><div><label>Last 4 digits</label><input id="al" inputmode="numeric" maxlength="4" value="'+esc(a?a.last4||'':'')+'"></div></div>'+
+    '<div class="row"><div><label>Opening balance (optional)</label><input id="ob" inputmode="decimal" value="'+esc(a&&a.openingBalanceCents!=null?plainAmt(a.openingBalanceCents):'')+'" placeholder="Use when earlier statements are not available"></div><div><label>As of date</label><input id="od" type="date" value="'+esc(a?a.openingBalanceDate||'':'')+'"></div></div>'+
+    '<label><input type="checkbox" id="orv"'+(a&&a.openingBalanceStatus==='reviewed'?' checked':'')+'>I checked this opening balance against a statement</label>'+
+    '<p class="sub">For a credit card, line or loan, enter the amount OWED as a positive number.</p>'+
+    (a?'<label>Status</label><select id="as"><option value="active">Active</option><option value="closed"'+(a.status==='closed'?' selected':'')+'>Closed</option></select>':'')+
+    '<div class="btns"><button class="btn p" id="asv">'+(a?'Save changes':'Add account')+'</button>'+(a?'<button class="btn" id="anew">New account instead</button>':'')+'</div><div id="amsg"></div>';
+  document.getElementById('asv').onclick=function(){
+    var b={name:val('an'),institution:val('ai'),type:val('at'),last4:val('al'),openingBalance:val('ob'),openingBalanceDate:val('od')||null,openingReviewed:document.getElementById('orv').checked};
+    if(a){ b.id=a.id; b.version=a.version; b.status=val('as'); }
+    api('POST',a?'/api/finance/accounts/update':'/api/finance/accounts',b).then(function(){ toast(a?'Saved':'Account added'); vAccounts(); }).catch(showErr('amsg'));
+  };
+  if(a)document.getElementById('anew').onclick=function(){ acctForm(null); };
+}
+
+// ----- Live (bank and card feeds through Plaid, read-only)
+function when(iso){ if(!iso)return 'not yet'; var d=new Date(iso); return isNaN(d)?'—':d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+function vLive(){
+  clearTimeout(S.livePoll);
+  Promise.all([api('GET','/api/finance/bank/status'),accountsP()]).then(function(x){
+    var st=x[0], conns=st.connections||[], flat=[];
+    conns.forEach(function(c){ (c.accounts||[]).forEach(function(a){ flat.push(a); }); });
+    var h='<h2>Live bank and card activity</h2><p class="sub">Your accounts, linked read-only: balances and new transactions arrive on their own every few hours — no waiting for the month-end statement. Nothing here can move money, and your bank password is only ever typed on Plaid’s own page, never here.</p>';
+    if(!st.configured) h+='<div class="note warn"><b>Not switched on yet.</b> The server needs <b>'+st.missing.map(esc).join('</b> and <b>')+'</b> (from your Plaid dashboard) in Render → Environment. Then reload this page.</div>';
+    h+='<div class="card"><div class="btns"><button class="btn p" id="lk"'+(st.configured?'':' disabled')+'>Link a bank or card</button><button class="btn" id="lr"'+(conns.length?'':' disabled')+'>Refresh now</button></div><div id="lmsg"></div></div>';
+    conns.forEach(function(c){
+      h+='<div class="card"><h3>'+esc(c.institution)+' <span class="pill '+(c.status==='active'?'ok':'')+'">'+(c.status==='active'?'Connected':c.status==='needs_relogin'?'Needs you to sign in again':'Problem')+'</span></h3>'+
+        '<p class="sub">Last updated '+esc(when(c.lastSyncOkAt))+(c.historyReady?'':' · the bank is still preparing your first transactions — this fills in by itself')+(c.statusDetail&&c.status!=='active'?' · '+esc(c.statusDetail):'')+'</p>'+
+        (c.accounts||[]).map(function(a){
+          return '<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row"><div><b>'+esc(a.name)+(a.mask?' ·'+esc(a.mask):'')+'</b><div class="sub">'+(a.liability?'Owed ':'Balance ')+'<b>'+money(a.currentCents)+'</b>'+(a.availableCents!=null?' · '+(a.liability?'available credit ':'available ')+money(a.availableCents):'')+'</div></div>'+
+            '<div><label>Feeds this account in Oak & Stone</label><select data-map="'+esc(a.id)+'">'+acctOptions(a.accountId,'')+'<option value="__new">+ A new account…</option></select></div></div></div>';
+        }).join('')+
+        '<div class="btns">'+(c.status==='needs_relogin'?'<button class="btn p" data-relink="'+esc(c.id)+'">Sign in to '+esc(c.institution)+' again</button>':'')+'<button class="btn d" data-rm="'+esc(c.id)+'">Disconnect</button></div></div>';
+    });
+    h+='<div class="card"><h3>Recent activity from your banks</h3><div class="note">Straight from the banks, day by day. Pending purchases show as pending until the bank posts them. These are <b>not yet confirmed by a statement</b>, and they are kept separate from the Transactions page, which only counts approved statements.</div>'+
+      '<div class="row"><div><label>Account</label><select id="lA"><option value="">All linked accounts</option>'+flat.map(function(a){ return '<option value="'+esc(a.id)+'">'+esc(a.name+(a.mask?' ·'+a.mask:''))+'</option>'; }).join('')+'</select></div><div><label>Search</label><input id="lQ" placeholder="merchant or words"></div></div><div id="ll" class="sub" style="margin-top:8px">Loading…</div></div>';
+    $main.innerHTML=h;
+    var drawRows=function(){
+      var qs='bankAccountId='+encodeURIComponent(val('lA'))+'&q='+encodeURIComponent(val('lQ'));
+      api('GET','/api/finance/bank/live?'+qs).then(function(r){
+        document.getElementById('ll').innerHTML=r.rows.length?'<table><tr><th>Date</th><th>Description</th><th class="hide-sm">Account</th><th class="n">Amount</th></tr>'+r.rows.map(function(t){ return '<tr><td style="white-space:nowrap">'+esc(t.postedDate)+(t.pending?' <span class="pill">pending</span>':'')+'</td><td>'+esc(t.description||t.merchant||'')+'</td><td class="hide-sm">'+esc(t.account)+'</td><td class="n">'+amt(t.amountCents)+'</td></tr>'; }).join('')+'</table>':(conns.length?'Nothing yet. New transactions show up here by themselves.':'Link a bank or card to see its activity here.');
+      }).catch(showErr('ll'));
+    };
+    document.getElementById('lA').onchange=drawRows; document.getElementById('lQ').oninput=function(){ clearTimeout(S.lq); S.lq=setTimeout(drawRows,300); };
+    drawRows();
+    // Plaid's own page opens in a NEW tab, so this page never navigates away (leaving would end the finance session).
+    var watch=function(id){
+      var check=function(){
+        if(S.view!=='live')return;
+        api('POST','/api/finance/bank/link/check',{linkId:id}).then(function(r){
+          if(r.status==='waiting'){ S.livePoll=setTimeout(check,3000); return; }
+          if(r.status==='done'){ toast('Linked: '+r.connections.map(function(c){ return c.institution; }).join(', ')); vLive(); }
+          else document.getElementById('lmsg').innerHTML='<div class="note warn">'+(r.status==='expired'?'That sign-in page timed out. Start again.':'The sign-in was closed before a bank was linked. Start again when you are ready.')+'</div>';
+        }).catch(showErr('lmsg'));
+      };
+      clearTimeout(S.livePoll); check();
+      document.getElementById('lmsg').innerHTML='<div class="note">Finish signing in to your bank on the Plaid page that just opened. This page updates by itself when you are done. <button class="btn s" id="lchk">I’m done — check now</button></div>';
+      document.getElementById('lchk').onclick=function(){ clearTimeout(S.livePoll); check(); };
+    };
+    var begin=function(path,body){
+      var w=window.open('','_blank');
+      api('POST',path,body||{}).then(function(r){
+        if(w)w.location=r.url; else document.getElementById('lmsg').innerHTML='<div class="note warn">Your browser blocked the pop-up. <a class="btn" target="_blank" rel="noopener" href="'+esc(r.url)+'">Open the bank sign-in page</a></div>';
+        watch(r.linkId);
+      }).catch(function(e){ if(w)w.close(); showErr('lmsg')(e); });
+    };
+    document.getElementById('lk').onclick=function(){ begin('/api/finance/bank/link'); };
+    document.getElementById('lr').onclick=function(){ toast('Checking your banks…'); api('POST','/api/finance/bank/sync',{}).then(function(r){ var bad=(r.results||[]).filter(function(x){ return x.error; }); toast(bad.length?bad[0].institution+': '+bad[0].error:'Up to date'); vLive(); }).catch(showErr('lmsg')); };
+    $main.querySelectorAll('[data-relink]').forEach(function(b){ b.onclick=function(){ begin('/api/finance/bank/relink',{id:b.getAttribute('data-relink')}); }; });
+    $main.querySelectorAll('[data-rm]').forEach(function(b){ b.onclick=function(){ if(!confirm('Disconnect this bank? Its saved activity stays here; no new transactions will arrive until you link it again.'))return; api('POST','/api/finance/bank/remove',{id:b.getAttribute('data-rm')}).then(function(){ toast('Disconnected'); vLive(); }).catch(showErr('lmsg')); }; });
+    $main.querySelectorAll('[data-map]').forEach(function(sel){ sel.onchange=function(){ api('POST','/api/finance/bank/map',{bankAccountId:sel.getAttribute('data-map'),accountId:sel.value==='__new'?null:sel.value}).then(function(){ toast('Saved'); vLive(); }).catch(showErr('lmsg')); }; });
+  }).catch(showErr('main'));
+}
+
+// ----- Upload
+var Q=[];
+function vUpload(){
+  accountsP().then(function(){
+    $main.innerHTML='<h2>Upload</h2><p class="sub">Bank and card statements (PDF), bank downloads (CSV, OFX, QFX, QBO), and receipts or invoices (photo or PDF). You can pick many files at once. A file shows ✓ Saved only after the server has stored it safely.</p>'+
+      '<div class="card"><div class="row"><div><label>What are these?</label><select id="uk"><option value="statement">Bank / card statements or downloads</option><option value="receipt">Receipts</option><option value="vendor_invoice">Vendor invoices</option><option value="credit_memo">Credit memos</option><option value="loan_statement">Loan statements</option><option value="other">Other supporting documents</option></select></div>'+
+      '<div><label>Account (optional)</label><select id="ua">'+acctOptions('', 'Work it out from the file')+'</select></div></div>'+
+      '<div class="btns"><label class="btn p" style="margin:0">Choose files<input id="uf" type="file" multiple accept=".pdf,.csv,.ofx,.qfx,.qbo,.txt,.tsv,image/*" class="hide"></label><label class="btn" style="margin:0">Take a photo<input id="uc" type="file" accept="image/*" capture="environment" class="hide"></label></div>'+
+      '<p class="sub" style="margin-top:8px">Receipts are stored safely now; reading and matching them to transactions comes in Phase 3.</p></div><div class="card" id="uq"></div>';
+    var add=function(files){ Array.prototype.forEach.call(files,function(f){ Q.push({file:f,kind:val('uk'),account:val('ua'),state:'waiting',pct:0,msg:''}); }); drawQ(); pump(); };
+    document.getElementById('uf').onchange=function(e){ add(e.target.files); e.target.value=''; };
+    document.getElementById('uc').onchange=function(e){ add(e.target.files); e.target.value=''; };
+    drawQ();
+  }).catch(showErr('main'));
+}
+var pumping=false;
+function drawQ(){
+  var el=document.getElementById('uq'); if(!el)return;
+  if(!Q.length){ el.innerHTML='<p class="sub">No files chosen yet.</p>'; return; }
+  var st={waiting:['Waiting',''],uploading:['Uploading','blue'],saved:['✓ Saved','ok'],duplicate:['Already uploaded','blue'],unsupported:['Not supported','err'],failed:['Failed','err']};
+  el.innerHTML='<h3>This session’s uploads</h3>'+Q.map(function(q,i){ var s=st[q.state]; return '<div class="up"><div class="nm">'+esc(q.file.name)+' <span class="sub">'+(q.file.size<1048576?Math.max(1,Math.round(q.file.size/1024))+' KB':(q.file.size/1048576).toFixed(1)+' MB')+'</span>'+(q.state==='uploading'?'<div class="bar"><i style="width:'+q.pct+'%"></i></div>':'')+(q.msg?'<div class="sub" style="margin:2px 0 0;white-space:normal">'+esc(q.msg)+'</div>':'')+'</div><span class="pill '+s[1]+'">'+s[0]+'</span>'+(q.state==='failed'?'<button class="btn s" data-retry="'+i+'">Retry</button>':'')+'</div>'; }).join('')+
+    (Q.some(function(q){ return q.state==='saved'&&q.kind==='statement'; })?'<div class="btns"><button class="btn p" id="toRev">Go to Review</button></div>':'');
+  el.querySelectorAll('[data-retry]').forEach(function(b){ b.onclick=function(){ Q[+b.getAttribute('data-retry')].state='waiting'; drawQ(); pump(); }; });
+  var tr=document.getElementById('toRev'); if(tr)tr.onclick=function(){ go('review'); };
+}
+function pump(){
+  if(pumping)return; var q=Q.filter(function(x){ return x.state==='waiting'; })[0]; if(!q)return;
+  pumping=true; q.state='uploading'; drawQ();
+  var x=new XMLHttpRequest(); x.open('POST','/api/finance/documents');
+  var h=headers({'x-file-name':encodeURIComponent(q.file.name),'x-doc-kind':q.kind}); if(q.account)h['x-account-id']=q.account; x.withCredentials=true;
+  for(var k in h)x.setRequestHeader(k,h[k]); x.setRequestHeader('Content-Type','application/octet-stream');
+  x.upload.onprogress=function(e){ if(e.lengthComputable){ q.pct=Math.round(e.loaded/e.total*100); drawQ(); } };
+  x.onload=function(){
+    var j={}; try{ j=JSON.parse(x.responseText); }catch(e){}
+    if(x.status===200&&j.saved===true){ q.state=j.duplicate?'duplicate':'saved'; q.msg=j.duplicate?j.message:(q.kind==='statement'?'Reading it now — it will appear in Review.':''); }
+    else if(x.status===415){ q.state='unsupported'; q.msg=j.message||'Not supported.'; }
+    else if(x.status===401&&j.error==='finance_locked'){ q.state='failed'; q.msg='Finance locked — unlock and retry.'; pumping=false; wipe(); boot(); return; }
+    else if(x.status===429){ q.state='waiting'; q.msg='Server busy — retrying shortly…'; pumping=false; drawQ(); setTimeout(pump,8000); return; }
+    else { q.state='failed'; q.msg=j.message||('Upload failed ('+x.status+'). The file was NOT saved.'); }
+    pumping=false; drawQ(); touch(); pump();
+  };
+  x.onerror=function(){ q.state='failed'; q.msg='Connection lost. The file was NOT saved.'; pumping=false; drawQ(); pump(); };
+  x.send(q.file);
+}
+
+// ----- Review
+var STATUS={queued:['Waiting to be read',''],extracting:['Being read','blue'],needs_ocr:['Needs OCR / AI reading','warn'],preview:['Ready to review','blue'],approved:['Approved','ok'],rejected:['Rejected',''],failed:['Could not be read','err'],reversed:['Reversed','']};
+function checkPill(b){ if(b.check==='balanced')return '<span class="pill ok">Balance validated</span>'; if(b.check==='unbalanced')return '<span class="pill err">Off by '+money(b.differenceCents)+'</span>'; return '<span class="pill warn">No statement balances</span>'; }
+function vReview(id){
+  if(id)return vBatch(id);
+  Promise.all([api('GET','/api/finance/imports'),accountsP()]).then(function(x){
+    var list=x[0].imports, open=list.filter(function(b){ return ['preview','needs_ocr','failed','queued','extracting'].indexOf(b.status)>=0; }), done=list.filter(function(b){ return open.indexOf(b)<0; });
+    var ready=open.filter(function(b){ return b.status==='preview'&&b.approvable; }), sel=S.revSel=S.revSel||{};
+    Object.keys(sel).forEach(function(k){ if(!ready.some(function(b){ return b.id===k; }))delete sel[k]; });   // only what is still ready stays ticked
+    var item=function(b){ var s=STATUS[b.status]||[b.status,'']; var pick=b.status==='preview'&&b.approvable;
+      return '<div class="it" data-id="'+esc(b.id)+'">'+(ready.length?(pick?'<label class="pkw" style="margin:0;padding:2px 4px"><input type="checkbox" class="pk" data-pk="'+esc(b.id)+'"'+(sel[b.id]?' checked':'')+' aria-label="Select for approval"></label>':'<span class="pkw" style="display:inline-block;width:30px"></span>'):'')+'<div class="m"><b>'+esc(b.documentName||'Document')+(b.part?' (part '+(b.part+1)+')':'')+'</b><span>'+esc(b.accountId?acctName(b.accountId):'Account not chosen')+' · '+(b.periodStart?esc(b.periodStart)+' → '+esc(b.periodEnd):'period unknown')+' · '+(b.rowCount||0)+' rows'+(pick&&!b.rowCount&&b.openingCents!=null?' · <b>no activity — balance stayed '+money(b.openingCents)+'</b>':'')+'</span>'+(b.status==='preview'&&!b.approvable&&b.holdReason?'<span class="hold" style="display:block;color:var(--warn,#b45309)">Needs you: '+esc(b.holdReason)+'</span>':'')+'</div><div style="text-align:right"><span class="pill '+s[1]+'">'+s[0]+'</span><br>'+(b.status==='preview'||b.status==='approved'?checkPill(b):'')+'</div></div>'; };
+    var res=S.revResult, resHtml='';
+    if(res)resHtml='<div class="note '+(res.skipped?'warn':'okn')+'" id="bulkRes"><b>Approved '+res.approved+' statement'+(res.approved===1?'':'s')+'.</b>'+(res.skipped?' '+res.skipped+' left for you to review one at a time:<ul style="margin:4px 0 0 18px">'+res.results.filter(function(r){ return !r.ok; }).map(function(r){ return '<li>'+esc(r.name||'Document')+' — '+esc(r.reason)+'</li>'; }).join('')+'</ul>':'')+'<div class="btns" style="margin-top:6px"><button class="btn s" id="bulkX">Dismiss</button></div></div>';
+    var bar=ready.length?'<div class="note" id="bulkBar"><label style="display:block;margin:0"><input type="checkbox" id="pkAll"><b>Select all ready to approve ('+ready.length+')</b></label><div id="pkGo" style="margin-top:8px;display:none"><label style="display:block;margin:0 0 8px"><input type="checkbox" id="pkRev">I compared the rows of each selected statement with its original</label><div class="btns" style="margin:0"><button class="btn p" id="pkApprove" disabled>Approve selected</button></div></div><div class="sub" style="margin:6px 0 0">Only statements with nothing left to fix are offered. Ones with a balance difference, missing pages or an unconfirmed account stay unticked — open those one at a time.</div></div>':'';
+    $main.innerHTML='<h2>Review imports</h2><p class="sub">Nothing counts until you approve it. Each import is checked against the statement’s own beginning and ending balances.</p>'+resHtml+
+      '<div class="card list"><h3>Needs attention ('+open.length+')</h3>'+(open.some(function(b){ return b.status==='preview'; })?'<div class="sub" style="margin:0 0 8px">Reader improved, or a statement looks misread? <button class="btn s" id="reread">Read untouched waiting statements again</button> Ones you have already changed or checked are left alone.</div>':'')+bar+(open.length?open.map(item).join(''):'<p class="sub">All caught up.</p>')+'</div>'+
+      '<div class="card list"><h3>Done</h3>'+(done.length?done.slice(0,60).map(item).join(''):'<p class="sub">None yet.</p>')+'</div>';
+    $main.querySelectorAll('.it').forEach(function(it){ it.onclick=function(e){ if(e.target.closest&&e.target.closest('.pkw'))return; go('review',it.getAttribute('data-id')); }; });
+    var refresh=function(){ var n=Object.keys(sel).length, all=document.getElementById('pkAll'), go2=document.getElementById('pkGo'), ap=document.getElementById('pkApprove'), rv=document.getElementById('pkRev');
+      if(all){ all.checked=n>0&&n===ready.length; all.indeterminate=n>0&&n<ready.length; }
+      if(go2)go2.style.display=n?'block':'none';
+      if(ap){ ap.textContent='Approve '+n+' selected'; ap.disabled=!n||!(rv&&rv.checked); } };
+    $main.querySelectorAll('.pk').forEach(function(c){ c.onclick=function(e){ e.stopPropagation(); if(c.checked)sel[c.getAttribute('data-pk')]=1; else delete sel[c.getAttribute('data-pk')]; refresh(); }; });
+    var all=document.getElementById('pkAll'); if(all)all.onclick=function(){ var on=all.checked; ready.forEach(function(b){ if(on)sel[b.id]=1; else delete sel[b.id]; }); $main.querySelectorAll('.pk').forEach(function(c){ c.checked=on; }); refresh(); };
+    var rv=document.getElementById('pkRev'); if(rv)rv.onclick=refresh;
+    var ap=document.getElementById('pkApprove'); if(ap)ap.onclick=function(){
+      var items=ready.filter(function(b){ return sel[b.id]; }).map(function(b){ return {id:b.id,version:b.version}; });
+      if(!items.length||!(rv&&rv.checked))return;
+      if(!confirm('Approve '+items.length+' statement'+(items.length===1?'':'s')+'? Each is recorded as evidence. You can still reverse any one later.'))return;
+      ap.disabled=true; ap.textContent='Approving…';
+      api('POST','/api/finance/imports/approve-many',{items:items,reviewed:true}).then(function(r){ S.revSel={}; S.revResult=r; toast('Approved '+r.approved+(r.skipped?' · '+r.skipped+' need a closer look':'')+'.'); vReview(); })
+        .catch(function(e){ ap.disabled=false; refresh(); toast(e.message); }); };
+    var rr=document.getElementById('reread'); if(rr)rr.onclick=function(){ if(!confirm('Read every untouched waiting statement again? Anything you have already corrected, checked or decided is left alone.'))return; rr.disabled=true;
+      api('POST','/api/finance/imports/reread-waiting',{}).then(function(r){ S.revSel={}; toast('Reading '+r.queued+' statement'+(r.queued===1?'':'s')+' again'+(r.leftAlone?' · '+r.leftAlone+' left alone':'')+'…'); [2500,7000,15000].forEach(function(ms){ setTimeout(function(){ if(S.view==='review'&&!S.arg&&S.unlocked)vReview(); },ms); }); })
+        .catch(function(e){ rr.disabled=false; toast(e.message); }); };
+    var bx=document.getElementById('bulkX'); if(bx)bx.onclick=function(){ S.revResult=null; vReview(); };
+    refresh();
+    if(open.some(function(b){ return b.status==='queued'||b.status==='extracting'; }))setTimeout(function(){ if(S.view==='review'&&!S.arg&&S.unlocked)vReview(); },4000);
+  }).catch(showErr('main'));
+}
+var ISSUE={unreadable_date:'date unreadable',year_unknown:'year unknown',unreadable_amount:'amount unreadable',no_amount:'no amount',sign_unknown:'money in or out? — confirm',pending:'pending (not imported)',both_debit_and_credit:'both debit and credit filled',ocr_low_confidence:'OCR unsure'};
+function vBatch(id){
+  Promise.all([api('GET','/api/finance/imports/one?id='+encodeURIComponent(id)),accountsP()]).then(function(x){
+    var r=x[0], b=r.batch, rows=r.rows, edit=b.status==='preview', s=STATUS[b.status]||[b.status,''];
+    S.data.batch=r;
+    var dupLabel={new:'',duplicate:'<span class="pill blue">Already imported — will be linked, not added</span>',possible:'<span class="pill warn">Possible duplicate</span>'};
+    var html='<div class="btns" style="margin:0 0 10px"><button class="btn s" id="back">‹ All imports</button></div><h2>'+esc(r.document?r.document.name||'Document':'Import')+'</h2><p class="sub"><span class="pill '+s[1]+'">'+s[0]+'</span> · read with '+esc(b.methodDetail||b.method||'—')+(b.pagesTotal?' · '+b.pagesWithText+' of '+b.pagesTotal+' pages had text':'')+'</p>';
+    html+='<div class="card"><div class="row"><div><label>Account</label><select id="bA"'+(edit?'':' disabled')+'>'+acctOptions(b.accountId,'— choose —')+'</select></div><div><label>Period start</label><input id="bS" type="date" value="'+esc(b.periodStart||'')+'"'+(edit?'':' disabled')+'></div><div><label>Period end</label><input id="bE" type="date" value="'+esc(b.periodEnd||'')+'"'+(edit?'':' disabled')+'></div></div>'+
+      '<div class="row"><div><label>Beginning balance'+(r.liability?' (owed)':'')+'</label><input id="bO" inputmode="decimal" value="'+esc(plainAmt(b.openingCents))+'"'+(edit?'':' disabled')+'></div><div><label>Ending balance'+(r.liability?' (owed)':'')+'</label><input id="bC" inputmode="decimal" value="'+esc(plainAmt(b.closingCents))+'"'+(edit?'':' disabled')+'></div></div>'+
+      (edit?'<div class="btns"><button class="btn s" id="bSave">Save these</button><button class="btn s" id="viewDoc">View original</button></div>':'<div class="btns"><button class="btn s" id="viewDoc">View original</button></div>')+
+      '<table style="margin-top:12px"><tr><td>Beginning balance</td><td class="n">'+money(b.openingCents)+'</td></tr><tr><td>'+(r.liability?'Net change (payments and credits minus charges)':'Activity (rows counted)')+'</td><td class="n">'+money(b.sumCents)+'</td></tr><tr><td>Ending balance worked out from the rows</td><td class="n">'+money(b.computedClosingCents)+'</td></tr><tr><td>Ending balance on the statement</td><td class="n">'+money(b.closingCents)+'</td></tr><tr><td><b>Difference</b></td><td class="n"><b>'+(b.differenceCents==null?'cannot check':money(b.differenceCents))+'</b></td></tr></table>'+
+      '<div style="margin-top:8px">'+checkPill(b)+(b.status==='approved'&&b.reviewAck?(b.reviewAck.exceptions&&b.reviewAck.exceptions.length?' <span class="pill err">Approved as an exception — unresolved</span>':' <span class="pill ok">Review approved</span>'):'')+' <span class="pill">Not reconciled (Phase 2)</span></div>'+
+      (rows.some(function(w){ return w.txnType==='loan_interest'; })?'<p class="sub" style="margin-top:8px">Interest payments are real money paid, but they do not change the principal still owed, so they are not part of the balance check above.</p>':'')+'<p class="sub" style="margin-top:8px">A validated balance shows the rows add up. It does not prove every row is right — two misreads can cancel out — so compare the rows with the original before approving.</p></div>';
+    if(edit){
+      html+='<div class="note '+(b.accountConfirmed?'okn':'warn')+'"><b>Account:</b> '+esc(b.accountBasis||'')+(b.identityLabel?'<br><span class="sub" style="margin:0">The file says: '+esc(b.identityLabel)+'</span>':'');
+      var cands=(b.accountCandidates||[]).filter(function(c){ return c!==b.accountId; });
+      if(cands.length)html+='<div class="btns" style="margin-top:6px">'+cands.map(function(c){ return '<button class="btn s" data-useacct="'+esc(c)+'">Use '+esc(acctName(c))+'</button>'; }).join('')+'</div>';
+      if(b.accountId&&!b.accountConfirmed)html+='<div class="btns" style="margin-top:6px"><button class="btn s p" id="cfAcct">Yes, this is '+esc(acctName(b.accountId))+'</button></div>';
+      html+='</div>';
+    }
+    if(b.pagesExpected&&b.pagesTotal&&b.pagesExpected>b.pagesTotal)html+='<div class="note err">The statement has '+b.pagesExpected+' pages but this file has '+b.pagesTotal+'.</div>';
+    if(r.summaryCheck){
+      var sc=r.summaryCheck;
+      html+='<div class="note '+(sc.allMatch?'okn':'warn')+'"><b>'+(sc.allMatch?'Counts and totals agree with the statement.':'The rows do not match the statement\u2019s own counts.')+'</b><br>'+sc.items.map(function(i){ return (i.match?'\u2713 ':'\u26A0 ')+'Statement: '+i.statementCount+' '+i.kind+' totaling '+money(i.statementCents)+' \u2014 read: '+i.readCount+' totaling '+money(i.readCents); }).join('<br>')+(sc.allMatch?'':'<br><span class="sub" style="margin:0">Compare with the original and add or fix what is missing.</span>')+'</div>';
+    }
+    if(b.warnings.length)html+='<div class="note warn">'+b.warnings.map(esc).join('<br>')+'</div>';
+    if(edit&&r.blockers.length)html+='<div class="note">Before approving: <ul style="margin:4px 0 0 18px">'+r.blockers.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+    if(b.method==='csv'&&edit&&b.csvMapping)html+=mappingCard(b);
+    if(b.status==='needs_ocr'||b.status==='failed')html+='<div class="card"><h3>Read it another way</h3><div class="btns"><button class="btn" id="rOcr">Try OCR on the server</button><button class="btn" id="rAi">Use AI reading</button></div><p class="sub" style="margin-top:6px">AI reading must be turned on in Settings first. Or upload the bank’s CSV/OFX download for the same period instead.</p></div>';
+    var c=r.counts;
+    html+='<div class="card"><h3>Rows ('+c.total+')</h3><p class="sub">'+c.new+' new · '+c.duplicate+' already imported · '+c.possible+' possible duplicates · '+c.excluded+' excluded · '+c.pending+' pending · '+c.lowConfidence+' low confidence · '+c.edited+' corrected</p>'+
+      (edit&&b.needsRowCheck?'<div class="note warn">This import was read by '+(b.method==='ocr'?'OCR':'AI reading')+'. Every row must be compared with the original.</div><div class="btns" style="margin:0 0 10px"><button class="btn s" id="chkAll">I compared every row with the original</button></div>':'')+
+      (edit&&c.possible?'<div class="btns" style="margin:0 0 10px"><button class="btn s" data-all="same">All possible duplicates are the SAME</button><button class="btn s" data-all="different">All are DIFFERENT</button></div>':'')+
+      (rows.length?'':'<p class="sub">No transaction rows were read from this document. '+(b.method==='csv'?'Choose the columns above.':'Check the original, add rows by hand below, or reject it.')+'</p>')+
+      rows.map(function(w){
+        var iss=w.issues.filter(function(i){ return ISSUE[i]; }).map(function(i){ return '<span class="pill '+(i==='pending'?'':'warn')+'">'+esc(ISSUE[i])+'</span>'; }).join(' ');
+        return '<div class="rowcard'+(w.excluded||w.pending?' ex':'')+'" data-row="'+esc(w.id)+'"><div class="h"><span class="sub" style="margin:0">'+esc(w.postedDate||'????-??-??')+'</span><span class="d">'+esc(w.description||'(no description)')+'</span><b>'+(w.amountCents==null?'<span class="pill err">no amount</span>':amt(w.amountCents))+'</b></div>'+
+          '<div class="meta">'+(w.page?'page '+w.page+' · ':'')+'line '+w.lineNo+' · <span class="pill '+(w.confidence==='high'?'ok':w.confidence==='low'?'err':'')+'">'+esc(w.confidence||'')+'</span> '+iss+' '+(dupLabel[w.duplicate.status]||'')+(w.edited?' <span class="pill blue">corrected</span>':'')+(w.checked?' <span class="pill ok">checked</span>':((b.needsRowCheck||w.confidence==='low')&&!w.edited?' <span class="pill warn">check against original</span>':''))+(w.excluded?' <span class="pill">excluded</span>':'')+'</div>'+
+          (w.duplicate.evidence?'<div class="meta">'+esc(w.duplicate.evidence)+(w.duplicate.decision?' — you said: <b>'+esc(w.duplicate.decision)+'</b>':'')+'</div>':'')+
+          (w.rawText?'<div class="mono" style="margin-top:4px">'+esc(w.rawText)+'</div>':'')+
+          (w.original?'<div class="meta">As read: '+esc(w.original.postedDate||'')+' · '+esc(w.original.description||'')+' · '+money(w.original.amountCents)+'</div>':'')+
+          (edit?'<div class="btns" style="margin-top:6px">'+(w.duplicate.status==='possible'?'<button class="btn s" data-dec="same">Same transaction</button><button class="btn s" data-dec="different">Different</button>':'')+(!w.checked&&!w.edited&&(b.needsRowCheck||w.confidence==='low')?'<button class="btn s" data-chk>Matches the original</button>':'')+'<button class="btn s" data-edit>Correct</button><button class="btn s" data-ex>'+(w.excluded?'Include':'Exclude')+'</button></div><div class="ef"></div>':'')+'</div>';
+      }).join('')+
+      (edit?'<details style="margin-top:10px"><summary>Add a row the reader missed</summary><div class="row"><div><label>Date</label><input id="nD" type="date"></div><div><label>Amount (money out negative)</label><input id="nA" inputmode="decimal" placeholder="-45.67"></div></div><label>Description</label><input id="nT"><label>Why (what you checked)</label><input id="nR" placeholder="On page 2 of the statement"><div class="btns"><button class="btn s" id="nAdd">Add row</button></div></details>':'')+'</div>';
+    var pageProb=(b.pagesTotal!=null&&b.pagesWithText!=null&&b.pagesWithText<b.pagesTotal)||(b.pagesExpected&&b.pagesTotal&&b.pagesExpected>b.pagesTotal);
+    var hasExc=!!b.differenceCents||pageProb;
+    if(edit)html+='<div class="card"><h3>Approve</h3><p class="sub">Approving records every row as evidence. New transactions are added once; a row is linked to an existing transaction only with strong evidence (the same bank transaction id, or the same running balance) or when you said it is the same.</p>'+
+      '<label><input type="checkbox" id="revd">I compared the rows with the original statement</label>'+
+      (hasExc?'<div class="note err">Approving now records an <b>unresolved exception</b>'+(b.differenceCents?' (difference '+money(b.differenceCents)+')':'')+(pageProb?' (pages missing or unreadable)':'')+'. It stays marked unresolved and is never treated as validated.</div><label>Reason (required)</label><textarea id="why" rows="2"></textarea>':'')+
+      '<div class="btns"><button class="btn p" id="appr"'+(r.blockers.length?' disabled':'')+'>'+(hasExc?'Approve as exception':'Approve import')+'</button><button class="btn d" id="rej">Reject</button></div><div id="amsg"></div></div>';
+    if(b.status==='approved')html+='<div class="card"><h3>Approved '+esc((b.approvedAt||'').slice(0,10))+' by '+esc(b.approvedBy||'')+'</h3><p class="sub">Made a mistake? Reversing keeps the history: transactions with no other evidence are voided (not deleted), and you can read the document again.</p><label>Reason</label><input id="rvWhy"><div class="btns"><button class="btn d" id="rev">Reverse this import</button></div><div id="rmsg"></div></div>';
+    $main.innerHTML=html;
+    wireBatch(r);
+    if(b.status==='queued'||b.status==='extracting')setTimeout(function(){ if(S.view==='review'&&S.arg===id&&S.unlocked)vBatch(id); },3000);
+  }).catch(showErr('main'));
+}
+function mappingCard(b){
+  var m=b.csvMapping, hs=m.headers||[];
+  var sel=function(id,cur,blank){ return '<select id="'+id+'"><option value="">'+esc(blank||'— none —')+'</option>'+hs.map(function(h,i){ return '<option value="'+i+'"'+(cur===i?' selected':'')+'>'+esc(h||('Column '+(i+1)))+'</option>'; }).join('')+'</select>'; };
+  return '<details class="card"'+(b.rowCount?'':' open')+'><summary>Columns in this CSV'+(b.rowCount?'':' — choose them to read the file')+'</summary><div class="row"><div><label>Date</label>'+sel('mD',m.date)+'</div><div><label>Description</label>'+sel('mT',(m.description||[])[0])+'</div></div><div class="row"><div><label>Amount (one column)</label>'+sel('mA',m.amount)+'</div><div><label>or Debit</label>'+sel('mDb',m.debit)+'</div><div><label>and Credit</label>'+sel('mCr',m.credit)+'</div></div><div class="row"><div><label>Running balance</label>'+sel('mB',m.balance)+'</div><div><label>Status (pending)</label>'+sel('mS',m.status)+'</div><div><label>Bank reference / ID</label>'+sel('mI',m.id)+'</div></div>'+
+    '<div class="row"><div><label>Date format</label><select id="mO"><option value="mdy">Month/Day/Year</option><option value="dmy"'+(m.dateOrder==='dmy'?' selected':'')+'>Day/Month/Year</option></select></div><div><label>Amount signs</label><select id="mG"><option value="as_is">As in the file (money out is negative)</option><option value="invert"'+(b.signMode==='invert'?' selected':'')+'>Flip them (file shows charges as positive)</option></select></div></div><div class="btns"><button class="btn s" id="mGo">Read the file again with these columns</button></div></details>';
+}
+function wireBatch(r){
+  var b=r.batch, id=b.id, edit=b.status==='preview';
+  var on=function(sel,fn){ var e=$main.querySelector(sel); if(e)e.onclick=fn; };
+  var reload=function(x){ if(x&&x.batch)S.data.batch=x; vBatch(id); };
+  on('#back',function(){ go('review'); });
+  on('#viewDoc',function(){ openDoc(b.documentId); });
+  on('#cfAcct',function(){ api('POST','/api/finance/imports/update',{id:id,version:b.version,confirmAccount:true}).then(reload).catch(function(e){ toast(e.message); }); });
+  $main.querySelectorAll('[data-useacct]').forEach(function(bt){ bt.onclick=function(){ api('POST','/api/finance/imports/update',{id:id,version:b.version,accountId:bt.getAttribute('data-useacct')}).then(reload).catch(function(e){ toast(e.message); }); }; });
+  on('#chkAll',function(){ api('POST','/api/finance/imports/check',{id:id,version:b.version,all:true}).then(reload).catch(function(e){ toast(e.message); }); });
+  on('#bSave',function(){ var body={id:id,version:b.version,periodStart:val('bS')||null,periodEnd:val('bE')||null,opening:val('bO'),closing:val('bC')}; if((val('bA')||null)!==(b.accountId||null))body.accountId=val('bA')||null;
+    api('POST','/api/finance/imports/update',body).then(reload).catch(function(e){ toast(e.message); }); });
+  var acctSel=$main.querySelector('#bA'); if(acctSel&&edit)acctSel.onchange=function(){ if((acctSel.value||null)===(b.accountId||null))return; api('POST','/api/finance/imports/update',{id:id,version:b.version,accountId:acctSel.value||null}).then(reload).catch(function(e){ toast(e.message); }); };
+  on('#mGo',function(){ var n=function(i){ var v=val(i); return v===''?null:+v; };
+    var m={headerRow:b.csvMapping.headerRow||0,date:n('mD'),description:n('mT')==null?[]:[n('mT')],amount:n('mA'),debit:n('mDb'),credit:n('mCr'),balance:n('mB'),status:n('mS'),id:n('mI'),dateOrder:val('mO'),signMode:val('mG')};
+    api('POST','/api/finance/documents/reprocess',{documentId:b.documentId,mapping:m,signMode:val('mG'),accountId:b.accountId||undefined}).then(function(){ toast('Reading again…'); setTimeout(function(){ go('review'); },800); }).catch(function(e){ toast(e.message); }); });
+  on('#rOcr',function(){ api('POST','/api/finance/documents/reprocess',{documentId:b.documentId,forceOcr:true,accountId:b.accountId||undefined}).then(function(){ toast('Reading again…'); go('review'); }).catch(function(e){ toast(e.message); }); });
+  on('#rAi',function(){ api('POST','/api/finance/documents/reprocess',{documentId:b.documentId,useAi:true,accountId:b.accountId||undefined}).then(function(){ toast('Reading again…'); go('review'); }).catch(function(e){ toast(e.message); }); });
+  $main.querySelectorAll('[data-all]').forEach(function(btn){ btn.onclick=function(){ api('POST','/api/finance/imports/decide',{id:id,version:b.version,all:true,decision:btn.getAttribute('data-all')}).then(reload).catch(function(e){ toast(e.message); }); }; });
+  $main.querySelectorAll('.rowcard').forEach(function(card){
+    var rowId=card.getAttribute('data-row'), w=r.rows.filter(function(x){ return x.id===rowId; })[0];
+    card.querySelectorAll('[data-dec]').forEach(function(btn){ btn.onclick=function(){ api('POST','/api/finance/imports/decide',{id:id,version:b.version,rowId:rowId,decision:btn.getAttribute('data-dec')}).then(reload).catch(function(e){ toast(e.message); }); }; });
+    var ck=card.querySelector('[data-chk]'); if(ck)ck.onclick=function(){ api('POST','/api/finance/imports/check',{id:id,version:b.version,rowId:rowId}).then(reload).catch(function(e){ toast(e.message); }); };
+    var ex=card.querySelector('[data-ex]'); if(ex)ex.onclick=function(){ api('POST','/api/finance/imports/row',{id:id,version:b.version,rowId:rowId,excluded:!w.excluded}).then(reload).catch(function(e){ toast(e.message); }); };
+    var ed=card.querySelector('[data-edit]'); if(ed)ed.onclick=function(){
+      var f=card.querySelector('.ef');
+      f.innerHTML='<div class="row"><div><label>Date</label><input type="date" data-f="d" value="'+esc(w.postedDate||'')+'"></div><div><label>Amount (money out negative)</label><input inputmode="decimal" data-f="a" value="'+esc(plainAmt(w.amountCents))+'"></div></div><label>Description</label><input data-f="t" value="'+esc(w.description||'')+'"><label>Why (what you checked)</label><input data-f="r" placeholder="Checked against page '+(w.page||1)+'"><div class="btns"><button class="btn s p" data-f="s">Save correction</button></div>';
+      f.querySelector('[data-f=s]').onclick=function(){ var g=function(k){ return f.querySelector('[data-f='+k+']').value; };
+        api('POST','/api/finance/imports/row',{id:id,version:b.version,rowId:rowId,postedDate:g('d'),amount:g('a'),description:g('t'),reason:g('r')}).then(reload).catch(function(e){ toast(e.message); }); };
+    };
+  });
+  on('#nAdd',function(){ api('POST','/api/finance/imports/add-row',{id:id,version:b.version,postedDate:val('nD'),amount:val('nA'),description:val('nT'),reason:val('nR')}).then(reload).catch(function(e){ toast(e.message); }); });
+  on('#appr',function(){ var btn=this; btn.disabled=true;
+    var pp=(b.pagesTotal!=null&&b.pagesWithText!=null&&b.pagesWithText<b.pagesTotal)||(b.pagesExpected&&b.pagesTotal&&b.pagesExpected>b.pagesTotal);
+    api('POST','/api/finance/imports/approve',{id:id,version:b.version,reviewed:!!(document.getElementById('revd')||{}).checked,acceptDifference:!!b.differenceCents||!!pp,reason:val('why')}).then(function(x){ var s=x.summary||{}; toast(x.already?'Already approved.':'Approved'+(x.validation==='exception'?' as an exception':'')+': '+s.created+' new, '+s.matched+' linked to existing, '+s.excluded+' excluded'); vBatch(id); })
+      .catch(function(e){ btn.disabled=false; document.getElementById('amsg').innerHTML='<div class="note err">'+esc(e.message)+'</div>'; }); });
+  on('#rej',function(){ if(!confirm('Reject this import? The original document stays stored.'))return; api('POST','/api/finance/imports/reject',{id:id,reason:''}).then(function(){ go('review'); }).catch(function(e){ toast(e.message); }); });
+  on('#rev',function(){ api('POST','/api/finance/imports/reverse',{id:id,reason:val('rvWhy')}).then(function(x){ toast('Reversed: '+x.voided+' voided, '+x.kept+' kept (other evidence).'); vBatch(id); }).catch(function(e){ var m=document.getElementById('rmsg'); if(m&&e.message!=='Cancelled')m.innerHTML='<div class="note err">'+esc(e.message)+'</div>'; }); });
+}
+function openDoc(docId,download){
+  var w=download?null:window.open('','_blank');
+  api('GET','/api/finance/documents/file?id='+encodeURIComponent(docId)+(download?'&download=1':''),undefined,{blob:true}).then(function(r){
+    var u=URL.createObjectURL(r.blob); S.urls.push(u);
+    if(w){ w.location=u; } else { toast('Allow pop-ups for this site to open documents.'); }   // never navigate this page away (that would end the session)
+    setTimeout(function(){ try{ URL.revokeObjectURL(u); }catch(e){} },120000);
+  }).catch(function(e){ if(w)w.close(); toast(e.message); });
+}
+
+// ----- Coverage
+var COV={validated:'Balance validated & review approved',statement_unvalidated:'Statement approved, no balances to check',exception:'Approved with an unresolved exception',transactions_only:'Transactions only (not from statements)',partial:'Partly covered',missing:'Missing',before_records:'Before records'};
+function vCoverage(){
+  api('GET','/api/finance/coverage').then(function(r){
+    var MON=['J','F','M','A','M','J','J','A','S','O','N','D'];
+    $main.innerHTML='<h2>Coverage</h2><p class="sub">Which months have approved statements for each account. Imported bank connections and downloads rarely go back far — older months need statements.</p>'+
+      '<div class="note">Months are judged day by day. “…” = a statement for the month is uploaded and waiting for review; “!” = statements overlap. Nothing here is reconciled — reconciliation against QuickBooks comes in Phase 2.</div><div class="legend">'+Object.keys(COV).map(function(k){ return '<span><i class="c '+k+'" style="display:inline-block"></i>'+esc(COV[k])+'</span>'; }).join('')+'</div>'+
+      (r.accounts.length?r.accounts.map(function(a){
+        var years={}; a.months.forEach(function(m){ (years[m.month.slice(0,4)]=years[m.month.slice(0,4)]||{})[+m.month.slice(5,7)]=m; });
+        var grid='<div class="months"><span></span>'+MON.map(function(m){ return '<span style="text-align:center;color:var(--muted)">'+m+'</span>'; }).join('')+Object.keys(years).sort().reverse().map(function(y){ var row='<span style="color:var(--muted)">'+y+'</span>'; for(var i=1;i<=12;i++){ var m=years[y][i]; row+='<span class="c '+(m?m.status:'none')+'" title="'+(m?esc(m.month+': '+(COV[m.status]||m.status)+' · '+m.daysCovered+'/'+m.days+' days'+(m.overlapDays?' · overlap':'')+(m.awaitingReview?' · statement uploaded, awaiting review':'')):'')+'">'+(m&&m.awaitingReview?'…':m&&m.overlapDays?'!':'')+'</span>'; } return row; }).join('')+'</div>';
+        return '<div class="card"><h3>'+esc(a.name)+' <span class="pill">'+esc(TYPE_LABEL[a.type]||a.type)+'</span></h3>'+(a.months.length?grid:'<p class="sub">'+esc(a.note||'Nothing approved yet.')+'</p>')+
+          (a.openingBalance?'<p class="sub" style="margin-top:8px">Opening balance '+money(a.openingBalance.cents)+' on '+esc(a.openingBalance.date)+' ('+esc(a.openingBalance.status)+'). Months before it are not part of the records.</p>':(a.months.length?'<p class="sub" style="margin-top:8px">History starts '+esc(a.firstRecord)+'. Earlier months: no records — add an opening balance if older statements are not available.</p>':''))+
+          ((a.exceptions||[]).length?'<div class="note err"><b>Unresolved exceptions</b><br>'+a.exceptions.map(function(x){ return esc(x.periodStart+' → '+x.periodEnd+': '+(x.reason||'')); }).join('<br>')+'</div>':'')+
+          (a.discontinuities.length?'<div class="note warn">'+a.discontinuities.map(function(d){ return esc(d.message); }).join('<br>')+'</div>':'')+'</div>';
+      }).join(''):'<div class="card"><p class="sub">Add accounts first.</p></div>');
+  }).catch(showErr('main'));
+}
+
+// ----- Transactions
+function vTransactions(id){
+  if(id)return vTxn(id);
+  accountsP().then(function(){
+    var f=S.data.tf||{};
+    $main.innerHTML='<h2>Transactions</h2><p class="sub">One line per real bank/card transaction, from approved imports. These are bank activity figures — not income or expenses (categories come from QuickBooks in Phase 2).</p><div id="sug"></div>'+
+      '<div class="card"><div class="row"><div><label>Account</label><select id="fA">'+acctOptions(f.accountId,'All accounts')+'</select></div><div><label>From</label><input id="fF" type="date" value="'+esc(f.from||'')+'"></div><div><label>To</label><input id="fT" type="date" value="'+esc(f.to||'')+'"></div></div><div class="row"><div><label>Search description</label><input id="fQ" value="'+esc(f.q||'')+'"></div><div><label>Amount</label><input id="fM" inputmode="decimal" value="'+esc(f.amount||'')+'"></div></div><div class="btns"><button class="btn p" id="fGo">Search</button><button class="btn" id="exp">Export CSV</button></div></div><div class="card" id="tl">Loading…</div><div class="card" id="mo"></div>';
+    var run=function(){
+      S.data.tf={accountId:val('fA'),from:val('fF'),to:val('fT'),q:val('fQ'),amount:val('fM')};
+      var qs=Object.keys(S.data.tf).filter(function(k){ return S.data.tf[k]; }).map(function(k){ return k+'='+encodeURIComponent(S.data.tf[k]); }).join('&');
+      api('GET','/api/finance/transactions?'+qs).then(function(r){
+        document.getElementById('tl').innerHTML=r.rows.length?'<table><tr><th>Date</th><th>Description</th><th class="hide-sm">Account</th><th class="n">Amount</th></tr>'+r.rows.map(function(t){ return '<tr data-id="'+esc(t.id)+'" style="cursor:pointer"><td style="white-space:nowrap">'+esc(t.postedDate)+'</td><td>'+esc(t.description)+(t.kind!=='unclassified'?' <span class="pill blue">'+esc(t.kindLabel)+'</span>':'')+(t.sources>1?' <span class="pill">'+t.sources+' sources</span>':'')+'</td><td class="hide-sm">'+esc(t.accountName)+'</td><td class="n">'+amt(t.displayCents!=null?t.displayCents:t.amountCents)+'</td></tr>'; }).join('')+'</table>'+(r.more?'<p class="sub">More results — narrow the search.</p>':''):'<p class="sub">No transactions match.</p>';
+        document.querySelectorAll('#tl tr[data-id]').forEach(function(tr){ tr.onclick=function(){ go('transactions',tr.getAttribute('data-id')); }; });
+      }).catch(showErr('tl'));
+      api('GET','/api/finance/activity/monthly?'+qs.replace(/(^|&)(q|amount)=[^&]*/g,'')).then(function(m){
+        document.getElementById('mo').innerHTML='<h3>Money in and out by month</h3><div class="note">'+esc(m.basis)+'</div>'+(m.rows.length?'<table><tr><th>Month · account</th><th class="n">In</th><th class="n">Out</th><th class="n hide-sm">Transfers left out</th></tr>'+m.rows.map(function(x){ return '<tr><td>'+esc(x.month)+'<div class="sub" style="margin:0">'+esc(acctName(x.accountId))+'</div></td><td class="n">'+amt(x.moneyInCents)+'</td><td class="n">'+amt(x.moneyOutCents)+'</td><td class="n hide-sm">'+x.transfersCount+(x.unconfirmedTransferCents?' <span class="pill warn">'+money(x.unconfirmedTransferCents)+' unconfirmed</span>':'')+'</td></tr>'; }).join('')+'</table>':'<p class="sub">Nothing yet.</p>');
+      }).catch(function(){});
+    };
+    document.getElementById('fGo').onclick=run;
+    document.getElementById('exp').onclick=function(){
+      var qs=Object.keys(S.data.tf||{}).filter(function(k){ return (S.data.tf||{})[k]&&['accountId','from','to'].indexOf(k)>=0; }).map(function(k){ return k+'='+encodeURIComponent(S.data.tf[k]); }).join('&');
+      // Opened in a NEW tab so this page never navigates away (which would end the finance session, e.g. on iPhone).
+      var w=window.open('','_blank');
+      api('GET','/api/finance/export/transactions.csv?'+qs,undefined,{blob:true}).then(function(r){ if(!r.blob){ if(w)w.close(); return; } var u=URL.createObjectURL(new Blob([r.blob],{type:'text/csv'})); S.urls.push(u); if(w)w.location=u; else toast('Allow pop-ups for this site to open the export.'); setTimeout(function(){ try{ URL.revokeObjectURL(u); }catch(e){} },120000); }).catch(function(e){ if(w)w.close(); if(e.message!=='Cancelled')toast(e.message); });
+    };
+    run(); sugg();
+  }).catch(showErr('main'));
+}
+function sugg(){
+  api('GET','/api/finance/transfers/suggestions').then(function(r){
+    var el=document.getElementById('sug'); if(!el)return;
+    el.innerHTML=r.suggestions.length?'<div class="card"><h3>Possible transfers between your accounts ('+r.suggestions.length+')</h3><p class="sub">Confirmed transfers and card payments are left out of money in/out so nothing is counted twice.</p>'+r.suggestions.map(function(g){ return '<div class="rowcard"><b>'+esc(g.label)+'</b><div class="meta">'+esc(g.basis)+'</div>'+g.sides.map(function(s){ return '<div class="meta">'+esc(s.postedDate)+' · '+esc(s.accountName)+' · '+esc(s.description)+' · '+amt(s.amountCents)+'</div>'; }).join('')+'<div class="btns"><button class="btn s p" data-g="'+esc(g.groupId)+'" data-a="1">Confirm</button><button class="btn s" data-g="'+esc(g.groupId)+'" data-a="0">Not a transfer</button></div></div>'; }).join('')+'</div>':'';
+    el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick=function(){ api('POST','/api/finance/transfers/decide',{groupId:b.getAttribute('data-g'),accept:b.getAttribute('data-a')==='1'}).then(function(){ vTransactions(); }).catch(function(e){ toast(e.message); }); }; });
+  }).catch(function(){});
+}
+function vTxn(id){
+  api('GET','/api/finance/transactions/one?id='+encodeURIComponent(id)).then(function(t){
+    var live=t.evidence.filter(function(e){ return !e.reversed; }).length;
+    $main.innerHTML='<div class="btns" style="margin:0 0 10px"><button class="btn s" id="back">‹ Transactions</button></div><h2>'+amt(t.displayCents!=null?t.displayCents:t.amountCents)+'</h2><p class="sub">'+esc(t.postedDate)+' · '+esc(t.accountName)+' · '+esc(t.description)+'</p>'+(t.displayCents!=null&&t.displayCents!==t.amountCents?'<p class="sub">Shown from your cash view: on a loan, borrowing is money in and a payment is money out. The lender’s statement records this line as '+money(t.amountCents)+'.</p>':'')+
+      '<div class="card"><h3>What it is</h3><p class="sub">Now: <b>'+esc(t.kindLabel)+'</b> · status '+esc(t.status)+'</p><div class="btns"><button class="btn s" data-k="transfer">Transfer between my accounts</button><button class="btn s" data-k="card_payment">Credit card / credit line payment</button><button class="btn s" data-k="unclassified">Not classified</button></div><p class="sub" style="margin-top:6px">Income and expense categories come from QuickBooks (Phase 2).</p></div>'+
+      '<div class="card"><h3>Evidence ('+t.evidence.length+')</h3>'+t.evidence.map(function(e){ return '<div class="rowcard'+(e.reversed?' ex':'')+'"><div class="h"><span class="d">'+esc(e.documentName||e.documentId)+'</span><span class="pill">'+esc(e.format)+'</span></div><div class="meta">'+(e.page?'page '+e.page+' · ':'')+'line '+e.line+' · '+esc(e.postedDate)+' · '+money(e.amountCents)+(e.externalId?' · bank id '+esc(e.externalId):'')+' · '+({created:'first seen here',external_id:'matched by bank transaction id',matched:'matched by the same running balance',confirmed_same:'you confirmed it is the same'}[e.matchType]||e.matchType)+(e.reversed?' · import reversed':'')+'</div>'+(e.rawText?'<div class="mono">'+esc(e.rawText)+'</div>':'')+'<div class="btns"><button class="btn s" data-doc="'+esc(e.documentId)+'">View original</button>'+(live>1&&!e.reversed?'<button class="btn s d" data-split="'+esc(e.sourceId)+'">Not the same — separate</button>':'')+'</div></div>'; }).join('')+'</div>'+
+      (t.matchHistory&&t.matchHistory.length?'<div class="card"><h3>Match history</h3>'+t.matchHistory.map(function(h){ return '<div class="meta">'+esc(h.at.replace('T',' ').slice(0,16))+' · '+esc(h.action.replace(/_/g,' '))+' · '+esc(h.actor)+(h.reason?' · '+esc(h.reason):'')+'</div>'; }).join('')+'</div>':'')+
+      '<div class="card hide" id="splitF"><h3>Separate this record</h3><p class="sub">It becomes its own transaction. Both original records and this history are kept.</p><label>Why are they different?</label><input id="splitWhy"><div class="btns"><button class="btn p" id="splitGo">Separate</button></div></div>';
+    document.getElementById('back').onclick=function(){ go('transactions'); };
+    $main.querySelectorAll('[data-doc]').forEach(function(b){ b.onclick=function(){ openDoc(b.getAttribute('data-doc')); }; });
+    var splitSrc=null;
+    $main.querySelectorAll('[data-split]').forEach(function(b){ b.onclick=function(){ splitSrc=b.getAttribute('data-split'); var f=document.getElementById('splitF'); f.classList.remove('hide'); f.scrollIntoView({behavior:'smooth'}); }; });
+    var sg=document.getElementById('splitGo'); if(sg)sg.onclick=function(){ api('POST','/api/finance/transactions/unmatch',{sourceId:splitSrc,reason:val('splitWhy')}).then(function(){ toast('Separated into its own transaction'); vTxn(id); }).catch(function(e){ toast(e.message); }); };
+    $main.querySelectorAll('[data-k]').forEach(function(b){ b.onclick=function(){ api('POST','/api/finance/transactions/classify',{id:id,kind:b.getAttribute('data-k')}).then(function(){ toast('Saved'); vTxn(id); }).catch(function(e){ toast(e.message); }); }; });
+  }).catch(showErr('main'));
+}
+
+// ----- Activity log
+function vLog(){
+  Promise.all([api('GET','/api/finance/audit?limit=200'),api('GET','/api/finance/audit/verify')]).then(function(x){
+    var v=x[1];
+    $main.innerHTML='<h2>Activity log</h2><p class="sub">Every sign-in, upload, download, export, correction and approval. Each entry is chained to the one before, so a removed or altered entry is detected.</p>'+
+      '<div class="note '+(v.ok?'okn':'err')+'">'+(v.ok?'✓ Log intact — '+v.entries+' entries checked.':'⚠ The log chain is broken at entry '+v.brokenAt+'. Entries were altered or removed outside the app.')+'</div>'+
+      '<div class="card">'+x[0].entries.map(function(e){ return '<div style="padding:7px 0;border-bottom:1px solid var(--line)"><b>'+esc(e.action.replace(/_/g,' '))+'</b> <span class="sub">'+esc(e.at.replace('T',' ').slice(0,19))+' UTC · '+esc(e.actor)+'</span>'+(e.details?'<details><summary class="sub" style="font-weight:500">details</summary><pre class="mono" style="white-space:pre-wrap">'+esc(JSON.stringify(e.details,null,1))+'</pre></details>':'')+'</div>'; }).join('')+'</div>';
+  }).catch(showErr('main'));
+}
+
+// ----- Settings
+function vSettings(){
+  api('GET','/api/finance/settings').then(function(r){
+    var s=r.settings, c=r.capabilities, t=s.thresholds;
+    $main.innerHTML='<h2>Settings</h2><p class="sub">Saving any change asks for a fresh authenticator code.</p>'+
+      '<div class="card"><h3>QuickBooks</h3><p class="sub">Which QuickBooks do you use? It decides how the connection is built in Phase 2 (QuickBooks Online and Desktop connect in completely different ways).</p><select id="qe"><option value="unknown">Not sure yet</option><option value="online"'+(s.quickbooks_edition==='online'?' selected':'')+'>QuickBooks Online (in a web browser)</option><option value="desktop"'+(s.quickbooks_edition==='desktop'?' selected':'')+'>QuickBooks Desktop (installed on a Windows computer)</option></select></div>'+
+      '<div class="card"><h3>AI reading of scans and photos</h3><p class="sub">Off until you turn it on. Provider: <b>'+esc(r.aiDisclosure.provider)+'</b>, model '+esc(r.aiDisclosure.model)+'.</p><p class="sub"><b>What is sent:</b> '+esc(r.aiDisclosure.sends)+'</p><p class="sub"><b>What is kept:</b> '+esc(r.aiDisclosure.keeps)+'</p>'+
+      '<div class="note '+(r.aiLiveCheck&&r.aiLiveCheck.passed&&r.aiLiveCheck.model===r.aiDisclosure.model?'okn':'warn')+'">Live check: '+(r.aiLiveCheck?(r.aiLiveCheck.passed?'passed':'FAILED')+' on '+esc(r.aiLiveCheck.at.slice(0,10))+' ('+esc(r.aiLiveCheck.model)+')'+(r.aiLiveCheck.passed?'':' — '+esc(r.aiLiveCheck.checks.filter(function(c){ return !c.ok; }).map(function(c){ return c.check; }).join(', '))):'not run yet')+'. It sends only a made-up sample statement and checks every value.</div><div class="btns"><button class="btn s" id="aiChk"'+(c.aiReadingConfigured?'':' disabled')+'>Run AI reading live check</button></div>'+
+      '<label><input type="checkbox" id="air"'+(s.ai_reading?' checked':'')+(c.aiReadingConfigured?'':' disabled')+'>Allow AI reading for financial documents</label>'+(c.aiReadingConfigured?'':'<div class="note warn">The AI key is not set up on this server, so AI reading is unavailable.</div>')+'<p class="sub">OCR on this server: '+(c.ocr?'available':'not installed')+'.</p></div>'+
+      '<div class="card"><h3>Alert thresholds (Phase 4)</h3><p class="sub">Proposed starting values — they are not used until you confirm them.</p><div class="row"><div><label>Flag a job when gross margin is below (%)</label><input id="tm" inputmode="decimal" value="'+esc(t.jobGrossMarginPct)+'"></div><div><label>Flag forecast cash below ($)</label><input id="tc" inputmode="decimal" value="'+esc(plainAmt(t.minForecastCashCents))+'"></div></div><label><input type="checkbox" id="tok"'+(t.confirmed?' checked':'')+'>I confirm these thresholds</label></div>'+
+      '<div class="btns"><button class="btn p" id="sv">Save settings</button></div><div id="smsg"></div>'+
+      '<div class="card" style="margin-top:14px"><h3>Server check</h3><p class="sub">Node '+esc(r.runtime.node)+' · SQLite '+(r.runtime.sqlite?'available':'MISSING')+' · recommended '+esc(r.runtime.recommendedNode)+(r.disk?' · disk '+Math.floor(r.disk.freeBytes/1048576)+' MB free of '+Math.floor(r.disk.totalBytes/1048576)+' MB':'')+'</p>'+
+      '<p class="sub">The smoke test reads a made-up statement in a separate, temporary database on this server, then deletes it. Your records are not touched. Run it after every deploy, before uploading real statements.</p>'+
+      (r.smokeTest?'<div class="note '+(r.smokeTest.passed?'okn':'err')+'">Last smoke test '+esc((r.smokeTest.at||'').slice(0,16).replace('T',' '))+': '+(r.smokeTest.passed?'passed':'FAILED')+'<br>'+(r.smokeTest.steps||[]).map(function(x){ return (x.ok?'✓ ':'✗ ')+esc(x.step)+(x.detail&&!x.ok?' — '+esc(x.detail):''); }).join('<br>')+'</div>':'')+
+      '<div class="btns"><button class="btn s" id="smk">Run smoke test</button></div>'+
+      '<p class="sub" style="margin-top:12px"><b>Address check:</b> the server calls its own public addresses and confirms Finance is reachable only at its own address, the main app has no Finance access, and the security headers are in place. No records are read.</p>'+
+      (r.originCheck?'<div class="note '+(r.originCheck.passed?'okn':'err')+'">Last address check '+esc((r.originCheck.at||'').slice(0,16).replace('T',' '))+': '+(r.originCheck.passed?'passed':'FAILED')+'<br>'+(r.originCheck.checks||[]).map(function(x){ return (x.ok?'✓ ':'✗ ')+esc(x.check)+(!x.ok&&x.got?' — '+esc(x.got):''); }).join('<br>')+'</div>':'')+
+      '<div class="btns"><button class="btn s" id="orgChk">Run address check</button></div></div>'+
+      '<div class="card" style="margin-top:14px"><h3>Security</h3><label>Current passphrase</label><input id="cp" type="password" autocomplete="current-password"><label>New passphrase (12+ characters)</label><input id="np" type="password" autocomplete="new-password"><div class="btns"><button class="btn" id="chp">Change passphrase</button><button class="btn" id="mfa">Set up a new authenticator</button><button class="btn d" id="all">Sign out Finance everywhere</button></div><div id="secmsg"></div></div>';
+    showBox(['cp','np']);
+    document.getElementById('sv').onclick=function(){ api('POST','/api/finance/settings',{quickbooks_edition:val('qe'),ai_reading:document.getElementById('air').checked,thresholds:{jobGrossMarginPct:val('tm'),minForecastCash:val('tc'),confirmed:document.getElementById('tok').checked}}).then(function(){ toast('Settings saved'); }).catch(showErr('smsg')); };
+    document.getElementById('orgChk').onclick=function(){ toast('Checking the addresses…'); api('POST','/api/finance/selftest/origin',{}).then(function(x){ toast(x.passed?'Address check passed':'Address check FAILED — see Settings'); vSettings(); }).catch(showErr('smsg')); };
+    document.getElementById('smk').onclick=function(){ toast('Running the smoke test…'); api('POST','/api/finance/selftest/smoke',{}).then(function(x){ toast(x.passed?'Smoke test passed':'Smoke test FAILED — see Settings'); vSettings(); }).catch(showErr('smsg')); };
+    var ac=document.getElementById('aiChk'); if(ac)ac.onclick=function(){ toast('Sending the sample statement to the AI…'); api('POST','/api/finance/selftest/ai',{}).then(function(x){ toast(x.passed?'AI reading check passed':'AI reading check FAILED'); vSettings(); }).catch(showErr('smsg')); };
+    document.getElementById('chp').onclick=function(){ api('POST','/api/finance/auth/passphrase',{current:val('cp'),next:val('np')}).then(function(){ toast('Passphrase changed. Other finance sessions were signed out.'); }).catch(showErr('secmsg')); };
+    document.getElementById('all').onclick=function(){ api('POST','/api/finance/auth/logout-all').then(function(){ wipe(); boot(); }).catch(showErr('secmsg')); };
+    document.getElementById('mfa').onclick=function(){
+      var sc=prompt('Set-up code (FIN_SETUP_CODE from Render):'); if(!sc)return; var pin=prompt('Your Liberty OS PIN:'); if(!pin)return;
+      // Within 5 minutes of unlocking (including with a recovery code) no extra code is needed; otherwise the app asks for one (a recovery code works too).
+      api('POST','/api/finance/auth/enroll/start',{setupCode:sc,pin:pin}).then(function(x){ $nav.classList.add('hide'); renderEnroll2(x); }).catch(showErr('secmsg'));
+    };
+  }).catch(showErr('main'));
+}
+
+boot();
+})();
+</script>
+</body>
+</html>

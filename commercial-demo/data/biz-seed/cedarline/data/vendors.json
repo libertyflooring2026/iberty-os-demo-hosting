@@ -1,0 +1,347 @@
+{
+  "vendors": {
+    "ven_816a1702aa": {
+      "id": "ven_816a1702aa",
+      "createdAt": "2025-05-30T13:00:00.085Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.085Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Brookstone Vinyl",
+      "aliases": [],
+      "accountNo": "DEMO-1200",
+      "contact": "Order desk",
+      "phone": "(555) 013-2100",
+      "email": "orders@brookstonevinyl.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.085Z"
+    },
+    "ven_fd1fbc5774": {
+      "id": "ven_fd1fbc5774",
+      "createdAt": "2025-05-30T13:00:00.089Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.089Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Coastal Ceramics",
+      "aliases": [],
+      "accountNo": "DEMO-1237",
+      "contact": "Order desk",
+      "phone": "(555) 013-2101",
+      "email": "orders@coastalceramics.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.089Z"
+    },
+    "ven_04d680a900": {
+      "id": "ven_04d680a900",
+      "createdAt": "2025-05-30T13:00:00.091Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.092Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 45,
+      "name": "Comfortline Cushion",
+      "aliases": [],
+      "accountNo": "DEMO-1274",
+      "contact": "Order desk",
+      "phone": "(555) 013-2102",
+      "email": "orders@comfortlinecushion.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.092Z"
+    },
+    "ven_cf9cb9d4c7": {
+      "id": "ven_cf9cb9d4c7",
+      "createdAt": "2025-05-30T13:00:00.095Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.095Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 15,
+      "name": "Contract Carpet Group",
+      "aliases": [],
+      "accountNo": "DEMO-1311",
+      "contact": "Order desk",
+      "phone": "(555) 013-2103",
+      "email": "orders@contractcarpetgroup.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.095Z"
+    },
+    "ven_7ac227833c": {
+      "id": "ven_7ac227833c",
+      "createdAt": "2025-05-30T13:00:00.097Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.097Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Demo Mills",
+      "aliases": [],
+      "accountNo": "DEMO-1348",
+      "contact": "Order desk",
+      "phone": "(555) 013-2104",
+      "email": "orders@demomills.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.097Z"
+    },
+    "ven_55a7d97c7e": {
+      "id": "ven_55a7d97c7e",
+      "createdAt": "2025-05-30T13:00:00.099Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.099Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 60,
+      "name": "Demo Supply Co.",
+      "aliases": [],
+      "accountNo": "DEMO-1385",
+      "contact": "Order desk",
+      "phone": "(555) 013-2105",
+      "email": "orders@demosupplyco.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.099Z"
+    },
+    "ven_812218a899": {
+      "id": "ven_812218a899",
+      "createdAt": "2025-05-30T13:00:00.102Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.102Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Elm & Anvil Wood Co.",
+      "aliases": [],
+      "accountNo": "DEMO-1422",
+      "contact": "Order desk",
+      "phone": "(555) 013-2106",
+      "email": "orders@elm-anvilwoodco.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.102Z"
+    },
+    "ven_7e4921cfc7": {
+      "id": "ven_7e4921cfc7",
+      "createdAt": "2025-05-30T13:00:00.104Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.104Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Harborline Fibers",
+      "aliases": [],
+      "accountNo": "DEMO-1459",
+      "contact": "Order desk",
+      "phone": "(555) 013-2107",
+      "email": "orders@harborlinefibers.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.104Z"
+    },
+    "ven_4d33bff429": {
+      "id": "ven_4d33bff429",
+      "createdAt": "2025-05-30T13:00:00.108Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.108Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 45,
+      "name": "LABOR",
+      "aliases": [],
+      "accountNo": "DEMO-1496",
+      "contact": "Order desk",
+      "phone": "(555) 013-2108",
+      "email": "orders@labor.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.108Z"
+    },
+    "ven_0af217829c": {
+      "id": "ven_0af217829c",
+      "createdAt": "2025-05-30T13:00:00.110Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.110Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 15,
+      "name": "Mesa Stoneworks",
+      "aliases": [],
+      "accountNo": "DEMO-1533",
+      "contact": "Order desk",
+      "phone": "(555) 013-2109",
+      "email": "orders@mesastoneworks.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.110Z"
+    },
+    "ven_3ec4810e0b": {
+      "id": "ven_3ec4810e0b",
+      "createdAt": "2025-05-30T13:00:00.112Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.112Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        },
+        {
+          "at": "2025-08-05T13:38:24.077Z",
+          "by": "Grace Holloway",
+          "what": "Added \"Northgate\" as another name (from PO-1081)"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Northgate Laminates",
+      "aliases": [
+        "Northgate"
+      ],
+      "accountNo": "DEMO-1570",
+      "contact": "Order desk",
+      "phone": "(555) 013-2110",
+      "email": "orders@northgatelaminates.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.112Z"
+    },
+    "ven_0bce0fb15b": {
+      "id": "ven_0bce0fb15b",
+      "createdAt": "2025-05-30T13:00:00.114Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.114Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 60,
+      "name": "Ridgeway Carpets",
+      "aliases": [],
+      "accountNo": "DEMO-1607",
+      "contact": "Order desk",
+      "phone": "(555) 013-2111",
+      "email": "orders@ridgewaycarpets.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.114Z"
+    },
+    "ven_daf8a5c8f9": {
+      "id": "ven_daf8a5c8f9",
+      "createdAt": "2025-05-30T13:00:00.116Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.116Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Summit Surfaces",
+      "aliases": [],
+      "accountNo": "DEMO-1644",
+      "contact": "Order desk",
+      "phone": "(555) 013-2112",
+      "email": "orders@summitsurfaces.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.116Z"
+    },
+    "ven_8767906c96": {
+      "id": "ven_8767906c96",
+      "createdAt": "2025-05-30T13:00:00.118Z",
+      "createdBy": "Grace Holloway",
+      "history": [
+        {
+          "at": "2025-05-30T13:00:00.118Z",
+          "by": "Grace Holloway",
+          "what": "Added"
+        }
+      ],
+      "resale": true,
+      "certOnFile": true,
+      "active": true,
+      "termsDays": 30,
+      "name": "Timberview Hardwoods",
+      "aliases": [],
+      "accountNo": "DEMO-1681",
+      "contact": "Order desk",
+      "phone": "(555) 013-2113",
+      "email": "orders@timberviewhardwoods.example",
+      "notes": "Fictional vendor (demo).",
+      "updatedAt": "2025-05-30T13:00:00.118Z"
+    }
+  }
+}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Schedule with Cedarline</title>
+<link rel="icon" href="/brand/liberty-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#172e56">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cedarline Schedule">
+<script>(function(){ var t=(location.pathname.match(/[a-f0-9]{32}/i)||[''])[0].toLowerCase(); if(!t)return;
+  var l=document.createElement('link'); l.rel='manifest'; l.href='/cal/'+t+'/app.webmanifest'; document.head.appendChild(l);   // this installer's own app
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+})();</script>
+<style>
+:root{--navy:#172e56;--green:#0f7a3d;--green-bg:#dcfce7;--grey-bg:#e5e7eb;--orange:#c2410c;--orange-bg:#ffedd5;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+.hd{background:var(--navy);color:#fff;padding:18px 16px}
+.hd h1{margin:0;font-size:19px}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.hd h1.hd-brand{line-height:0;flex:none}.hd-logo{display:block;height:60px;width:auto}.hd-txt{min-width:0;flex:1 1 180px}
+@media (max-width:520px){.hd{gap:10px}.hd-logo{height:52px}.hd-txt{flex-basis:100%}}.hd .p{opacity:.85;font-size:13px;margin-top:3px}
+.wrap{padding:14px 12px;max-width:640px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.lead{font-size:13.5px;color:#374151;line-height:1.45;margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12.5px;color:#374151;margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sw.job{background:var(--green-bg);border:1px solid #86efac}.sw.cal{background:var(--grey-bg);border:1px solid #cbd5e1}.sw.man{background:var(--orange-bg);border:1px solid #fdba74}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.mnav b{font-size:15px}
+.mnav button{border:1px solid #d1d5db;background:#fff;border-radius:999px;width:40px;height:40px;font-size:18px;color:var(--navy);cursor:pointer}
+.mnav button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:11px;color:var(--mut);text-align:center;font-weight:600;padding-bottom:2px}
+.day{min-height:52px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 3px;font:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.day .n{font-size:14px;font-weight:700}
+.day .t{font-size:10px;line-height:1.1;color:var(--mut)}
+.day.blank{visibility:hidden}
+.day.past{opacity:.4;cursor:default}
+.day.today{box-shadow:inset 0 0 0 2px var(--navy)}
+.day.cal{background:var(--grey-bg)}
+.day.man{background:var(--orange-bg);border-color:#fdba74}.day.man .t{color:var(--orange);font-weight:700}
+.day.job{background:var(--green-bg);border-color:#86efac}.day.job .t{color:var(--green);font-weight:700}
+.day.job.past{opacity:.75;cursor:pointer}
+.day.job.done{background:#bbf7d0;border-color:#16a34a;opacity:1}.day.job.done .t{color:#14532d}
+.sw.done{background:#bbf7d0;border:1px solid #16a34a}
+.fld{display:block;font-size:13px;color:#374151;margin-bottom:8px}
+.fld input{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:16px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:13px;border-radius:10px;border:0;background:var(--green);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.55}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy);margin-top:8px}
+.btn.quiet{background:none;color:#b91c1c;border:0;font-weight:600;margin-top:6px;padding:8px}
+.status{border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:10px;line-height:1.4}
+.status.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.status.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.status.none{background:#f9fafb;border:1px solid var(--line);color:#374151}
+details{margin-top:10px;font-size:13.5px;line-height:1.5;color:#374151}
+summary{cursor:pointer;font-weight:700;color:var(--navy);padding:4px 0}
+details p{margin:6px 0 10px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:10px}
+.center{text-align:center;padding:60px 20px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.pick-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+.pick{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px}
+.pick h3{margin:0 0 4px;font-size:17px}
+.pick-b{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;color:#14532d;text-decoration:none;font-size:15px}
+.pick-b span{font-size:13px;color:#4b5563}
+.pick-j{padding:12px 14px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;font-size:14px;color:#1f2937;line-height:1.45}
+.pick-j b{display:block;font-size:15.5px;color:#14532d}
+.pick-j .lbl{font-size:12px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.03em}
+.pick-j a.addr{display:block;color:#1d4ed8;text-decoration:none;margin-top:4px}
+.pick-j a.ph{display:inline-block;color:#1d4ed8;text-decoration:none;margin-top:4px;font-weight:600}
+.pick-j .wo{display:block;margin-top:10px;text-align:center;padding:10px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+.pick-j .nowo{display:block;margin-top:8px;font-size:12.5px;color:#6b7280}
+.pick-x{border:0;background:none;color:#475569;font:inherit;font-size:14.5px;padding:10px;cursor:pointer}
+.foot{color:#9ca3af;font-size:11.5px;text-align:center;padding:10px 16px;line-height:1.5}
+#mine .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+#mine .tiles div{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafafa;min-width:0}
+#mine .tiles div.main{background:#f3fbf6;border-color:#9bd3b1}
+#mine .tiles span{display:block;font-size:12px;color:var(--mut);line-height:1.25}#mine .tiles b{display:block;font-size:19px;margin-top:3px}#mine .tiles small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+@media (max-width:420px){#mine .tiles{grid-template-columns:1fr 1fr}#mine .tiles div.main{grid-column:1 / -1}}
+#mine .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+#mine .row small{display:block;color:var(--mut);font-size:12px;margin-top:2px}#mine .row .r{text-align:right;white-space:nowrap}
+#mine .addr a{color:var(--mut);text-decoration:underline}#mine .wo,.cj .wo{display:inline-block;margin:6px 0 0 6px;font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:none;border:1px solid #bfd0f5;border-radius:999px;padding:2px 9px}.cj .addr a{color:var(--mut)}
+#mine .chip{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:4px}
+#mine .chip.next{background:var(--green-bg);color:var(--green)}#mine .chip.paid{background:#e0e7ff;color:#3730a3}#mine .chip.waiting{background:var(--orange-bg);color:var(--orange)}
+#mine .more{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+#checks details{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden}
+#checks summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#fafafa;list-style:none}
+#checks summary::-webkit-details-marker{display:none}
+#checks summary span{font-size:12.5px;color:var(--mut);font-weight:500;display:block;margin-top:2px}
+#checks summary b.amt{font-size:17px;color:var(--ink);white-space:nowrap}
+#checks .cj{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+#checks .cj small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+#checks .cj.tot{font-weight:800;background:#f3fbf6}
+.cr-ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.cr{background:#fff;border-radius:18px;width:100%;max-width:420px;max-height:88vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cr-top{background:linear-gradient(160deg,#0f7a3d,#0b5c2e);color:#fff;text-align:center;padding:20px 16px 16px;border-radius:18px 18px 0 0}
+.cr-top .big{font-size:40px;line-height:1}.cr-top h3{margin:6px 0 2px;font-size:24px}.cr-top p{margin:0;opacity:.9;font-size:14px}
+.cr-b{padding:12px 16px 16px}
+.cr-chk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cr-chk .h{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;background:#f3fbf6;font-weight:800}
+.cr-chk .h span{font-size:12.5px;color:var(--mut);font-weight:500;display:block}
+.cr-chk .j{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:13.5px}
+.cr-chk .j small{display:block;color:var(--mut);font-size:12px}
+#pay .tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+#pay .tot div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafafa}
+#pay .tot div.main{background:#f3fbf6;border-color:#9bd3b1}
+#pay .tot span{display:block;font-size:12px;color:var(--mut)}#pay .tot b{display:block;font-size:20px;margin-top:2px}
+#pay .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+#pay .row small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+#pay .row b{white-space:nowrap}
+#pay h3{font-size:14px;margin:14px 0 2px;color:var(--navy)}
+#pay .hist{display:flex;justify-content:space-between;width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin-top:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+#pay .hist.on{border-color:var(--navy);background:#eef5ff}
+#pay .none{color:var(--mut);font-size:13.5px;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="hd"><h1 class="hd-brand"><img class="hd-logo" src="/brand/liberty-logo-white.svg?v=3" alt="Cedarline Floors & Design" width="148" height="60"></h1><div class="hd-txt"><div class="p" id="sub">Your schedule with us</div></div></div>
+<div class="wrap" id="app"><div class="center">Loading…</div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var T=(location.pathname.match(/[a-f0-9]{32}/i)||[''])[0].toLowerCase();
+  var D=null, monthOffset=0, busyTap=false;
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='toast on';clearTimeout(toast._t);toast._t=setTimeout(function(){t.className='toast';},2600);}
+  function api(method,path,body){
+    var o={method:method,headers:{}}; if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
+    return fetch(path,o).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,status:r.status,data:j};});},function(){return {ok:false,status:0,data:{}};});
+  }
+  function when(iso){ if(!iso)return ''; var d=new Date(iso); return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+  function key(y,m,d){return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;}
+
+  function load(){
+    api('GET','/api/installer-page?t='+T).then(function(r){
+      if(!r.ok){ document.getElementById('app').innerHTML='<div class="center">'+esc((r.data&&r.data.message)||'This link isn’t working. Ask Cedarline Flooring for a new one.')+'</div>'; return; }
+      D=r.data; render();
+    });
+  }
+  function jobMap(){ var m={}; (D.ourJobs||[]).forEach(function(j){m[j.date]=j.label||'Cedarline';}); return m; }
+  function doneMap(){ var m={}; (D.ourJobs||[]).forEach(function(j){ if(j.done)m[j.date]=true; }); return m; }
+  var MONTHS_BACK=3;   // how far back the calendar pages (finished jobs)
+
+  function calendarHTML(){
+    var t=D.today.split('-').map(Number); var y=t[0], m=t[1]+monthOffset;
+    while(m>12){m-=12;y++;}
+    var first=new Date(Date.UTC(y,m-1,1)).getUTCDay(), dim=new Date(Date.UTC(y,m,0)).getUTCDate();
+    var jobs=jobMap(), dn=doneMap(), cells='';
+    while(m<1){m+=12;y--;}
+    ['S','M','T','W','T','F','S'].forEach(function(d){cells+='<div class="dow">'+d+'</div>';});
+    for(var i=0;i<first;i++)cells+='<div class="day blank"></div>';
+    for(var d=1;d<=dim;d++){
+      var k=key(y,m,d), src=D.days[k]||'', cls='day', label='';
+      if(k<D.today)cls+=' past';
+      if(k===D.today)cls+=' today';
+      if(jobs[k]){cls+=' job'+(dn[k]?' done':'');label=dn[k]?'Done \u2713':'Cedarline';}
+      else if(src==='manual'||src==='both'){cls+=' man';label='Booked';}
+      else if(src==='calendar'){cls+=' cal';label='Your cal.';}
+      cells+='<button class="'+cls+'" data-k="'+k+'"'+(k<D.today&&!jobs[k]?' disabled':'')+'><span class="n">'+d+'</span><span class="t">'+label+'</span></button>';
+    }
+    return '<div class="mnav"><button id="prev"'+(monthOffset<=-MONTHS_BACK?' disabled':'')+' aria-label="Previous month">‹</button><b>'+MONTHS[m-1]+' '+y+'</b><button id="next"'+(monthOffset>=3?' disabled':'')+' aria-label="Next month">›</button></div>'+
+      '<div class="grid">'+cells+'</div>';
+  }
+
+  function shareHTML(){
+    var st;
+    if(D.hasCalendar&&D.error) st='<div class="status warn">Your calendar is connected, but the last check didn’t work: '+esc(D.error)+'</div>';
+    else if(D.hasCalendar) st='<div class="status ok">✓ Connected'+(D.calendarHost?' ('+esc(D.calendarHost)+')':'')+'. Checked '+esc(when(D.checkedAt))+'. Your busy days show in grey above.</div>';
+    else st='<div class="status none">Not connected yet.</div>';
+    return '<h2>Share your calendar with us (automatic)</h2>'+
+      '<p class="lead">Paste your calendar’s private link and any day you have something on it shows as booked for us, so we don’t schedule you then. We check it every hour. We only keep <b>which days</b> you’re busy, never your customers’ names, addresses or notes.</p>'+st+
+      '<label class="fld">Your calendar link (iCal / ICS)<input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://…/basic.ics" value="'+esc(D.url||'')+'"></label>'+
+      '<button class="btn" id="saveurl">'+(D.hasCalendar?'Save link':'Connect my calendar')+'</button>'+
+      (D.hasCalendar?'<button class="btn quiet" id="stopurl">Stop sharing my calendar</button>':'')+
+      '<details><summary>Where do I find my link?</summary>'+
+        '<p><b>Google Calendar:</b> on a computer, open calendar.google.com → gear icon → <b>Settings</b> → under “Settings for my calendars” click your calendar → <b>Integrate calendar</b> → copy <b>Secret address in iCal format</b>.</p>'+
+        '<p><b>Outlook / Microsoft 365:</b> Outlook on the web → <b>Settings</b> → <b>Calendar</b> → <b>Shared calendars</b> → <b>Publish a calendar</b> → pick your calendar and <b>Can view when I’m busy</b> → <b>Publish</b> → copy the <b>ICS</b> link.</p>'+
+        '<p><b>iPhone (iCloud):</b> Calendar app → <b>Calendars</b> → tap ⓘ next to your calendar → turn on <b>Public Calendar</b> → <b>Share Link</b> → <b>Copy</b>.</p>'+
+        '<p>Tip: if you keep personal things on the same calendar, those days will show as booked too. Share a calendar that has just your work on it.</p>'+
+      '</details>';
+  }
+
+  function subscribeHTML(){
+    var f=D.feed||{};
+    var g='https://calendar.google.com/calendar/render?cid='+encodeURIComponent(f.webcal||'');
+    return '<h2>Put Cedarline jobs in your calendar</h2>'+
+      '<p class="lead">Subscribe once and every job we schedule for you (with the customer’s name, address and phone) shows up in your calendar and stays up to date.</p>'+
+      '<a class="btn" href="'+esc(f.webcal)+'">Add to iPhone / Mac calendar</a>'+
+      '<a class="btn alt" href="'+esc(g)+'" target="_blank" rel="noopener">Add to Google Calendar</a>'+
+      '<button class="btn alt" id="copyfeed">Copy link (for Outlook)</button>'+
+      '<p class="note">Outlook: Calendar → Add calendar → Subscribe from web → paste the link. Calendar apps refresh on their own schedule, usually within a few hours.</p>';
+  }
+
+  // ---- My completed installs: every install they finished, what each pays, the next check and what's been paid this year ----
+  var MINE=null, mineAll=false;
+  function loadMine(){
+    api('GET','/api/installer-installs?t='+T).then(function(r){
+      if(r.ok)MINE=r.data; else if(!MINE)MINE={error:true};
+      var el=document.getElementById('mine'); if(el){ el.innerHTML=mineHTML(); wireMine(); }
+      var ck=document.getElementById('checks'); if(ck)ck.innerHTML=checksHTML();
+      checkReadyPopup();
+    });
+  }
+  // the day(s) the work was done (scheduled), never the day somebody tapped complete
+  function installDays(r){ if(!r.installEnd||r.installEnd===r.date)return dayLabel(r.date); var a=dayLabel(r.date), b=dayLabel(r.installEnd); return a+'–'+(a.split(' ')[0]===b.split(' ')[0]?b.split(' ')[1]:b); }
+  function addrHTML(r){ return r.address?'<small class="addr"><a href="https://maps.google.com/?q='+encodeURIComponent(r.address)+'" target="_blank" rel="noopener">'+esc(r.address)+'</a></small>':''; }
+  function woHTML(r){ return r.woToken&&/^[A-Za-z0-9_-]{8,}$/.test(r.woToken)?'<a class="wo" href="/wo/'+esc(r.woToken)+'" target="_blank" rel="noopener">📋 Work order</a>':''; }
+  function mineHTML(){
+    var h='<h2>My completed installs</h2>';
+    if(!MINE)return h+'<p class="lead">Loading…</p>';
+    if(MINE.error)return h+'<p class="lead">Couldn’t load your installs. Pull down to refresh.</p>';
+    h+='<p class="lead">Every job you finish is saved here as soon as you tap “Yes, the job is finished” on its work order.</p>';
+    h+='<div class="tiles"><div class="main"><span>Your next check</span><b>'+money(MINE.nextCheck)+'</b><small>'+MINE.nextCount+' install'+(MINE.nextCount===1?'':'s')+' approved'+(MINE.checks&&MINE.checks.length?' · last check #'+esc(MINE.checks[0].checkNo)+' '+esc(dayLabel(MINE.checks[0].date)):'')+'</small></div>'
+      +'<div><span>Waiting for approval</span><b>'+money(MINE.waiting)+'</b><small>'+MINE.waitingCount+' install'+(MINE.waitingCount===1?'':'s')+(MINE.waitingUnpriced?' · '+MINE.waitingUnpriced+' not priced yet':'')+'</small></div>'
+      +'<div><span>Paid in '+MINE.year+'</span><b>'+money(MINE.paidYtd)+'</b><small>year to date</small></div></div>';
+    var list=MINE.installs||[];
+    if(!list.length)return h+'<div class="none">No finished installs yet. When you finish a job, tap “I’m leaving” on its work order and then “Yes, the job is finished”.</div>';
+    var shown=mineAll?list:list.slice(0,12);
+    h+=shown.map(function(r){
+      var chip=r.status==='next'?'<span class="chip next">On your next check</span>':(r.status==='paid'?'<span class="chip paid">Paid'+(r.checkNo?' · check #'+esc(r.checkNo)+(r.checkDate?' · '+esc(dayLabel(r.checkDate)):''):(r.period?' · '+esc(r.period):''))+'</span>':'<span class="chip waiting">Waiting for approval</span>');
+      return '<div class="row"><div>'+esc(r.client)+'<small>'+esc(r.label)+(r.date?' · installed '+esc(installDays(r)):'')+'</small>'+addrHTML(r)+chip+woHTML(r)+'</div><div class="r"><b>'+(r.tracked||r.status!=='waiting'?money(r.amount):'—')+'</b>'+(r.tracked||r.status!=='waiting'?'':'<small>pay not set yet</small>')+'</div></div>';
+    }).join('');
+    if(list.length>12)h+='<button class="more" id="mine-more">'+(mineAll?'Show fewer':'Show all '+list.length+' installs')+'</button>';
+    return h;
+  }
+  // ---- My checks: each check written to them, with the jobs on it (when finished, what it paid) ----
+  function checkJobsHTML(c,cls){
+    return (c.jobs||[]).map(function(j){ return '<div class="'+cls+'"><div>'+esc(j.client)+'<small>'+esc(j.label)+(j.date?' · installed '+esc(installDays(j)):'')+'</small>'+addrHTML(j)+woHTML(j)+'</div><b>'+money(j.amount)+'</b></div>'; }).join('');
+  }
+  function checksHTML(){
+    var h='<h2>My checks</h2>';
+    if(!MINE)return h+'<p class="lead">Loading…</p>';
+    var c=(MINE&&MINE.checks)||[];
+    if(!c.length)return h+'<div class="none">No checks yet. When Cedarline writes you a check, it shows here with every job on it.</div>';
+    h+='<p class="lead">Every check Cedarline has written you, and the jobs it paid for. Tap a check to see its jobs.</p>';
+    h+=c.map(function(x,i){
+      return '<details'+(i===0?' open':'')+'><summary><div><b>Check #'+esc(x.checkNo)+'</b><span>Written '+esc(dayLabel(x.date))+(x.date?', '+esc(x.date.slice(0,4)):'')+' · '+(x.jobs||[]).length+' job'+((x.jobs||[]).length===1?'':'s')+'</span></div><b class="amt">'+money(x.amount)+'</b></summary>'+
+        checkJobsHTML(x,'cj')+'<div class="cj tot"><div>Check total</div><b>'+money(x.amount)+'</b></div></details>';
+    }).join('');
+    return h;
+  }
+  // "Your check is ready": shown once per check, the first time they open the page after it was written
+  var CR_SHOWN=false;
+  function checkReadyPopup(){
+    if(CR_SHOWN||!MINE||!MINE.checks)return;
+    var fresh=MINE.checks.filter(function(c){ return !c.seen; }); if(!fresh.length)return;
+    CR_SHOWN=true;
+    var tot=0; fresh.forEach(function(c){ tot+=Number(c.amount)||0; });
+    var ov=document.createElement('div'); ov.className='cr-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Your check is ready');
+    ov.innerHTML='<div class="cr"><div class="cr-top"><div class="big">💵</div><h3>'+(fresh.length>1?'Your checks are ready!':'Your check is ready!')+'</h3><p>'+(fresh.length>1?fresh.length+' checks · ':'')+money(tot)+'</p></div><div class="cr-b">'+
+      fresh.map(function(c){ return '<div class="cr-chk"><div class="h"><div>Check #'+esc(c.checkNo)+'<span>Written '+esc(dayLabel(c.date))+'</span></div><div>'+money(c.amount)+'</div></div>'+checkJobsHTML(c,'j')+'</div>'; }).join('')+
+      '<button class="btn" id="cr-ok">Got it</button></div></div>';
+    document.body.appendChild(ov);
+    function done(){ ov.remove(); fresh.forEach(function(c){ c.seen=true; api('POST','/api/installer-installs/check-seen',{t:T,id:c.id}); }); }
+    document.getElementById('cr-ok').onclick=done;
+    ov.onclick=function(e){ if(e.target===ov)done(); };
+  }
+  function wireMine(){ var b=document.getElementById('mine-more'); if(b)b.onclick=function(){ mineAll=!mineAll; var el=document.getElementById('mine'); el.innerHTML=mineHTML(); wireMine(); }; }
+  var PAY=null, payPeriod='';
+  function money(n){ return '$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function dayLabel(ymd){ if(!ymd)return ''; var d=new Date(ymd+'T12:00:00'); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+  function loadPay(){
+    api('GET','/api/installer-pay?t='+T+(payPeriod?'&period='+encodeURIComponent(payPeriod):'')).then(function(r){
+      if(r.ok){ PAY=r.data; payPeriod=r.data.period.key; }
+      var el=document.getElementById('pay'); if(el){ el.innerHTML=payHTML(); wirePay(); }
+    });
+  }
+  function payHTML(){
+    var h='<h2>Pay by period</h2>';
+    if(!PAY)return h+'<p class="lead">Loading…</p>';
+    var cur=PAY.current;
+    h+='<p class="lead">Installs Cedarline has approved to pay you, by pay period (the 1st–15th and the 16th–end of the month).</p>'+
+      '<div class="mnav"><button id="pprev" aria-label="Previous pay period">‹</button><b>'+esc(PAY.period.label)+(cur?' · this period':'')+'</b><button id="pnext" aria-label="Next pay period"'+(PAY.canNext?'':' disabled')+'>›</button></div>'+
+      '<div class="tot"><div class="main"><span>'+(cur?'You’ll be paid this period':'Paid this period')+'</span><b>'+money(PAY.periodTotal)+'</b></div><div><span>Approved in '+PAY.year+'</span><b>'+money(PAY.ytd)+'</b></div></div>';
+    if(PAY.paid.length)h+=PAY.paid.map(function(e){ return '<div class="row"><div>'+esc(e.client)+'<small>'+esc(e.label)+(e.payDate?' · '+esc(dayLabel(e.payDate)):'')+'</small></div><b>'+money(e.amount)+'</b></div>'; }).join('');
+    else h+='<div class="none">Nothing approved for this pay period yet.</div>';
+    if(PAY.waiting&&PAY.waiting.length){
+      h+='<h3>Finished, waiting for approval · '+money(PAY.waitingTotal)+'</h3>'+PAY.waiting.map(function(e){ return '<div class="row"><div>'+esc(e.client)+'<small>'+esc(e.label)+(e.payDate?' · '+esc(dayLabel(e.payDate)):'')+'</small></div><b>'+(e.tracked?money(e.amount):'—')+'</b></div>'; }).join('');
+    }
+    if(PAY.history&&PAY.history.length){
+      h+='<h3>Pay periods in '+PAY.year+'</h3>'+PAY.history.map(function(x){ return '<button class="hist'+(x.key===PAY.period.key?' on':'')+'" data-p="'+esc(x.key)+'"><span>'+esc(x.label)+'</span><b>'+money(x.total)+'</b></button>'; }).join('');
+    }
+    return h;
+  }
+  function wirePay(){
+    var el=document.getElementById('pay'); if(!el||!PAY)return;
+    var pv=document.getElementById('pprev'), nx=document.getElementById('pnext');
+    if(pv)pv.onclick=function(){ payPeriod=PAY.prevKey; loadPay(); };
+    if(nx)nx.onclick=function(){ if(PAY.canNext){ payPeriod=PAY.nextKey; loadPay(); } };
+    Array.prototype.forEach.call(el.querySelectorAll('.hist'),function(b){ b.onclick=function(){ payPeriod=b.getAttribute('data-p'); loadPay(); }; });
+  }
+  function render(){
+    document.getElementById('sub').textContent='Hi '+(D.name||'there')+', here’s your schedule with us';
+    document.getElementById('app').innerHTML=
+      '<div class="card"><h2>Days you’re booked</h2><p class="lead">Tap a day to mark yourself booked with your own work. Tap it again to free it up. Tap a green Cedarline day to see the job (client, address, work order).</p>'+
+        '<div class="legend"><span><i class="sw job"></i>Cedarline job</span><span><i class="sw done"></i>Job finished</span><span><i class="sw man"></i>You marked booked</span><span><i class="sw cal"></i>From your calendar</span></div>'+
+        '<div id="cal">'+calendarHTML()+'</div></div>'+
+      '<div class="card" id="mine">'+mineHTML()+'</div>'+
+      '<div class="card" id="checks">'+checksHTML()+'</div>'+
+      '<div class="card" id="pay">'+payHTML()+'</div>'+
+      '<div class="card">'+shareHTML()+'</div>'+
+      '<div class="card">'+subscribeHTML()+'</div>'+
+      '<div class="foot">Keep this link to yourself: anyone who has it can see and change your booked days.</div>';
+    wire(); wirePay(); wireMine(); if(!PAY)loadPay(); if(!MINE)loadMine();
+  }
+  function renderCal(){ document.getElementById('cal').innerHTML=calendarHTML(); wireCal(); }
+  function wireCal(){
+    var p=document.getElementById('prev'), n=document.getElementById('next');
+    if(p)p.onclick=function(){monthOffset=Math.max(-MONTHS_BACK,monthOffset-1);renderCal();};
+    if(n)n.onclick=function(){monthOffset=Math.min(3,monthOffset+1);renderCal();};
+    Array.prototype.forEach.call(document.querySelectorAll('#cal .day[data-k]'),function(b){ b.onclick=function(){ tapDay(b.getAttribute('data-k')); }; });
+  }
+  // Tapping a Cedarline day: the job(s) that day with the client, address (opens maps) and time, and the work order once the office has sent it.
+  function jobTime(o){
+    if(o.allDay||!o.start)return 'All day';
+    try{ var a=new Date(o.start), b=new Date(o.end||o.start), f={hour:'numeric',minute:'2-digit'};
+      return a.toLocaleTimeString('en-US',f)+(b>a?' \u2013 '+b.toLocaleTimeString('en-US',f):''); }catch(e){ return ''; }
+  }
+  function openJobDay(k){
+    var day=(D.ourJobs||[]).filter(function(j){return j.date===k;})[0]||{}; var list=day.orders||[];
+    if(list.length===1&&list[0].token){ location.href='/wo/'+list[0].token; return; }   // one job with its work order: straight to it
+    var p=k.split('-').map(Number), dl=new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    var ov=document.createElement('div'); ov.className='pick-ov';
+    ov.innerHTML='<div class="pick"><h3>'+esc(dl)+'</h3>'+(list.length?list.map(function(o){
+      var maps=o.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address):'';
+      return '<div class="pick-j"><span class="lbl">'+esc(o.label||'Cedarline job')+(o.done?' \u00b7 finished \u2713':'')+'</span>'
+        +'<b>'+esc(o.client||'Customer')+'</b>'
+        +(o.address?'<a class="addr" href="'+esc(maps)+'" target="_blank" rel="noopener">\ud83d\udccd '+esc(o.address)+'</a>':'<span class="nowo">No address on this job yet.</span>')
+        +'<div>\ud83d\udd52 '+esc(jobTime(o))+'</div>'
+        +(o.phone?'<a class="ph" href="tel:'+esc(String(o.phone).replace(/[^0-9+]/g,''))+'">\ud83d\udcde '+esc(o.phone)+'</a>':'')
+        +(o.token?'<a class="wo" href="/wo/'+esc(o.token)+'">Open work order</a>':'<span class="nowo">The office hasn\u2019t sent the work order for this job yet.</span>')
+        +'</div>';
+    }).join(''):'<div class="pick-j">No job details for this day.</div>')+'<button type="button" class="pick-x">Close</button></div>';
+    ov.onclick=function(e){ if(e.target===ov||(e.target.className||'')==='pick-x')ov.remove(); };
+    document.body.appendChild(ov);
+  }
+  function tapDay(k){
+    var jobs=jobMap();
+    if(jobs[k]){ openJobDay(k); return; }   // past Cedarline days open their work order too
+    if(busyTap||k<D.today)return;
+    var src=D.days[k]||''; var manual=(src==='manual'||src==='both');
+    if(src==='calendar'){ toast('That day is busy on your own calendar. Change it there.'); return; }
+    busyTap=true;
+    api('POST','/api/installer-page/day',{t:T,date:k,booked:!manual}).then(function(r){
+      busyTap=false;
+      if(!r.ok){ toast((r.data&&r.data.message)||'Couldn’t save. Check your signal and try again.'); return; }
+      if(manual){ if(src==='both')D.days[k]='calendar'; else delete D.days[k]; toast('Marked free'); }
+      else { D.days[k]=src==='calendar'?'both':'manual'; toast('Marked booked'); }
+      renderCal();
+    });
+  }
+  function saveUrl(url){
+    var b=document.getElementById('saveurl'); if(b){b.disabled=true;b.textContent='Checking your calendar…';}
+    api('POST','/api/installer-page/calendar',{t:T,url:url}).then(function(r){
+      if(!r.ok||!r.data){ toast('Couldn’t save. Check your signal and try again.'); if(b){b.disabled=false;b.textContent='Try again';} return; }
+      if(r.data.page)D=Object.assign(D,r.data.page);
+      render();
+      if(!url)toast('Stopped sharing your calendar');
+      else if(r.data.ok)toast('Connected. Your busy days are in grey.');
+      else toast(r.data.message||'That link didn’t work');
+    });
+  }
+  function wire(){
+    wireCal();
+    document.getElementById('saveurl').onclick=function(){ var u=document.getElementById('url').value.trim(); if(!u){toast('Paste your calendar link first');return;} saveUrl(u); };
+    var s=document.getElementById('stopurl'); if(s)s.onclick=function(){ if(confirm('Stop sharing your calendar with Cedarline? Days from it will no longer show as booked.'))saveUrl(''); };
+    document.getElementById('copyfeed').onclick=function(){
+      var link=(D.feed||{}).https||'';
+      function fallback(){ window.prompt('Copy this link:',link); }
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(function(){toast('Link copied');},fallback); return; } }catch(e){}
+      fallback();
+    };
+  }
+  if(!T){ document.getElementById('app').innerHTML='<div class="center">This link isn’t complete. Ask Cedarline Flooring for your link.</div>'; return; }
+  load();
+})();
+</script>
+</body>
+</html>

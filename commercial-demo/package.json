@@ -1,0 +1,14 @@
+{
+  "name": "liberty-os-commercial-demo",
+  "version": "1.0.0-demo",
+  "private": true,
+  "description": "Liberty OS commercial demonstration platform — fictional data only, zero dependencies, fully separate from the Liberty Flooring Solutions production app.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node scripts/reset-demo.js",
+    "test": "node tests/run-all.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "UNLICENSED"
+}

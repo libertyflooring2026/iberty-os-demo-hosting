@@ -1,0 +1,15 @@
+{
+  "name": "liberty-os-commercial-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oak & Stone Flooring backend — Phase 1 read-only Catalog product integration. Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "ROLLMASTER_MOCK=true node server.js"
+  },
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "license": "UNLICENSED"
+}

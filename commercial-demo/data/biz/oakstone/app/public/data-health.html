@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberty OS · Data Health</title>
+<!--
+  DATA HEALTH (owner only). Shows GET /api/integrity/report using the sign-in already saved in this browser by Liberty OS.
+  Read-only: this page cannot change, repair, merge or delete anything. A status is "Healthy" only when its checks ran.
+-->
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#0f172a;--muted:#5b6475;--line:#e2e8f0;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--nv:#475569}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--surface:#111a2e;--ink:#e5e7eb;--muted:#9aa4b5;--line:#1f2a40;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--nv:#94a3b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px 16px 64px}h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.big{font-size:20px;font-weight:800}.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid currentColor}
+.healthy{color:var(--ok)}.attention{color:var(--warn)}.critical{color:var(--bad)}.not_verified{color:var(--nv)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.area{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.f h3{margin:0 0 4px;font-size:15px}.f p{margin:4px 0;color:var(--muted);font-size:14px}
+.sev{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.sev.critical{color:var(--bad)}.sev.high{color:var(--bad)}.sev.moderate{color:var(--warn)}.sev.low,.sev.info{color:var(--nv)}
+details{margin-top:6px}summary{cursor:pointer;font-size:13px;color:var(--muted)}ul{margin:6px 0 0 18px;padding:0;font-size:13px}
+button{padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;min-height:44px}
+.dim{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Data Health</h1>
+  <p class="sub">Is Liberty OS keeping its records straight? This page only looks; it never changes anything.</p>
+  <div id="out" class="card">Checking…</div>
+  <button id="again" type="button">Check again</button>
+</main>
+<script>
+(function () {
+  var WORD = { healthy: 'Healthy', attention: 'Attention required', critical: 'Critical issue', not_verified: 'Not verified' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pill(st) { return '<span class="pill ' + esc(st) + '">' + esc(WORD[st] || st) + '</span>'; }
+  function headers() {
+    var h = {};
+    try { var tk = localStorage.getItem('lfs_ai_token'); if (tk) h['x-liberty-token'] = tk; } catch (e) {}
+    try { var hs = JSON.parse(localStorage.getItem('lfs_home_session') || 'null'); if (hs && hs.token) h['x-liberty-user'] = hs.token; } catch (e) {}
+    return h;
+  }
+  function render(r) {
+    var h = '<div class="area"><div><div class="dim">Overall</div><div class="big">' + pill(r.overall) + '</div></div>' +
+      '<div class="dim" style="text-align:right">Checked ' + esc(new Date(r.generatedAt).toLocaleString()) + '<br>App version ' + esc(r.commit ? r.commit.slice(0, 7) : 'unknown') + '</div></div>';
+    h += '<div class="grid" style="margin-top:12px">' + Object.keys(r.areas).map(function (k) {
+      var a = r.areas[k]; return '<div class="card area" style="margin:0"><span>' + esc(a.label) + '</span>' + pill(a.status) + '</div>';
+    }).join('') + '</div>';
+    var errs = Object.keys(r.errors || {});
+    if (errs.length) h += '<p class="dim">Could not check: ' + errs.map(function (k) { return esc(k) + ' (' + esc(r.errors[k]) + ')'; }).join('; ') + '. Those areas are shown as Not verified.</p>';
+    if (!r.findings.length) h += '<p>No problems found in the areas that were checked.</p>';
+    h += r.findings.map(function (f) {
+      return '<div class="card f"><div class="sev ' + esc(f.severity) + '">' + esc(f.severity) + ' · ' + esc(f.count) + '</div><h3>' + esc(f.title) + '</h3><p>' + esc(f.detail) + '</p>' +
+        (f.records && f.records.length ? '<details><summary>Show records' + (f.count > f.records.length ? ' (first ' + f.records.length + ' of ' + f.count + ')' : '') + '</summary><ul>' +
+          f.records.map(function (x) { return '<li>' + esc(x.label || x.id) + ' <span class="dim">' + esc(x.type) + ' ' + esc(x.id) + '</span></li>'; }).join('') + '</ul></details>' : '') +
+        '<p class="dim">Fixed automatically: no — a person reviews this.</p></div>';
+    }).join('');
+    h += '<p class="dim">' + esc(r.note) + '</p>';
+    document.getElementById('out').innerHTML = h;
+  }
+  function load() {
+    var out = document.getElementById('out'); out.textContent = 'Checking…';
+    fetch('/api/integrity/report', { headers: headers(), cache: 'no-store' }).then(function (res) {
+      return res.json().then(function (b) { return { s: res.status, b: b }; });
+    }).then(function (x) {
+      if (x.s !== 200) { out.innerHTML = pill('not_verified') + '<p>' + esc((x.b && x.b.message) || 'The report could not be loaded.') + '</p><p class="dim">Open Liberty OS in this browser and sign in as Dana on the Home page, then come back.</p>'; return; }
+      render(x.b);
+    }).catch(function () { out.innerHTML = pill('not_verified') + '<p>The server could not be reached, so nothing was checked.</p>'; });
+  }
+  document.getElementById('again').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

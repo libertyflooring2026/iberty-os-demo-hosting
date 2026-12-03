@@ -1,0 +1,33 @@
+[
+  {
+    "documentId": "doc_mx6o474o_06d2b4",
+    "docKey": "handbook",
+    "title": "Oak & Stone Consultant Handbook",
+    "documentType": "operating_manual",
+    "version": "2026.12.02",
+    "status": "active",
+    "effectiveDate": "2026-12-02",
+    "uploadedAt": "2026-12-02T21:58:50.904Z",
+    "uploadedBy": null,
+    "originalFilename": "handbook.pdf",
+    "pageCount": 2,
+    "chunkCount": 3,
+    "allowedRoles": [
+      "owner",
+      "manager",
+      "flooring_consultant",
+      "office"
+    ],
+    "embedded": false,
+    "extractor": "pdftotext",
+    "error": null,
+    "diagnostics": {
+      "extractor": "pdftotext",
+      "chars": 2029,
+      "poppler": {
+        "available": true,
+        "path": "pdftotext"
+      }
+    }
+  }
+]

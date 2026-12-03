@@ -1,0 +1,1668 @@
+[
+  {
+    "id": "d_md0ka16w_eht7sw",
+    "name": "Harper Goforth",
+    "phone": "555-016-6440",
+    "email": "harper.goforth@example.com",
+    "address": "8560 Test Meadow Ln, Chapel Hill, NC 27516",
+    "zillowUrl": "https://www.zillow.com/homes/8560-Test-Meadow-Ln,-Chapel-Hill,-NC-27516_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2025-07-30",
+    "contractTotal": 5823.81,
+    "jobId": "job_q_q_mcytrxfk_70fku0",
+    "clientId": "c_mcp3y1s4_5mgbm0",
+    "signToken": "pevqxuj2jj",
+    "payments": [
+      {
+        "id": "p_md0ka16w_y25g9a",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-07-12T18:10:40.904Z"
+      },
+      {
+        "id": "p_mhdrifst_ci5aef",
+        "amount": 5723.81,
+        "date": "2025-10-30",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2025-10-30T18:33:00.029Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2025-10-30",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_md0ka16y_bstxqr",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-07-12T18:10:40.906Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mdvubzsp_m4fd4t",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-08-03T15:33:00.025Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mgtrcihw_456rgd",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-10-16T18:33:00.068Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mhdrifsr_d4d3yt",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2025-10-30T18:33:00.028Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mhdrifst_ajjpgg",
+        "type": "Payment",
+        "content": "Recorded a payment of $5723.81 (Paid at closing)",
+        "createdAt": "2025-10-30T18:33:00.029Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mhdrifsu_hgwbka",
+        "type": "Payment",
+        "content": "Paid in full on Oct 30, 2025, 92 days after install",
+        "createdAt": "2025-10-30T18:33:00.030Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-07-12T18:10:40.904Z",
+    "updatedAt": "2025-10-30T18:33:00.030Z",
+    "paidInFullDate": "2025-10-30",
+    "listingCheckedAt": "2025-10-30T18:33:00.027Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_meljehhe_yzoo5x",
+    "name": "Brooks Gaskins",
+    "phone": "555-019-8658",
+    "email": "brooks.gaskins@example.com",
+    "address": "8918 Example Pine Way, Morrisville, NC 27560",
+    "zillowUrl": "https://www.zillow.com/homes/8918-Example-Pine-Way,-Morrisville,-NC-27560_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2025-09-09",
+    "contractTotal": 3247.16,
+    "jobId": "job_q_q_me8vma92_p0hosr",
+    "clientId": "c_me1s7bpf_6yoa3x",
+    "signToken": "7bccgvnucu",
+    "payments": [
+      {
+        "id": "p_meljehhe_vrwz48",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-08-21T15:09:01.058Z"
+      },
+      {
+        "id": "p_mk051e8z_ryd9ba",
+        "amount": 3147.16,
+        "date": "2026-01-04",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-01-04T19:42:00.035Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-01-04",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_meljehhg_uej21z",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-08-21T15:09:01.060Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mftv8b4u_ppqy9w",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-09-21T15:42:00.030Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mjepfm8v_lsyupx",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-12-20T19:42:00.031Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mk051e8x_qrn3p1",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-01-04T19:42:00.033Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mk051e8z_kqc5br",
+        "type": "Payment",
+        "content": "Recorded a payment of $3147.16 (Paid at closing)",
+        "createdAt": "2026-01-04T19:42:00.035Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mk051e8z_65tujw",
+        "type": "Payment",
+        "content": "Paid in full on Jan 4, 2026, 117 days after install",
+        "createdAt": "2026-01-04T19:42:00.035Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-08-21T15:09:01.058Z",
+    "updatedAt": "2026-01-04T19:42:00.035Z",
+    "paidInFullDate": "2026-01-04",
+    "listingCheckedAt": "2026-01-04T19:42:00.033Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mesutkii_yjztja",
+    "name": "Ivy Bynum",
+    "phone": "555-019-3630",
+    "email": "ivy.bynum@example.com",
+    "address": "7750 Test Meadow Ln, Durham, NC 27713",
+    "zillowUrl": "https://www.zillow.com/homes/7750-Test-Meadow-Ln,-Durham,-NC-27713_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2025-09-11",
+    "contractTotal": 11542.68,
+    "jobId": "job_q_q_mek0a5hv_gws5q0",
+    "clientId": "c_meh4m5mv_1i42gk",
+    "signToken": "d86vdqtyyd",
+    "payments": [
+      {
+        "id": "p_mesutkii_5oog9m",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-08-26T18:03:03.834Z"
+      },
+      {
+        "id": "p_mjx5iie7_mb1w9j",
+        "amount": 11442.68,
+        "date": "2026-01-02",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-01-02T17:32:00.031Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-01-02",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mesutkik_ogp5tw",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-08-26T18:03:03.836Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mfsfflif_yorg5r",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-09-20T15:32:00.039Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mjg08aes_x6hc9d",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-12-21T17:32:00.052Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mjx5iie5_28dnnz",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-01-02T17:32:00.029Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mjx5iie7_7bo4xz",
+        "type": "Payment",
+        "content": "Recorded a payment of $11442.68 (Paid at closing)",
+        "createdAt": "2026-01-02T17:32:00.031Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mjx5iie7_3smdn3",
+        "type": "Payment",
+        "content": "Paid in full on Jan 2, 2026, 113 days after install",
+        "createdAt": "2026-01-02T17:32:00.031Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-08-26T18:03:03.834Z",
+    "updatedAt": "2026-01-02T17:32:00.031Z",
+    "paidInFullDate": "2026-01-02",
+    "listingCheckedAt": "2026-01-02T17:32:00.029Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mgspzg1n_dauqeb",
+    "name": "Shane Sechrest",
+    "phone": "555-016-4331",
+    "email": "shane.sechrest@example.com",
+    "address": "7799 Sampleview Ter, Durham, NC 27705",
+    "zillowUrl": "https://www.zillow.com/homes/7799-Sampleview-Ter,-Durham,-NC-27705_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2025-10-27",
+    "contractTotal": 1410.35,
+    "jobId": "job_q_q_mgs0spna_eq1x3q",
+    "clientId": "c_mgf6jrk7_let9rs",
+    "signToken": "v35cmtgu39",
+    "payments": [
+      {
+        "id": "p_mgspzg1n_4o1m9f",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-10-16T01:07:04.571Z"
+      },
+      {
+        "id": "p_mlzfmini_rv3k6e",
+        "amount": 1310.35,
+        "date": "2026-02-23",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-02-23T17:10:00.174Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-02-23",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mgspzg1p_u515cr",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-10-16T01:07:04.573Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mhgf52zu_wh6eix",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-11-01T15:10:00.042Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_ml9pp6k1_932zkf",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-02-05T17:10:00.049Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlzfming_jsbk1l",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-02-23T17:10:00.172Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlzfmini_req3fh",
+        "type": "Payment",
+        "content": "Recorded a payment of $1310.35 (Paid at closing)",
+        "createdAt": "2026-02-23T17:10:00.174Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlzfminj_nns8m1",
+        "type": "Payment",
+        "content": "Paid in full on Feb 23, 2026, 119 days after install",
+        "createdAt": "2026-02-23T17:10:00.175Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-10-16T01:07:04.571Z",
+    "updatedAt": "2026-02-23T17:10:00.175Z",
+    "paidInFullDate": "2026-02-23",
+    "listingCheckedAt": "2026-02-23T17:10:00.172Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mhj80rwd_y78hzq",
+    "name": "Leah Marlowe",
+    "phone": "555-019-9923",
+    "email": "leah.marlowe@example.com",
+    "address": "480 Sample Oak Ct, Durham, NC 27707",
+    "zillowUrl": "https://www.zillow.com/homes/480-Sample-Oak-Ct,-Durham,-NC-27707_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2025-11-17",
+    "contractTotal": 22690.37,
+    "jobId": "job_mhi52u9j_gfbf6d",
+    "clientId": "c_mhcdi10m_91o7hg",
+    "signToken": "shtqhdnufs",
+    "payments": [
+      {
+        "id": "p_mhj80rwd_mtje7j",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-11-03T14:14:00.253Z"
+      },
+      {
+        "id": "p_mlia208r_nmhgl7",
+        "amount": 22590.37,
+        "date": "2026-02-11",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-02-11T17:02:00.123Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-02-11",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mhj80rwf_des3i6",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-11-03T14:14:00.255Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_milwrnro_rqthp9",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-11-30T16:02:00.084Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mkzpbxim_srxfkc",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-01-29T17:02:00.046Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlia208n_dz9fa0",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-02-11T17:02:00.119Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlia208r_onr5c8",
+        "type": "Payment",
+        "content": "Recorded a payment of $22590.37 (Paid at closing)",
+        "createdAt": "2026-02-11T17:02:00.123Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mlia208r_gv1ofq",
+        "type": "Payment",
+        "content": "Paid in full on Feb 11, 2026, 86 days after install",
+        "createdAt": "2026-02-11T17:02:00.123Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-11-03T14:14:00.253Z",
+    "updatedAt": "2026-02-11T17:02:00.123Z",
+    "paidInFullDate": "2026-02-11",
+    "listingCheckedAt": "2026-02-11T17:02:00.119Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mju49wk1_t9ycb5",
+    "name": "Rowan Upchurch",
+    "phone": "555-018-8769",
+    "email": "rowan.upchurch@example.com",
+    "address": "5800 Pretend Cedar Ave, Durham, NC 27707",
+    "zillowUrl": "https://www.zillow.com/homes/5800-Pretend-Cedar-Ave,-Durham,-NC-27707_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-01-12",
+    "contractTotal": 1414.35,
+    "jobId": "job_mjt8jd90_ye6mg8",
+    "clientId": "c_mjerpx6w_ove3rp",
+    "signToken": "aa87x99gfr",
+    "payments": [
+      {
+        "id": "p_mju49wk1_86p0zh",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2025-12-31T14:34:00.337Z"
+      },
+      {
+        "id": "p_mm6n983l_de2q4f",
+        "amount": 1314.35,
+        "date": "2026-02-28",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-02-28T18:18:00.129Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-02-28",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mju49wk4_lojife",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-12-31T14:34:00.340Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mkr348gw_rs2waa",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-01-23T16:18:00.032Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mljs7leg_pncnj9",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-02-12T18:18:00.088Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mm6n983i_qvf367",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-02-28T18:18:00.126Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mm6n983l_p6z70p",
+        "type": "Payment",
+        "content": "Recorded a payment of $1314.35 (Paid at closing)",
+        "createdAt": "2026-02-28T18:18:00.129Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mm6n983m_y4exfk",
+        "type": "Payment",
+        "content": "Paid in full on Feb 28, 2026, 47 days after install",
+        "createdAt": "2026-02-28T18:18:00.130Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2025-12-31T14:34:00.337Z",
+    "updatedAt": "2026-02-28T18:18:00.130Z",
+    "paidInFullDate": "2026-02-28",
+    "listingCheckedAt": "2026-02-28T18:18:00.126Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mko3g5c5_qzmumq",
+    "name": "Daphne Westmoreland",
+    "phone": "555-019-2308",
+    "email": "daphne.westmoreland@example.com",
+    "address": "426 Model Farm Rd, Chapel Hill, NC 27514",
+    "zillowUrl": "https://www.zillow.com/homes/426-Model-Farm-Rd,-Chapel-Hill,-NC-27514_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2026-02-11",
+    "contractTotal": 2282.98,
+    "jobId": "job_mknbpiga_wjd6em",
+    "clientId": "c_mk1kde0a_c4fr9v",
+    "signToken": "bfbn87hfj2",
+    "payments": [
+      {
+        "id": "p_mko3g5c5_ab9wf2",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-01-21T14:03:57.317Z"
+      },
+      {
+        "id": "p_mpprqb5a_ey2zcu",
+        "amount": 2182.98,
+        "date": "2026-05-28",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-05-28T17:30:00.046Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-05-28",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mko3g5c8_k4ceou",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-01-21T14:03:57.320Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mltofo1g_l222ay",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-02-19T16:30:00.052Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mp2woolb_hk9vov",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-05-12T17:30:00.191Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpprqb57_mbhq6w",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-05-28T17:30:00.043Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpprqb5a_c0qtvr",
+        "type": "Payment",
+        "content": "Recorded a payment of $2182.98 (Paid at closing)",
+        "createdAt": "2026-05-28T17:30:00.046Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpprqb5a_glicgc",
+        "type": "Payment",
+        "content": "Paid in full on May 28, 2026, 106 days after install",
+        "createdAt": "2026-05-28T17:30:00.046Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-01-21T14:03:57.317Z",
+    "updatedAt": "2026-05-28T17:30:00.046Z",
+    "paidInFullDate": "2026-05-28",
+    "listingCheckedAt": "2026-05-28T17:30:00.043Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mlgopy33_3lq6pp",
+    "name": "Brooks Fennell",
+    "phone": "555-016-6525",
+    "email": "brooks.fennell@example.com",
+    "address": "6681 Demo Hollow Ln, Durham, NC 27705",
+    "zillowUrl": "https://www.zillow.com/homes/6681-Demo-Hollow-Ln,-Durham,-NC-27705_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-02-23",
+    "contractTotal": 7920.47,
+    "jobId": "job_mlftha1f_2vj32n",
+    "clientId": "c_ml17isz4_irdbm8",
+    "signToken": "b8yuqmak3q",
+    "payments": [
+      {
+        "id": "p_mlgopy34_0q2hau",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-02-10T14:16:59.344Z"
+      },
+      {
+        "id": "p_mo8z5j1g_ei4dh2",
+        "amount": 7820.47,
+        "date": "2026-04-21",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-04-21T18:46:00.100Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-04-21",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mlgopy36_qdjc3g",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-02-10T14:16:59.346Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmgk1vgj_u9m9ae",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-03-07T16:46:00.067Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mnrtvb2b_4fy43o",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-04-09T18:46:00.131Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mo8z5j0u_whrcdo",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-04-21T18:46:00.078Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mo8z5j1g_h50dhv",
+        "type": "Payment",
+        "content": "Recorded a payment of $7820.47 (Paid at closing)",
+        "createdAt": "2026-04-21T18:46:00.100Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mo8z5j1h_oze202",
+        "type": "Payment",
+        "content": "Paid in full on Apr 21, 2026, 57 days after install",
+        "createdAt": "2026-04-21T18:46:00.101Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-02-10T14:16:59.344Z",
+    "updatedAt": "2026-04-21T18:46:00.101Z",
+    "paidInFullDate": "2026-04-21",
+    "listingCheckedAt": "2026-04-21T18:46:00.078Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mlp952tb_m1zlg4",
+    "name": "Callum Durham-Ray",
+    "phone": "555-017-3459",
+    "email": "callum.durham-ray@example.com",
+    "address": "554 Notreal Brook Dr, Hillsborough, NC 27278",
+    "zillowUrl": "https://www.zillow.com/homes/554-Notreal-Brook-Dr,-Hillsborough,-NC-27278_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-02-24",
+    "contractTotal": 14499.2,
+    "jobId": "job_mlmygkee_mki9cr",
+    "clientId": "c_mlazyk9p_a4w4of",
+    "signToken": "pg8p5xybuu",
+    "payments": [
+      {
+        "id": "p_mlp952tb_bed5xl",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-02-16T14:10:47.039Z"
+      },
+      {
+        "id": "p_mp5ye0jx_rdt2df",
+        "amount": 14399.2,
+        "date": "2026-05-14",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-05-14T20:41:00.237Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-05-14",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mlp952tc_dtdaeg",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-02-16T14:10:47.040Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mmau41ah_pb59e1",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-03-03T16:41:00.041Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_moot3sfq_960577",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-05-02T20:41:00.086Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mp5ye0jr_vw1g7m",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-05-14T20:41:00.231Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mp5ye0jx_gzyvef",
+        "type": "Payment",
+        "content": "Recorded a payment of $14399.20 (Paid at closing)",
+        "createdAt": "2026-05-14T20:41:00.237Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mp5ye0jx_9drt4j",
+        "type": "Payment",
+        "content": "Paid in full on May 14, 2026, 79 days after install",
+        "createdAt": "2026-05-14T20:41:00.237Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-02-16T14:10:47.039Z",
+    "updatedAt": "2026-05-14T20:41:00.237Z",
+    "paidInFullDate": "2026-05-14",
+    "listingCheckedAt": "2026-05-14T20:41:00.231Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mmv4yhfl_tg2icd",
+    "name": "Elias Pruitt",
+    "phone": "555-017-8034",
+    "email": "elias.pruitt@example.com",
+    "address": "2933 Example Laurel Loop, Durham, NC 27707",
+    "zillowUrl": "https://www.zillow.com/homes/2933-Example-Laurel-Loop,-Durham,-NC-27707_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-04-06",
+    "contractTotal": 5508.08,
+    "jobId": "job_mmv2sw6d_coy68u",
+    "clientId": "c_mmkw35mw_64vlpb",
+    "signToken": "2582bbqvp5",
+    "payments": [
+      {
+        "id": "p_mmv4yhfl_xm4wui",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-03-17T21:40:00.321Z"
+      },
+      {
+        "id": "p_mppw4hlg_adxs9s",
+        "amount": 5408.08,
+        "date": "2026-05-28",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-05-28T19:33:00.052Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-05-28",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mmv4yhfm_t73fek",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-03-17T21:40:00.322Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mo32hx58_7b0x1k",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-04-17T15:33:00.044Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mp1ln0bj_zd22ip",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-05-11T19:33:00.127Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mppw4hla_yoeo6o",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-05-28T19:33:00.046Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mppw4hlg_o1zo24",
+        "type": "Payment",
+        "content": "Recorded a payment of $5408.08 (Paid at closing)",
+        "createdAt": "2026-05-28T19:33:00.052Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mppw4hlg_zsksrt",
+        "type": "Payment",
+        "content": "Paid in full on May 28, 2026, 52 days after install",
+        "createdAt": "2026-05-28T19:33:00.052Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-03-17T21:40:00.321Z",
+    "updatedAt": "2026-05-28T19:33:00.052Z",
+    "paidInFullDate": "2026-05-28",
+    "listingCheckedAt": "2026-05-28T19:33:00.046Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mnmvi91c_j50uil",
+    "name": "Iris Satterfield",
+    "phone": "555-019-2302",
+    "email": "iris.satterfield@example.com",
+    "address": "6228 Fictional Creek Dr, Durham, NC 27713",
+    "zillowUrl": "https://www.zillow.com/homes/6228-Fictional-Creek-Dr,-Durham,-NC-27713_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-04-23",
+    "contractTotal": 13853.1,
+    "jobId": "job_mnmi6wji_xye2hn",
+    "clientId": "c_mn6e33hf_u1hkhb",
+    "signToken": "63ptmbbpbw",
+    "payments": [
+      {
+        "id": "p_mnmvi91c_weof2m",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-04-06T07:32:59.328Z"
+      },
+      {
+        "id": "p_mpzwo688_nbggzl",
+        "amount": 13753.1,
+        "date": "2026-06-04",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-06-04T19:46:00.200Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-06-04",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mnmvi91e_5v8hmi",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-04-06T07:32:59.330Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mox37j1y_efp15m",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-05-08T15:46:00.118Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mplm9ng5_npikf3",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-05-25T19:46:00.053Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpzwo682_puim4a",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-06-04T19:46:00.194Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpzwo688_pdamx4",
+        "type": "Payment",
+        "content": "Recorded a payment of $13753.10 (Paid at closing)",
+        "createdAt": "2026-06-04T19:46:00.200Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mpzwo688_huzd5h",
+        "type": "Payment",
+        "content": "Paid in full on Jun 4, 2026, 42 days after install",
+        "createdAt": "2026-06-04T19:46:00.200Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-04-06T07:32:59.328Z",
+    "updatedAt": "2026-06-04T19:46:00.200Z",
+    "paidInFullDate": "2026-06-04",
+    "listingCheckedAt": "2026-06-04T19:46:00.194Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mp1fazec_tpvday",
+    "name": "Wade Rascoe",
+    "phone": "555-018-9657",
+    "email": "wade.rascoe@example.com",
+    "address": "7274 Imaginary Birch St, Morrisville, NC 27560",
+    "zillowUrl": "https://www.zillow.com/homes/7274-Imaginary-Birch-St,-Morrisville,-NC-27560_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-06-01",
+    "contractTotal": 6054.04,
+    "jobId": "job_mp1d00ra_le9fj1",
+    "clientId": "c_moki6dc5_ezpkck",
+    "signToken": "m2g5rbsv9c",
+    "payments": [
+      {
+        "id": "p_mp1fazec_drrj8e",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-05-11T16:35:41.364Z"
+      },
+      {
+        "id": "p_mve01yc5_jzkdn5",
+        "amount": 5954.04,
+        "date": "2026-10-18",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-10-18T15:48:00.149Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-10-18",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mp1fazej_v73wd6",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-05-11T16:35:41.371Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mqcj4rnv_bwycyl",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-06-13T15:48:00.139Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_muwurq9n_zyi8xj",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-10-06T15:48:00.059Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mve01yc2_931kou",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-10-18T15:48:00.146Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mve01yc5_3ykoda",
+        "type": "Payment",
+        "content": "Recorded a payment of $5954.04 (Paid at closing)",
+        "createdAt": "2026-10-18T15:48:00.149Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mve01yc6_ivh811",
+        "type": "Payment",
+        "content": "Paid in full on Oct 18, 2026, 139 days after install",
+        "createdAt": "2026-10-18T15:48:00.150Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-05-11T16:35:41.364Z",
+    "updatedAt": "2026-10-18T15:48:00.150Z",
+    "paidInFullDate": "2026-10-18",
+    "listingCheckedAt": "2026-10-18T15:48:00.146Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mq2d5oom_xxfrrm",
+    "name": "Elias Satterfield",
+    "phone": "555-016-6764",
+    "email": "elias.satterfield@example.com",
+    "address": "8491 Imaginary Birch St, Chapel Hill, NC 27516",
+    "zillowUrl": "https://www.zillow.com/homes/8491-Imaginary-Birch-St,-Chapel-Hill,-NC-27516_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-06-22",
+    "contractTotal": 7503.35,
+    "jobId": "job_mq1jycj0_5y712n",
+    "clientId": "c_mppmozc7_d0uwi2",
+    "signToken": "795umq6sqe",
+    "payments": [
+      {
+        "id": "p_mq2d5oom_uuemli",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-06-06T13:03:03.478Z"
+      },
+      {
+        "id": "p_mw0ruk0g_e8bj6d",
+        "amount": 7403.35,
+        "date": "2026-11-03",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-11-03T14:17:00.112Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-11-03",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mq2d5op4_r9us6t",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-06-06T13:03:03.496Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mr52txrf_ox8h31",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-07-03T15:17:00.075Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mvchd2om_w6f8t7",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-10-17T14:17:00.118Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mw0ruk0b_v0j1es",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-11-03T14:17:00.107Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mw0ruk0h_7vdw57",
+        "type": "Payment",
+        "content": "Recorded a payment of $7403.35 (Paid at closing)",
+        "createdAt": "2026-11-03T14:17:00.113Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mw0ruk0h_o2llxg",
+        "type": "Payment",
+        "content": "Paid in full on Nov 3, 2026, 134 days after install",
+        "createdAt": "2026-11-03T14:17:00.113Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-06-06T13:03:03.478Z",
+    "updatedAt": "2026-11-03T14:17:00.113Z",
+    "paidInFullDate": "2026-11-03",
+    "listingCheckedAt": "2026-11-03T14:17:00.106Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mrj7azdc_ncgfqb",
+    "name": "Noemi Isley",
+    "phone": "555-019-2432",
+    "email": "noemi.isley@example.com",
+    "address": "5492 Fictional Creek Dr, Durham, NC 27705",
+    "zillowUrl": "https://www.zillow.com/homes/5492-Fictional-Creek-Dr,-Durham,-NC-27705_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-07-27",
+    "contractTotal": 10652.27,
+    "jobId": "job_mrigpin9_1fu6j1",
+    "clientId": "c_mr2ihluc_b0kklp",
+    "signToken": "fs4f4q8fae",
+    "payments": [
+      {
+        "id": "p_mrj7azdc_lg0dq2",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-07-13T12:31:00.240Z"
+      },
+      {
+        "id": "p_mv5i9pzn_2qoixj",
+        "amount": 10552.27,
+        "date": "2026-10-12",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-10-12T17:08:00.083Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-10-12",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mrj7azf0_wz4x1b",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-07-13T12:31:00.300Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mseslmgf_w2aa0x",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-08-04T15:08:00.111Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mur7v7as_gsyr6t",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-10-02T17:08:00.052Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mv5i9pzj_py097y",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-10-12T17:08:00.079Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mv5i9pzn_xrfgaq",
+        "type": "Payment",
+        "content": "Recorded a payment of $10552.27 (Paid at closing)",
+        "createdAt": "2026-10-12T17:08:00.083Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mv5i9pzo_vxiuow",
+        "type": "Payment",
+        "content": "Paid in full on Oct 12, 2026, 77 days after install",
+        "createdAt": "2026-10-12T17:08:00.084Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-07-13T12:31:00.240Z",
+    "updatedAt": "2026-10-12T17:08:00.084Z",
+    "paidInFullDate": "2026-10-12",
+    "listingCheckedAt": "2026-10-12T17:08:00.079Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mtbkb71y_ggy9y8",
+    "name": "Rowan Jernigan",
+    "phone": "555-018-8765",
+    "email": "rowan.jernigan@example.com",
+    "address": "8336 Example Pine Way, Durham, NC 27713",
+    "zillowUrl": "https://www.zillow.com/homes/8336-Example-Pine-Way,-Durham,-NC-27713_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-09-11",
+    "contractTotal": 5432.48,
+    "jobId": "job_mtaryt7j_iduo81",
+    "clientId": "c_mt08yelg_aub8bv",
+    "signToken": "vjr9qjzcmh",
+    "payments": [
+      {
+        "id": "p_mtbkb71y_cntu5h",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-08-27T13:32:20.470Z"
+      },
+      {
+        "id": "p_mwxtz7ej_pc5kxz",
+        "amount": 5332.48,
+        "date": "2026-11-26",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-11-26T17:33:00.091Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-11-26",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mtbkb720_956u9t",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-08-27T13:32:20.472Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mucu2ihv_tdcq90",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-09-22T15:33:00.067Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mw9jhq49_odt6u6",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-11-09T17:33:00.153Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mwxtz7ed_0h5ipp",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-11-26T17:33:00.085Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mwxtz7ej_a8j7w9",
+        "type": "Payment",
+        "content": "Recorded a payment of $5332.48 (Paid at closing)",
+        "createdAt": "2026-11-26T17:33:00.091Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mwxtz7ek_d5pjre",
+        "type": "Payment",
+        "content": "Paid in full on Nov 26, 2026, 76 days after install",
+        "createdAt": "2026-11-26T17:33:00.092Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-08-27T13:32:20.470Z",
+    "updatedAt": "2026-11-26T17:33:00.092Z",
+    "paidInFullDate": "2026-11-26",
+    "listingCheckedAt": "2026-11-26T17:33:00.085Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mtoeif2p_u9wdgu",
+    "name": "Felix Keziah",
+    "phone": "555-018-9815",
+    "email": "felix.keziah@example.com",
+    "address": "5744 Invented Hill Ct, Durham, NC 27713",
+    "zillowUrl": "https://www.zillow.com/homes/5744-Invented-Hill-Ct,-Durham,-NC-27713_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2026-09-21",
+    "contractTotal": 7782.99,
+    "jobId": "job_mtnkwgk8_f25o3f",
+    "clientId": "c_mt78wmdm_hbgc88",
+    "signToken": "5zm6qeqgqz",
+    "payments": [
+      {
+        "id": "p_mtoeif2p_31eity",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-09-05T13:11:00.049Z"
+      },
+      {
+        "id": "p_mvb4lo9r_f0kxuq",
+        "amount": 7682.99,
+        "date": "2026-10-16",
+        "note": "Paid at closing",
+        "createdBy": "Morgan Ellison",
+        "createdAt": "2026-10-16T15:32:00.159Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-10-16",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mtoeif2s_eu1xz4",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-09-05T13:11:00.052Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mur4fquz_35rro6",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-10-02T15:32:00.059Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mvb4lo9k_8f51mq",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Sold",
+        "createdAt": "2026-10-16T15:32:00.152Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mvb4lo9s_za943k",
+        "type": "Payment",
+        "content": "Recorded a payment of $7682.99 (Paid at closing)",
+        "createdAt": "2026-10-16T15:32:00.160Z",
+        "createdBy": "Morgan Ellison"
+      },
+      {
+        "id": "a_mvb4lo9s_kbhctt",
+        "type": "Payment",
+        "content": "Paid in full on Oct 16, 2026, 25 days after install",
+        "createdAt": "2026-10-16T15:32:00.160Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-09-05T13:11:00.049Z",
+    "updatedAt": "2026-10-16T15:32:00.160Z",
+    "paidInFullDate": "2026-10-16",
+    "listingCheckedAt": "2026-10-16T15:32:00.152Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mun3hxbm_goupih",
+    "name": "Kwame Ormond",
+    "phone": "555-018-9652",
+    "email": "kwame.ormond@example.com",
+    "address": "273 Sample Oak Ct, Durham, NC 27707",
+    "zillowUrl": "https://www.zillow.com/homes/273-Sample-Oak-Ct,-Durham,-NC-27707_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-10-08",
+    "contractTotal": 11199.79,
+    "jobId": "job_mun170y8_t0r59q",
+    "clientId": "c_mu77lf1l_63tgns",
+    "signToken": "fwx5ucs5hb",
+    "payments": [
+      {
+        "id": "p_mun3hxbm_lfmxrf",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-09-29T19:54:37.426Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mun3hxbp_2dt40z",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-09-29T19:54:37.429Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mv9payty_kksr5m",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-10-15T15:36:00.214Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-09-29T19:54:37.426Z",
+    "updatedAt": "2026-10-15T15:36:00.214Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-10-15T15:36:00.214Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mvvhwupz_vagd8n",
+    "name": "Marcus Carraway",
+    "phone": "555-016-7326",
+    "email": "marcus.carraway@example.com",
+    "address": "1279 Sample Oak Ct, Chapel Hill, NC 27514",
+    "zillowUrl": "https://www.zillow.com/homes/1279-Sample-Oak-Ct,-Chapel-Hill,-NC-27514_rb/",
+    "salesperson": "Jordan Prescott",
+    "installDate": "2026-11-18",
+    "contractTotal": 6207.7,
+    "jobId": "job_mvvfvbnu_rhhhqg",
+    "clientId": "c_mvjmdwg8_jds3sf",
+    "signToken": "4frtcp5fnx",
+    "payments": [
+      {
+        "id": "p_mvvhwupz_tv15hz",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-10-30T21:40:00.263Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mvvhwuq1_1kkgot",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-30T21:40:00.265Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwuxf24u_m0x3zg",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-24T16:46:00.078Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-10-30T21:40:00.263Z",
+    "updatedAt": "2026-11-24T16:46:00.078Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-24T16:46:00.078Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mwk5fbok_twb8f9",
+    "name": "Leah Clodfelter",
+    "phone": "555-019-1255",
+    "email": "leah.clodfelter@example.com",
+    "address": "286 Test Meadow Ln, Morrisville, NC 27560",
+    "zillowUrl": "https://www.zillow.com/homes/286-Test-Meadow-Ln,-Morrisville,-NC-27560_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-12-07",
+    "contractTotal": 6728.85,
+    "jobId": "job_mwk0orvu_zep8f0",
+    "clientId": "c_mvzqze5r_vm272r",
+    "signToken": "x982ay7jej",
+    "payments": [
+      {
+        "id": "p_mwk5fbok_1qhk45",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-11-17T03:44:41.444Z"
+      }
+    ],
+    "listingStatus": "Not Checked",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mwk5fbp7_4ihopn",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-11-17T03:44:41.467Z",
+        "createdBy": "Dana Whitfield"
+      }
+    ],
+    "createdAt": "2026-11-17T03:44:41.444Z",
+    "updatedAt": "2026-11-18T14:38:29.138Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": null,
+    "listingCheckedBy": null
+  },
+  {
+    "id": "d_mvh6xiwo_720a4v",
+    "name": "Gavin Barefoot",
+    "phone": "555-017-1675",
+    "email": "gavin.barefoot@example.com",
+    "address": "3107 Sampleview Ter, Chapel Hill, NC 27514",
+    "zillowUrl": "https://www.zillow.com/homes/3107-Sampleview-Ter,-Chapel-Hill,-NC-27514_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2026-11-10",
+    "contractTotal": 3333.82,
+    "jobId": "job_mvh4mlwq_vju1jh",
+    "clientId": "c_mv10gyfu_9vmpcl",
+    "signToken": "k84j59t3cn",
+    "payments": [
+      {
+        "id": "p_mvh6xiwo_x5bi02",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-10-20T21:23:49.368Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mvh6xiwq_gtqqyu",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-20T21:23:49.370Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwnrlxrt_9pcfxo",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-19T16:29:00.089Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-10-20T21:23:49.368Z",
+    "updatedAt": "2026-11-19T16:29:00.089Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-19T16:29:00.089Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mvi6wwhq_s3yb2l",
+    "name": "Brooks Honeycutt",
+    "phone": "555-019-4671",
+    "email": "brooks.honeycutt@example.com",
+    "address": "8916 Pretend Cedar Ave, Durham, NC 27713",
+    "zillowUrl": "https://www.zillow.com/homes/8916-Pretend-Cedar-Ave,-Durham,-NC-27713_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2026-11-13",
+    "contractTotal": 4590.08,
+    "jobId": "job_mvi4m071_2ja4rm",
+    "clientId": "c_muy4s22x_rap5wl",
+    "signToken": "r2bfzcr9ts",
+    "payments": [
+      {
+        "id": "p_mvi6wwhq_ah7fyw",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-10-21T14:11:06.494Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mvi6wwhs_d5objq",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-21T14:11:06.496Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mws1acfe_7g9y77",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-22T16:11:00.074Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-10-21T14:11:06.494Z",
+    "updatedAt": "2026-11-22T16:11:00.074Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-22T16:11:00.074Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mvihy9z0_x4229e",
+    "name": "Zara Albright",
+    "phone": "555-019-9884",
+    "email": "zara.albright@example.com",
+    "address": "5836 Notreal Brook Dr, Chapel Hill, NC 27516",
+    "zillowUrl": "https://www.zillow.com/homes/5836-Notreal-Brook-Dr,-Chapel-Hill,-NC-27516_rb/",
+    "salesperson": "Avery Calloway",
+    "installDate": "2026-11-09",
+    "contractTotal": 8357.28,
+    "jobId": "job_mvifngoq_wbon4z",
+    "clientId": "c_mv84g6xc_hnv292",
+    "signToken": "cvq8axr8fj",
+    "payments": [
+      {
+        "id": "p_mvihy9z0_bnhtd6",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-10-21T19:20:06.396Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mvihy9zb_4cmvae",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-21T19:20:06.407Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mws1924t_72lm1y",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-22T16:10:00.077Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-10-21T19:20:06.396Z",
+    "updatedAt": "2026-11-22T16:10:00.077Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-22T16:10:00.077Z",
+    "listingCheckedBy": "Morgan Ellison"
+  },
+  {
+    "id": "d_mvmfng5v_5w383h",
+    "name": "Grant Ellison",
+    "phone": "555-019-4052",
+    "email": "grant.ellison@example.com",
+    "address": "5583 Pretend Cedar Ave, Durham, NC 27707",
+    "zillowUrl": "https://www.zillow.com/homes/5583-Pretend-Cedar-Ave,-Durham,-NC-27707_rb/",
+    "salesperson": "Dana Whitfield",
+    "installDate": "2026-11-11",
+    "contractTotal": 1310.62,
+    "jobId": "job_mvlmhg5g_c38fdx",
+    "clientId": "c_mv2fc409_l4r5t4",
+    "signToken": "4ry7yebtft",
+    "payments": [
+      {
+        "id": "p_mvmfng5w_nho797",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Dana Whitfield",
+        "createdAt": "2026-10-24T13:26:46.676Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mvmfng5y_4ih8u4",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-24T13:26:46.678Z",
+        "createdBy": "Dana Whitfield"
+      },
+      {
+        "id": "a_mwnqkn6m_1ix0zg",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-19T16:00:00.094Z",
+        "createdBy": "Morgan Ellison"
+      }
+    ],
+    "createdAt": "2026-10-24T13:26:46.676Z",
+    "updatedAt": "2026-11-19T16:00:00.094Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-19T16:00:00.094Z",
+    "listingCheckedBy": "Morgan Ellison"
+  }
+]

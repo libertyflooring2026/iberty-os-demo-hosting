@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Flooring Quote</title>
+<!-- Solid white logo tiles (not the see-through SVG), so the logo shows whole and clear on a dark text-message bubble -->
+<link rel="icon" href="/brand/favicon-32.png?v=2" type="image/png" sizes="32x32"/>
+<link rel="icon" href="/brand/icon-192.png?v=2" type="image/png" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2"/>
+<style>
+:root{--navy:#172e56;--green:#0f7a3d;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+.hd{background:var(--navy);color:#fff;padding:18px 16px}
+.hd h1{margin:0;font-size:19px}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.hd h1.hd-brand{line-height:0;flex:none}.hd-logo{display:block;height:72px;width:auto}.hd-txt{min-width:0;flex:1 1 220px}
+@media (max-width:520px){.hd{gap:10px;padding:16px}.hd-logo{height:56px}.hd-txt{flex-basis:100%}}.hd .p{opacity:.85;font-size:13px;margin-top:3px}
+.wrap{padding:14px 12px;max-width:680px;margin:0 auto}
+.hello{font-size:15px;line-height:1.45;margin:2px 4px 14px;color:#374151}
+.banner{border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;line-height:1.4}
+.banner.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.banner.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.banner a{color:inherit;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.tab{flex:1 0 auto;min-width:118px;scroll-snap-align:start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.tab .tn{font-size:13px;color:var(--mut);font-weight:600}
+.tab .tt{font-size:18px;font-weight:800;margin-top:2px}
+.tab.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,39,66,.12)}
+.tab.sel .tn{color:var(--navy)}
+.tab.won{border-color:var(--green)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 8px;font-size:13px;color:var(--mut)}
+.nav button{border:1px solid #d1d5db;background:#fff;border-radius:999px;width:40px;height:40px;font-size:18px;color:var(--navy);cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;touch-action:pan-y}
+.ohead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.ohead b{font-size:18px}.ohead span{font-size:22px;font-weight:800}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:16px 2px 6px}
+.rm{padding:10px 0;border-top:1px solid var(--line)}
+.rm:first-of-type{border-top:0}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rh b{font-size:15px}.rh .amt{font-weight:700;white-space:nowrap}
+.sub{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.35}
+.ex{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0 6px 12px;border-top:1px dashed var(--line);font-size:13.5px}
+.li:first-of-type{margin-top:6px}
+.li .ll{min-width:0}.li .ll .sub{display:block;margin-top:1px}.li b{font-weight:600;white-space:nowrap}
+.sum{margin-top:10px;border-top:2px solid var(--line);padding-top:8px}
+.row{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
+.row .m{color:var(--mut)}
+.row.tot{font-size:20px;font-weight:800;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.acc{margin-top:16px}
+.fld{display:block;font-size:13px;color:#374151;margin-bottom:10px}
+.fld input[type=text]{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:16px}
+.agree{display:flex;gap:9px;font-size:13px;color:#374151;align-items:flex-start;margin-bottom:12px;line-height:1.4}
+.agree input{width:20px;height:20px;margin-top:1px;flex:none}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:14px;border-radius:10px;border:0;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy);margin-top:8px}
+.err{color:#b91c1c;font-size:13px;margin-top:8px;min-height:1px}
+.foot{color:#9ca3af;font-size:11.5px;text-align:center;padding:16px;line-height:1.5}
+.center{text-align:center;padding:60px 20px;color:var(--mut)}
+.notes{font-size:13.5px;line-height:1.45;color:#374151;white-space:pre-wrap}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{margin:0;cursor:zoom-in}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#e5e7eb}
+.ph figcaption{font-size:13px;line-height:1.35;color:#374151;margin-top:5px}
+.lb{position:fixed;inset:0;z-index:2147483000;background:rgba(10,15,25,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:82vh;border-radius:8px;object-fit:contain}
+.lb div{color:#fff;font-size:15px;line-height:1.4;margin-top:12px;text-align:center;max-width:640px}
+.terms{margin-top:6px}
+.terms .tintro{font-size:13px;color:#374151;line-height:1.45;margin:0 2px 8px}
+.tsec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tsec h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.tsec p,.tsec li{font-size:13.5px;line-height:1.5;color:#1f2937;margin:0 0 9px}
+.tsec ul{margin:0 0 9px;padding-left:20px}
+.tsec li{margin:0 0 4px}
+.tsec .th{font-weight:700;font-size:13.5px;margin:4px 0 4px}
+.tsec .bd{font-weight:700}
+.ini{display:flex;align-items:center;gap:10px;background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 9px}
+.ini p{margin:0;flex:1}
+.ini label{flex:none;font-size:11.5px;color:var(--mut);text-align:center}
+.ini input{display:block;width:64px;margin-top:3px;padding:8px 4px;border:1px solid #9ca3af;border-radius:8px;font-size:16px;text-align:center;text-transform:uppercase}
+.ini .done{flex:none;font-weight:800;font-size:16px;color:var(--green);letter-spacing:.05em}
+.colorbox{background:#fff8ec;border:1px solid #f1c27d;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;color:#5b3a05}.colorbox select{width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.signed{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px;line-height:1.5;color:#166534}
+.tab.fin{border-style:dashed;background:#f8fafc}
+.tab.fin.sel{border-style:solid}
+.pickrow{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.pickrow.on{border-color:var(--green);background:#f0fdf4}
+.pickrow input{width:24px;height:24px;flex:none;accent-color:var(--green)}
+.pickrow .pn{flex:1;min-width:0}.pickrow .pn b{display:block;font-size:15.5px}
+.pickrow .pn span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.35}
+.pickrow .pt{font-weight:800;font-size:17px;white-space:nowrap}
+.gtot{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:14px;margin-top:12px}
+.gtot .gl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;margin-bottom:6px}
+.gtot .gi{padding:7px 0;border-bottom:1px solid var(--line)}
+.gtot .gi:last-of-type{border-bottom:0}
+.gtot .gi .row{margin:0;font-weight:700}
+.gtot .gi .gs{font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:1px}
+.gtot .gi .gc{font-size:12.5px;color:#1e4f8a;font-weight:700;text-decoration:underline;background:none;border:0;padding:0;margin-top:2px;cursor:pointer}
+.gtot .row.gt{font-size:26px;font-weight:800;border-top:2px solid var(--line);padding-top:10px;margin-top:10px}
+.selhint{color:var(--mut);font-size:14px;text-align:center;padding:18px 10px}
+@media print{.padbox select{border:0;padding:0;-webkit-appearance:none;appearance:none}body{background:#fff;padding:0}.tabs,.nav,.btn,.hello,.foot .noprint,.banner{display:none!important}.card,.tsec{break-inside:avoid;border-color:#bbb}.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ini input{border:0;border-bottom:1px solid #000;border-radius:0}}
+.padbox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px}
+.padbox p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#374151}
+.padbox label{display:block;font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.padbox select{display:block;width:100%;padding:11px 10px;border:1px solid #9ca3af;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.padbox .padnow{font-size:14.5px;font-weight:700}
+/* Carpet pad: a required choice (keep the included pad or pick an upgrade) before the customer can sign */
+.padbox.need{border:2px solid #f59e0b;background:#fffbeb}
+.padbox.need.shake{animation:padshake .45s}
+@keyframes padshake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.padopt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font:inherit;color:var(--ink);cursor:pointer}
+.padopt .pr{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9ca3af;background:#fff;box-sizing:border-box}
+.padopt.on{border-color:var(--green);background:#f0fdf4}
+.padopt.on .pr{border:7px solid var(--green)}
+.padopt .pn{flex:1;min-width:0}.padopt .pn b{display:block;font-size:15px}
+.padopt .pn span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.35}
+.padopt .pa{font-weight:800;font-size:15.5px;white-space:nowrap}
+.padopt.keep{border-style:dashed}.padopt.keep.on{border-style:solid}
+.padneed{font-size:13px;font-weight:700;color:#92400e;margin-top:2px}
+.accpad{background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;color:#78350f;line-height:1.45}
+.accpad button{display:block;margin-top:6px;border:0;background:none;padding:0;font:inherit;font-weight:700;color:#1e4f8a;text-decoration:underline;cursor:pointer}
+@media print{.padopt:not(.on){display:none}.padneed,.accpad{display:none}}
+.pay{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.pay .pl{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700}
+.pay .pa{font-size:32px;font-weight:800;color:var(--ink);margin:2px 0}
+.pay .ps{font-size:13.5px;color:#374151;line-height:1.45;margin:0 0 12px}
+.pay .btn{margin-top:4px}
+.pay .plink{margin-top:12px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.pay .plink b{display:block;color:#374151;word-break:break-all;font-weight:600;user-select:all;-webkit-user-select:all}
+.paychoice{margin:2px 0 14px}
+.paychoice .pcq{font-size:13.5px;font-weight:700;color:#374151;margin-bottom:6px}
+.pcb{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px;cursor:pointer}
+.pcb.on{border-color:var(--green);background:#ecfdf3;box-shadow:inset 0 0 0 1px var(--green)}
+.pcn{font-size:13px;color:#374151;line-height:1.45;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.btn.ghost{background:#fff;color:#0f2742;border:1px solid #0f2742;margin-top:10px}
+.pay .chk{font-size:14.5px;color:#374151;line-height:1.5;margin:0 0 4px}
+.pay .plink button{margin-top:6px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;color:#0f2742;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"><div class="center">Loading your quote…</div></div>
+<script>
+(function(){
+  var token=(location.pathname.match(/\/q\/([a-f0-9]{32}|[a-hj-km-np-z2-9]{10})/)||[])[1]||'';
+  // The office's preview (/qp/<id>): the quote exactly as the customer would see it, but not sent, not counted, and nothing can be signed or paid.
+  var PREVIEW=false;
+  if(!token){ token=(location.pathname.match(/\/qp\/([a-hj-km-np-z2-9]{12})/)||[])[1]||''; PREVIEW=!!token; }
+  var Q=null, idx=0, busy=false;
+  var F={name:'',byOpt:{},sel:{ack:false,auth:false,init:{}}};
+  var SEL={}, selTerms=null, termsSeq=0;        // final page: ticked options + the terms for that selection
+  var COLORS={};                                // Color TBD: the color the customer picked per room (optionId|roomId -> color name)
+  var PAD={}, PADT={};                          // carpet pad upgrade chosen per option (id -> upgrade id) + terms fetched for that choice
+  var PADOK={};                                 // options where the customer chose to KEEP the included pad (id -> true). A carpet option
+                                                // that offers upgrades can't be signed until it is in PAD or PADOK (a conscious choice).
+  var PAINT={};
+  var PAYBY='';                                 // 'check' when the customer says they will pay by check (chosen while signing)                                 // caulk & paint taken off, per option (id -> true)
+  var OFFS={};                                  // optional add-ons taken off, per option (id -> {addonId:true})
+  function upOf(o){ var u=PAD[o.id]; return (u&&o.pad)?(o.pad.ups.filter(function(x){return x.id===u;})[0]||null):null; }
+  function padOffered(o){ return !!(o&&o.pad&&o.pad.ups&&o.pad.ups.length); }
+  function padDecided(o){ return !padOffered(o)||!!upOf(o)||!!PADOK[o.id]; }
+  function padPending(list){ return (list||[]).filter(function(o){ return !padDecided(o); }); }
+  function padKeptBody(ids){ return ids.filter(function(i){ return PADOK[i]&&!PAD[i]; }); }
+  // The option as the customer has it set: the standard pad (as quoted) or the upgrade's numbers.
+  function eff(o){
+    var u=upOf(o), e=u?Object.assign({},o,{mat:u.mat,lab:u.lab,disc:u.disc,tax:u.tax,total:u.total,dep:u.dep,bal:u.bal,padUp:u}):o;
+    if(u&&o.padName&&u.name&&u.name!==o.padName){   // the pad lines name the pad the customer chose
+      var sw=function(v){ return typeof v==='string'?v.split(o.padName).join(u.name):v; };
+      var fix=function(x){ var c=Object.assign({},x); ['includes','label','product','detail'].forEach(function(k){ if(c[k]!=null)c[k]=sw(c[k]); }); if(Array.isArray(c.items))c.items=c.items.map(fix); return c; };
+      e=Object.assign({},e,{rooms:(o.rooms||[]).map(fix),extras:(o.extras||[]).map(fix)});
+      if(Array.isArray(o.totalOnly))e.totalOnly=o.totalOnly.map(fix);
+    }
+    if(PAINT[o.id]&&o.paint){   // painting off: the numbers for this option (and pad) with no caulk & paint, and those lines gone
+      var n=(u&&u.np)?u.np:o.paint.np;
+      if(n)e=Object.assign({},e,{mat:n.mat,lab:n.lab,disc:n.disc,tax:n.tax,total:n.total,dep:n.dep,bal:n.bal,paintOff:true,extras:(e.extras||[]).filter(function(x){return o.paint.labels.indexOf(x.label)<0;})});
+    }
+    var off=offList(o);
+    if(off.length){   // optional add-ons taken off: their amounts come off every figure, and their lines go
+      var r2=function(n){return Math.round(n*100)/100;}, sub=function(k){ return r2(Math.max(0,(Number(e[k])||0)-off.reduce(function(s,a){return s+(Number(a.d[k])||0);},0))); };
+      var tot=sub('total'), dp=Math.min(sub('dep'),tot);
+      e=Object.assign({},e,{mat:sub('mat'),lab:sub('lab'),disc:sub('disc'),tax:sub('tax'),total:tot,dep:dp,bal:r2(tot-dp),
+        extras:(e.extras||[]).filter(function(x){ return !x.addon||!OFFS[o.id]||!OFFS[o.id][x.addon]; }),
+        addonsOff:{labels:off.map(function(a){return a.label;}),save:r2(off.reduce(function(s,a){return s+a.d.total;},0))}});
+    }
+    if(Q.depCovered&&isSsp(o))e=Object.assign({},e,{dep:0,bal:e.total});   // the client's $100 was asked on their other quote
+    return e;
+  }
+  function offList(o){ var m=OFFS[o.id]; if(!m||!o.addons)return []; return o.addons.filter(function(a){return m[a.id];}); }
+  function offsParam(ids){ return ids.filter(function(i){return OFFS[i]&&Object.keys(OFFS[i]).length;}).map(function(i){return i+':'+Object.keys(OFFS[i]).join('|');}).join(','); }
+  function offsBody(ids){ var o={}; ids.forEach(function(i){ if(OFFS[i]&&Object.keys(OFFS[i]).length)o[i]=Object.keys(OFFS[i]); }); return o; }
+  function paintsParam(ids){ return ids.filter(function(i){return PAINT[i];}).map(function(i){return i+':off';}).join(','); }
+  function paintsBody(ids){ var o={}; ids.forEach(function(i){ if(PAINT[i])o[i]='off'; }); return o; }
+  function padsParam(ids){ return ids.filter(function(i){return PAD[i];}).map(function(i){return i+':'+PAD[i];}).join(','); }
+  function padsBody(ids){ var o={}; ids.forEach(function(i){ if(PAD[i])o[i]=PAD[i]; }); return o; }
+  // Terms for one option as set now (the deposit in them follows the pad choice). null while loading.
+  function termsFor(o){
+    var ofp=offsParam([o.id]);
+    if(!PAD[o.id]&&!PAINT[o.id]&&!ofp)return o.terms;
+    var k=o.id+'|'+(PAD[o.id]||'')+'|'+(PAINT[o.id]?'np':'')+'|'+ofp; if(PADT[k])return PADT[k];
+    if(PADT[k]===undefined){ PADT[k]=null;
+      fetch('/api/quotes/public/terms?t='+encodeURIComponent(token)+'&ids='+encodeURIComponent(o.id)+'&pads='+encodeURIComponent(padsParam([o.id]))+'&paints='+encodeURIComponent(paintsParam([o.id]))+(ofp?'&offs='+encodeURIComponent(ofp):''))
+        .then(function(r){return r.json();}).then(function(j){ PADT[k]=(j&&j.terms)||o.terms; render(); })
+        .catch(function(){ PADT[k]=o.terms; render(); });
+    }
+    return null;
+  }
+  function fo(id){return F.byOpt[id]||(F.byOpt[id]={ack:false,auth:false,init:{}});}
+  var app=document.getElementById('app');
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function money(n){n=Number(n||0);return (n<0?'\u2212':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function many(){return Q.options.length>1;}
+  function onFinal(){return many()&&idx===Q.options.length;}
+  function selIds(){return Q.options.filter(function(o){return SEL[o.id];}).map(function(o){return o.id;});}
+  function selOpts(){return Q.options.filter(function(o){return SEL[o.id];});}
+  function sum(list,k){return Math.round(list.reduce(function(s,o){return s+(Number(o[k])||0);},0)*100)/100;}
+  // Seller’s Solutions: one $100 deposit however many program options are picked together (other options keep their own deposit)
+  function isSsp(o){ return !!o&&o.sellersSol===true&&o.cashCarry!==true; }
+  function depSum(list){ var ssp=list.filter(isSsp); if(ssp.length<2)return sum(list,'dep'); var d=ssp.map(function(o){return Number(o.dep)||0;}); return Math.round((sum(list,'dep')-d.reduce(function(a,b){return a+b;},0)+Math.max.apply(null,d))*100)/100; }
+  function balSum(list){ return Math.round((sum(list,'total')-depSum(list))*100)/100; }
+  function coveredNote(list){
+    if(Q.depCovered&&list.some(isSsp))return '<div class="row" style="color:#1a7a3a;font-weight:600"><span>Your $100 deposit on Quote #'+esc(Q.depCovered.qn)+' covers this quote too</span><span>$0.00</span></div>';
+    if(list.filter(isSsp).length>1)return '<div style="font-size:12px;color:#5b6b60;margin:2px 0 6px">One $100 Seller\u2019s Solutions deposit covers all of these.</div>';
+    return '';
+  }
+
+  function load(){
+    var vid='', staff=false;
+    try{ staff=localStorage.getItem('lfs_staff')==='1'; vid=localStorage.getItem('lfs_qv')||''; if(!vid){ vid=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('lfs_qv',vid); } }catch(e){}
+    fetch(PREVIEW?'/api/quotes/public/preview?t='+encodeURIComponent(token):'/api/quotes/public?t='+encodeURIComponent(token)+(vid?'&v='+encodeURIComponent(vid):'')+(staff?'&staff=1':'')).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      if(!x.ok){app.innerHTML=PREVIEW?'<div class="center"><b>This preview has expired.</b><br>Make a new one from the app.</div>':'<div class="center"><b>This quote link is not valid.</b><br>Please contact us for a new one.</div>';return;}
+      Q=x.j;
+      if(Q.accepted&&Q.accepted.pads)Q.accepted.pads.forEach(function(p){ PAD[p.optionId]=p.id; });
+      if(Q.accepted&&Q.accepted.padKept)Q.accepted.padKept.forEach(function(p){ PADOK[p.optionId]=true; });
+      if(Q.accepted&&Q.accepted.paintOff)Q.accepted.paintOff.forEach(function(p){ PAINT[p.optionId]=true; });
+      if(Q.accepted&&Q.accepted.addonsOff)Q.accepted.addonsOff.forEach(function(p){ var m=OFFS[p.optionId]||(OFFS[p.optionId]={}); (p.ids||[]).forEach(function(i){ m[i]=true; }); });
+      if(Q.accepted){
+        var ids=Q.accepted.optionIds||[Q.accepted.optionId];
+        if(many()&&ids.length>1){ ids.forEach(function(i){SEL[i]=true;}); idx=Q.options.length; }
+        else{var a=Q.options.findIndex(function(o){return o.id===Q.accepted.optionId;});idx=a>=0?a:0;}
+      }
+      else idx=Math.min(Math.max(0,Q.selectedIdx||0),Q.options.length-1);
+      render();
+    }).catch(function(){app.innerHTML='<div class="center">We could not load your quote. Check your connection and refresh.</div>';});
+  }
+
+  function acceptedNames(){
+    var A=Q.accepted; if(!A)return '';
+    if(A.optionName)return A.optionName;
+    return ((Q.options.find(function(x){return x.id===A.optionId;})||{}).name)||'this quote';
+  }
+
+  function jobHtml(o){
+    var j=o&&o.job; if(!j)return '';
+    var rows=[['Job',j.jobName],['PO / job #',j.po],['Job site',j.address],['Lot / unit',j.lot],['On-site contact',j.contact]].filter(function(r){return r[1];});
+    if(!rows.length&&!j.note)return '';
+    return '<h2>Project details</h2><div class="card"><div class="notes">'+rows.map(function(r){return '<div><b>'+r[0]+':</b> '+esc(r[1])+'</div>';}).join('')+(j.note?'<div style="margin-top:6px">'+esc(j.note)+'</div>':'')+'</div></div>';
+  }
+
+  function render(){
+    var n=Q.options.length, fin=onFinal(), o=fin?null:Q.options[idx];
+    var h='<div class="hd"><h1 class="hd-brand"><img class="hd-logo" src="/brand/liberty-logo-white.svg?v=3" alt="'+esc(Q.company)+'" width="178" height="72"></h1><div class="hd-txt"><div class="p">'+esc(Q.project||'Flooring quote')+(Q.client?' · '+esc(Q.client):'')+'</div>'
+      +'<div class="p">Quote #'+esc(Q.qn)+' · '+esc(Q.date)+'</div></div></div><div class="wrap">';
+    var first=Q.firstName||(Q.client||'').split(' ')[0];
+    if(PREVIEW)h+='<div class="banner warn" id="pvbar" style="background:#eef4fb;border-color:#b9d0ea;color:#17477f"><b>\uD83D\uDC41 Preview only \u2014 not sent.</b> This is what the customer will see. Nothing has gone to the customer, it doesn\u2019t count as sent, and it can\u2019t be signed or paid here.</div>';
+    if(Q.accepted){
+      h+='<div class="banner ok">✓ <b>'+esc(Q.accepted.name)+'</b> accepted <b>'+esc(acceptedNames())+'</b>'+(Q.accepted.padText?' ('+esc(Q.accepted.padText)+')':'')+(Q.accepted.colorText?' \u2014 color: '+esc(Q.accepted.colorText):'')+'. Thank you! '+esc(Q.company)+' will be in touch '+(Q.options.every(function(x){return x.matOnly==='all';})?'about your materials order.':'to schedule your project.')+'</div>';
+    }else if(Q.newerToken){
+      h+='<div class="banner warn">A newer version of this quote was sent to you. <a href="/q/'+esc(Q.newerToken)+'">View the latest quote</a></div>';
+    }
+    h+='<div class="hello">'+(first?'Hi '+esc(first)+', ':'')+(n>1?'we put together <b>'+n+' options</b> for you. Tap an option (or swipe) to compare them, then use <b>Final step</b> to tick the ones you want to go with.':'here is your quote.')+'</div>';
+    if(Q.billTo&&Q.billTo.name){   // someone other than the homeowner is paying for this project
+      h+='<div class="card" style="margin:10px 0 12px"><div class="notes"><div><b>Bill to:</b> '+esc(Q.billTo.name)+(Q.billTo.relation?' ('+esc(Q.billTo.relation)+')':'')+'</div>'+(Q.billTo.address?'<div>'+esc(Q.billTo.address)+'</div>':'')
+        +(Q.client||Q.address?'<div style="margin-top:6px"><b>Project for:</b> '+esc([Q.client,Q.address].filter(Boolean).join(' \u00b7 '))+'</div>':'')+'</div></div>';
+    }
+    if(n>1){
+      var accIds=Q.accepted?(Q.accepted.optionIds||[Q.accepted.optionId]):[];
+      h+='<div class="tabs" id="tabs">'+Q.options.map(function(x,i){
+        var won=accIds.indexOf(x.id)>=0;
+        return '<button class="tab'+(i===idx?' sel':'')+(won?' won':'')+'" data-i="'+i+'"><div class="tn">'+esc(x.name)+(won?' ✓':'')+'</div><div class="tt">'+money(eff(x).total)+'</div></button>';
+      }).join('')
+      +'<button class="tab fin'+(fin?' sel':'')+(Q.accepted&&accIds.length>1?' won':'')+'" data-i="'+n+'"><div class="tn">Final step</div><div class="tt" style="font-size:15px;line-height:1.5">Choose your options</div></button></div>';
+      h+='<div class="nav"><button id="prev" aria-label="Previous option"'+(idx===0?' disabled':'')+'>‹</button><span>'+(fin?'Final step':'Option '+(idx+1)+' of '+n)+'</span><button id="next" aria-label="Next option"'+(fin?' disabled':'')+'>›</button></div>';
+    }
+    if(fin){
+      h+=finalHtml();
+    }else{
+      h+=jobHtml(o);
+      h+='<div class="card" id="card">'+optionHtml(o)+'</div>';
+      var accIds1=Q.accepted?(Q.accepted.optionIds||[Q.accepted.optionId]):[];
+      var accMine=Q.accepted&&accIds1.length===1&&accIds1[0]===o.id?Q.accepted:null;   // this very option was the one accepted
+      var e=eff(o);
+      if(n===1||accMine){ h+=payHtml(e.dep,e.bal,!!accMine,!!o.cashCarry,o.matOnly==='all'); }
+      h+=photosHtml();
+      if(Q.notes)h+='<h2>Notes</h2><div class="card"><div class="notes">'+esc(Q.notes)+'</div></div>';
+      if(n===1||accMine){
+        var T1=accMine?o.terms:termsFor(o);
+        if(!T1&&!accMine){ h+='<div class="selhint">Updating the terms for your pad choice…</div>'; }
+        else{ h+=termsHtml(T1,accMine,fo(o.id).init); h+=acceptHtml(o.name,e.total,e.dep,T1,fo(o.id),undefined,!!o.cashCarry); }
+      }else if(Q.accepted){
+        h+='<div class="selhint">Your accepted selection is on the Final step page.</div>';
+      }else if(!Q.newerToken){
+        h+='<button class="btn" id="pick" style="margin-top:14px">Choose '+esc(o.name)+' → go to the final step</button>';
+      }
+    }
+    h+='<div class="foot">Prices shown are estimates and may change based on final measurements and site conditions.<br>Quote valid for 30 days from '+esc(Q.date)+'.</div></div>';
+    app.innerHTML=h;
+    bind();
+    if(fin)refreshSelection(true);
+  }
+
+  // ---- final page: tick the options, see them together with one total ----
+  function finalHtml(){
+    var locked=!!Q.accepted||!!Q.newerToken;
+    var h='<h2>Which options do you want to go with?</h2><div class="hello" style="margin:0 2px 10px">Tick every option you would like. You will see them together below with one total.</div><div id="picks">';
+    Q.options.forEach(function(o){
+      var names=o.rooms.map(function(r){return r.name;}).filter(Boolean);
+      h+='<label class="pickrow'+(SEL[o.id]?' on':'')+'" data-id="'+esc(o.id)+'"><input type="checkbox" data-id="'+esc(o.id)+'"'+(SEL[o.id]?' checked':'')+(locked?' disabled':'')+'><span class="pn"><b>'+esc(o.name)+'</b><span>'+esc(names.slice(0,6).join(', ')+(names.length>6?' +'+(names.length-6)+' more':''))+'</span></span><span class="pt">'+money(eff(o).total)+'</span></label>';
+    });
+    h+='</div><div id="selbox"></div>';
+    return h;
+  }
+
+  // Photos the salesperson put on the quote to point something out (tap one to see it full size).
+  function photosHtml(){
+    var P=Q.photos||[]; if(!P.length)return '';
+    return '<h2>'+(P.length>1?'Photos':'Photo')+'</h2><div class="card"><div class="phgrid">'+P.map(function(p,i){
+      return '<figure class="ph" data-pi="'+i+'"><img src="/photo/'+esc(p.id)+'" loading="lazy" alt="'+esc(p.caption||'Photo')+'">'+(p.caption?'<figcaption>'+esc(p.caption)+'</figcaption>':'')+'</figure>';
+    }).join('')+'</div></div>';
+  }
+  document.addEventListener('click',function(ev){
+    var lb=document.getElementById('lb'); if(lb){ lb.parentNode.removeChild(lb); return; }
+    var f=ev.target&&ev.target.closest?ev.target.closest('.ph'):null; if(!f)return;
+    var p=(Q.photos||[])[parseInt(f.getAttribute('data-pi'),10)]; if(!p)return;
+    var d=document.createElement('div'); d.className='lb'; d.id='lb';
+    d.innerHTML='<img src="/photo/'+esc(p.id)+'" alt="'+esc(p.caption||'Photo')+'">'+(p.caption?'<div>'+esc(p.caption)+'</div>':'');
+    document.body.appendChild(d);
+  });
+
+  function combinedHtml(list){
+    var tax=sum(list,'tax'), disc=sum(list,'disc'), exempt=list.every(function(o){return o.taxExempt;});
+    var labels=list.map(function(o){return o.taxLabel||'Tax';}).filter(function(x,i,a){return a.indexOf(x)===i;});
+    var h='<div class="gtot"><div class="gl">'+(list.length>1?'Your Selections Together':'Your Selection')+'</div>';
+    list.forEach(function(o){ h+=itemHtml(o); });
+    h+='<div class="sum">';
+    h+='<div class="row"><span class="m">Subtotal</span><span>'+money(sum(list,'mat')+sum(list,'lab'))+'</span></div>';
+    if(disc>0)h+='<div class="row"><span class="m">Discount</span><span>-'+money(disc)+'</span></div>';
+    if(tax>0)h+='<div class="row"><span class="m">'+esc(labels.length===1?labels[0]:'Tax')+'</span><span>'+money(tax)+'</span></div>';
+    else if(exempt)h+='<div class="row"><span class="m">Sales tax</span><span>Exempt</span></div>';
+    if(sum(list,'ship')>0)h+='<div class="row"><span class="m">Shipping</span><span>'+money(sum(list,'ship'))+'</span></div>';
+    h+='<div class="row gt"><span>Total</span><span>'+money(sum(list,'total'))+'</span></div>';
+    var cSave=Math.round(list.reduce(function(t,o){return t+((o.contractorSave&&Number(o.contractorSave.amount))||0);},0)*100)/100;
+    if(cSave>0)h+='<div class="row" style="color:#1a7a3a;font-weight:600"><span>Your contractor pricing saves you</span><span>'+money(cSave)+'</span></div>';
+    var dep=depSum(list), bal=balSum(list);
+    h+=coveredNote(list);
+    if(dep>0)h+=ccAll(list)?'<div class="row"><span class="m">Payment in full (cash &amp; carry)</span><span>'+money(dep)+'</span></div>':'<div class="row"><span class="m">Deposit to schedule</span><span>'+money(dep)+'</span></div><div class="row"><span class="m">Balance due</span><span>'+money(bal)+'</span></div>';
+    return h+'</div></div>';
+  }
+
+  // One line per ticked option in the box: its name and total, what is being installed in a few words, any choice made
+  // (pad upgrade, painting, optional add-ons) and a link back to that option to change it. Full details stay on each option's tab.
+  function itemHtml(o){
+    var prods=[];
+    (Array.isArray(o.totalOnly)?o.totalOnly:(o.rooms||[])).forEach(function(r){ var p=String(r.product||'').trim(); if(p&&prods.indexOf(p)<0)prods.push(p); });
+    var rooms=Array.isArray(o.totalOnly)?[]:(o.rooms||[]).map(function(r){return String(r.name||'').trim();}).filter(function(n,i,a){return n&&a.indexOf(n)===i;});
+    var sub=[];
+    if(prods.length)sub.push(prods.slice(0,2).join(' \u00b7 ')+(prods.length>2?' +'+(prods.length-2)+' more':''));
+    if(rooms.length&&o.matOnly!=='all')sub.push(rooms.join(', '));
+    var picks=[];
+    var i=Q.options.findIndex(function(x){return x.id===o.id;}), src=Q.options[i]||{};
+    var padNeed=!Q.accepted&&!Q.newerToken&&!padDecided(src);
+    if(o.padUp)picks.push('Pad upgrade: '+o.padUp.name);
+    else if(padOffered(src)&&PADOK[src.id])picks.push('Keeping the included pad');
+    if(o.paintOff)picks.push('Painting removed');
+    if(o.addonsOff)picks.push('Left out: '+o.addonsOff.labels.join(', '));
+    var canChange=!Q.accepted&&i>=0&&((src.pad&&src.pad.ups&&src.pad.ups.length)||src.paint||(src.addons&&src.addons.length));
+    return '<div class="gi"><div class="row"><span>'+esc(o.name)+'</span><span>'+money(o.total)+'</span></div>'
+      +(sub.length?'<div class="gs">'+esc(sub.join(' \u2014 '))+'</div>':'')
+      +(picks.length?'<div class="gs" style="color:#1a5c34">'+esc(picks.join(' \u00b7 '))+'</div>':'')
+      +(padNeed?'<div class="gs" style="color:#92400e;font-weight:700">Carpet pad: not chosen yet</div><button type="button" class="gc padjump" data-id="'+esc(src.id)+'">Choose my carpet pad \u203a</button>':'')
+      +(canChange&&!padNeed?'<button type="button" class="gc" data-goi="'+i+'">'+(picks.length?'Change':'Choose '+(function(){ var k=[]; if(src.pad&&src.pad.ups&&src.pad.ups.length)k.push('pad'); if(src.paint)k.push('painting'); if(src.addons&&src.addons.length)k.push('add-ons'); return k.length>1?k.slice(0,-1).join(', ')+' &amp; '+k[k.length-1]:k[0]; })())+' \u203a</button>':'')
+      +'</div>';
+  }
+  document.addEventListener('click',function(ev){   // "Choose my carpet pad ›" above the Accept button
+    var b=ev.target&&ev.target.closest?ev.target.closest('.padjump'):null; if(!b)return;
+    var id=b.getAttribute('data-id'), o=Q.options.filter(function(x){return x.id===id;})[0]; if(o)showPadChoice(o);
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-goi]'):null; if(!b)return;
+    go(parseInt(b.getAttribute('data-goi'),10)); try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  });
+  function refreshSelection(fetchTerms){
+    var box=document.getElementById('selbox'); if(!box)return;
+    var raw=selOpts(), list=raw.map(eff);
+    if(!list.length){ box.innerHTML='<div class="selhint">Tick one or more options above to see them together with a total.</div>'; selTerms=null; return; }
+    var h=combinedHtml(list);   // everything ticked in one box (each option's full details are on its own tab)
+    var dep=depSum(list), bal=balSum(list);
+    var accepted=!!Q.accepted;
+    h+=payHtml(dep,bal,accepted,ccAll(list),raw.length>0&&raw.every(function(o){return o.matOnly==='all';}));
+    h+=photosHtml();
+    if(Q.notes)h+='<h2>Notes</h2><div class="card"><div class="notes">'+esc(Q.notes)+'</div></div>';
+    h+='<div id="termsbox"></div>';
+    box.innerHTML=h;
+    bindPads();
+    if(accepted){ drawTerms(); return; }
+    if(fetchTerms===false){ drawTerms(); return; }
+    var seq=++termsSeq, ids=selIds();
+    var tb=document.getElementById('termsbox'); if(tb)tb.innerHTML='<div class="selhint">Loading the terms for your selection…</div>';
+    fetch('/api/quotes/public/terms?t='+encodeURIComponent(token)+'&ids='+encodeURIComponent(ids.join(','))+(padsParam(ids)?'&pads='+encodeURIComponent(padsParam(ids)):'')+(paintsParam(ids)?'&paints='+encodeURIComponent(paintsParam(ids)):'')+(offsParam(ids)?'&offs='+encodeURIComponent(offsParam(ids)):''))
+      .then(function(r){return r.json();})
+      .then(function(j){ if(seq!==termsSeq)return; selTerms=(j&&j.terms)||null; drawTerms(); })
+      .catch(function(){ if(seq!==termsSeq)return; var t=document.getElementById('termsbox'); if(t)t.innerHTML='<div class="err">We could not load the terms. Check your connection and tick an option again.</div>'; });
+  }
+  function drawTerms(){
+    var tb=document.getElementById('termsbox'); if(!tb)return;
+    var accObj=Q.accepted||null, T=accObj&&accObj.terms?accObj.terms:selTerms;
+    var list=selOpts().map(eff);
+    tb.innerHTML=(T?termsHtml(T,accObj,F.sel.init):'')+acceptHtml(list.map(function(o){return o.name;}).join(' + '),sum(list,'total'),depSum(list),T,F.sel,list.length,ccAll(list));
+    bindForm(F.sel,selIds,selTermsNow);
+  }
+  function selTermsNow(){return selTerms;}
+
+  function payAbs(){ try{ return new URL(Q.payUrl,location.href).href; }catch(e){ return Q.payUrl; } }   // the Pay button can be a /pay/... address on this site
+  function payHtml(dep,bal,won,cc,mat){   // cc: Cash & Carry (paid in full up front); mat: nothing on the quote is installed (materials only)
+    mat=!!(mat||cc);
+    var chk=!!(won&&Q.accepted&&Q.accepted.payBy==='check');
+    if(!(dep>0)||Q.newerToken)return '';
+    if(!Q.payUrl&&!won)return '';
+    if(!won&&tbdBlocked())return '';   // color not final: nothing to accept yet, so no "accept to pay" steps
+    var h='<div class="pay"><div class="pl">'+(cc?'Payment in full (materials only)':(mat?'Deposit to order your materials':'Deposit to schedule your installation'))+'</div><div class="pa">'+money(dep)+'</div>'
+      +'<div class="ps">'+(bal>0&&!cc?'The remaining balance of '+money(bal)+' is due '+(mat?'when your materials are ready. ':'after installation. '):'');
+    if(!won){   // the deposit button only appears once the quote is accepted (signed), so nobody pays without signing
+      return h+'<b>Step 1:</b> accept your quote at the bottom of this page. <b>Step 2:</b> the button to pay '+(cc?'in full':'your deposit')+' appears here as soon as you\u2019ve accepted.</div>'
+        +'<a class="btn" href="#accept-here" style="background:#fff;color:#0f2742;border:1px solid #0f2742">Go to accept your quote \u2193</a></div>';
+    }
+    if(chk||!Q.payUrl){   // paying by check (or no online payment set up): how to make out the check, and the way back to paying online
+      return h+'</div><div class="chk">'+(chk?'<b>You\u2019re paying by check.</b> ':'')+'Please make your check for <b>'+money(dep)+'</b> payable to <b>'+esc(Q.company)+'</b>. We will collect it from you'+(mat?' and order your materials.':' and schedule your installation.')+'</div>'
+        +(chk&&Q.payUrl?'<button type="button" class="btn ghost" data-payby="online">Pay online instead</button>':'')
+        +(!chk?'<button type="button" class="btn" data-payby="check">I\u2019m paying by check</button>':'')+'</div>';
+    }
+    return h+(cc?'Thank you for accepting! Pay in full now and we will order your materials.':'Thank you for accepting! Pay your deposit now to secure your product'+(mat?'.':' and schedule your installation.'))+'</div>'
+      +'<a class="btn" data-pay="1" href="'+esc(Q.payUrl)+'" rel="noopener noreferrer" referrerpolicy="no-referrer">'+(cc?'Pay in full ':'Pay deposit ')+money(dep)+' \u2192</a>'
+      +'<div class="plink">If the button does not open the payment page, copy this link into your browser:<b>'+esc(payAbs().replace(/^https?:\/\//i,''))+'</b><button type="button" class="copylink" data-u="'+esc(payAbs())+'">Copy payment link</button></div>'
+      +'<button type="button" class="btn ghost" data-payby="check">I\u2019m paying by check</button></div>';
+  }
+  // After signing: switch between paying online and paying by check (recorded on the quote, and the office is told).
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-payby]'):null; if(!b||!token||b.disabled||PREVIEW)return;
+    b.disabled=true; var was=b.textContent; b.textContent='Saving\u2026';
+    fetch('/api/quotes/public/payby',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:token,method:b.getAttribute('data-payby')})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){ if(x.ok&&x.j.accepted){ Q.accepted=x.j.accepted; var y=window.scrollY||0; render(); try{window.scrollTo(0,y);}catch(e){} } else { b.disabled=false; b.textContent=(x.j&&x.j.message)||was; } })
+      .catch(function(){ b.disabled=false; b.textContent='Connection problem \u2014 tap to try again'; });
+  });
+  // A tap on Pay deposit is recorded on the quote (so the office knows); it never blocks the payment page.
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('[data-pay]'):null; if(!a||!token||PREVIEW)return;
+    try{ var body=JSON.stringify({t:token,kind:'pay'}); if(navigator.sendBeacon)navigator.sendBeacon('/api/quotes/public/event',new Blob([body],{type:'application/json'})); else fetch('/api/quotes/public/event',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}); }catch(e){}
+  },true);
+
+  // Carpet pad: the standard pad is included. The upgrades are shown as choices and the customer must tap one of them or
+  // "Keep my included pad" before they can sign, so keeping the pad is a decision, not something they scroll past.
+  function padHtml(o){
+    var P=o.pad; if(!P||!P.ups||!P.ups.length)return '';
+    var cur=upOf(o), std=P.std||'Standard 8lb Pad w/ Moisture Barrier';
+    if(Q.accepted||Q.newerToken){
+      return '<h2>Carpet pad</h2><div class="padbox">'+(P.msg?'<p>'+esc(P.msg)+'</p>':'')
+        +'<div class="padnow">'+(cur?esc(cur.name)+' (upgrade, +'+money(cur.add)+')':esc(std)+' (included)')+'</div></div>';
+    }
+    var kept=!cur&&!!PADOK[o.id], done=!!cur||kept;
+    var h='<h2 id="padh-'+esc(o.id)+'">Choose your carpet pad</h2>'
+      +'<div class="padbox'+(done?'':' need')+'" id="pad-'+esc(o.id)+'">'+(P.msg?'<p>'+esc(P.msg)+'</p>':'');
+    P.ups.forEach(function(u){
+      var on=!!cur&&cur.id===u.id;
+      h+='<button type="button" class="padopt'+(on?' on':'')+'" data-id="'+esc(o.id)+'" data-up="'+esc(u.id)+'" aria-pressed="'+on+'"><span class="pr"></span>'
+        +'<span class="pn"><b>'+esc(u.name)+'</b><span>Upgrade — more comfort underfoot</span></span><span class="pa">+'+money(u.add)+'</span></button>';
+    });
+    h+='<button type="button" class="padopt keep'+(kept?' on':'')+'" data-id="'+esc(o.id)+'" data-up="" aria-pressed="'+kept+'"><span class="pr"></span>'
+      +'<span class="pn"><b>Keep my included pad</b><span>'+esc(std)+' — already in your price</span></span><span class="pa">+$0.00</span></button>';
+    if(!done)h+='<div class="padneed">Please choose one to continue.</div>';
+    return h+'</div>';
+  }
+  // Take the customer to a pad choice they still have to make (on this page, or on that option's tab).
+  function showPadChoice(o){
+    var i=Q.options.findIndex(function(x){return x.id===o.id;});
+    if(onFinal()||i!==idx){ if(i>=0)go(i); }
+    setTimeout(function(){
+      var h=document.getElementById('padh-'+o.id), b=document.getElementById('pad-'+o.id);
+      try{ (h||b).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+      if(b){ b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+    },60);
+  }
+  // Above the name / Accept button: the pad choices still to make.
+  function accPadHtml(list){
+    var miss=padPending(list); if(!miss.length)return '';
+    return '<div class="accpad"><b>One more step:</b> choose your carpet pad'+(list.length>1?' for '+esc(miss.map(function(o){return o.name;}).join(', ')):'')
+      +' — keep the included pad or pick an upgrade.<button type="button" class="padjump" data-id="'+esc(miss[0].id)+'">Choose my carpet pad ›</button></div>';
+  }
+  // Painting: caulk & paint is quoted as an extra; the customer can take it off and see what that saves.
+  function paintHtml(o){
+    var P=o.paint; if(!P||!P.np||!P.labels||!P.labels.length)return '';
+    if(Q.accepted||Q.newerToken)return '';   // once signed, the "Painting removed" line in the summary says it
+    var u=upOf(o), full=u?u.total:o.total, np=(u&&u.np)?u.np:P.np, sv=Math.round((full-np.total)*100)/100;
+    return '<h2>Painting</h2><div class="padbox"><p>Your quote includes caulk &amp; paint for the new molding and baseboards. If you would rather paint it yourself or not paint it at all, you can take it off.</p>'
+      +'<label class="paintrow" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px"><input type="checkbox" class="paintoff" data-id="'+esc(o.id)+'"'+(PAINT[o.id]?' checked':'')+' style="width:22px;height:22px;margin:1px 0 0;flex:0 0 auto"><span><b>Remove painting from my quote</b><span style="display:block;font-size:13px;color:#4b5563">'+(PAINT[o.id]?'Painting removed. You save '+money(sv)+'.':'Saves '+money(sv)+'. We will not caulk or paint after installation.')+'</span></span></label></div>';
+  }
+  // Optional add-ons: on the quote, but the customer decides. Untick one and every figure updates.
+  function addonHtml(o){
+    var A=o.addons; if(!A||!A.length)return '';
+    if(Q.accepted||Q.newerToken)return '';   // once signed, the summary says what was taken off
+    var m=OFFS[o.id]||{}, amt={}; (o.extras||[]).forEach(function(e){ if(e.addon)amt[e.addon]=e.amount; });
+    return '<h2>Optional add-ons</h2><div class="padbox"><p>These are optional. Everything ticked is in your price below. Untick anything you would rather leave out and your total, deposit and balance update right away.</p>'
+      +A.map(function(a){ var on=!m[a.id];
+        return '<label class="paintrow" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;margin-top:8px"><input type="checkbox" class="addonon" data-id="'+esc(o.id)+'" data-a="'+esc(a.id)+'"'+(on?' checked':'')+' style="width:22px;height:22px;margin:1px 0 0;flex:0 0 auto"><span><b>'+esc(a.label)+'</b>'
+          +'<span style="display:block;font-size:13px;color:#4b5563">'+(on?'Included'+(amt[a.id]!=null?' · '+money(amt[a.id]):''):'Not included. You save '+money(a.save)+(Number(a.d&&a.d.tax)>0?' (with tax)':''))+'</span></span></label>';
+      }).join('')+'</div>';
+  }
+  // unit price with only as many decimals as it takes for qty x price to land within 5 cents of the line (so the math checks out)
+  function pfmt(price,qty,amt){ var q=parseFloat(qty), d=2; for(;d<4;d++){ var p=Number(price.toFixed(d)); if(!(q>0)||Math.abs(p*q-amt)<=0.05)break; } return '$'+Number(price.toFixed(d)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:d}); }
+  function lineRows(list){
+    return (list||[]).map(function(it){
+      var q=it.qty?(esc(it.qty)+' '+esc(it.unit||'')+(it.price!=null?' &times; '+pfmt(it.price,it.qty,it.amount)+(it.unit?'/'+esc(String(it.unit).replace(/^boxes$/i,'box')):''):'')):'';
+      var sub=[q,it.detail?esc(it.detail):''].filter(Boolean).join(' &middot; ');
+      return '<div class="li"><div class="ll"><span>'+esc(it.label)+'</span>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div><b>'+money(it.amount)+'</b></div>';
+    }).join('');
+  }
+  function optionHtml(o0){
+    var o=eff(o0);
+    var pre=Math.round(((Number(o.mat)||0)+(Number(o.lab)||0)-(Number(o.disc)||0))*100)/100;   // the price before sales tax (and shipping)
+    var h='<div class="ohead"><b>'+esc(o.name)+'</b><span>'+(o.totalOnly&&!o.taxExempt?money(pre)+'<span style="display:block;font-size:11px;font-weight:500;color:#6b7280;text-align:right">before tax</span>':money(o.total))+'</span></div>';
+    if(o.totalOnly){   // "just the total": what is being installed and the work, no prices on any line
+      if(o.totalOnly.length)h+='<h2>What is included</h2>';
+      o.totalOnly.forEach(function(b){
+        h+='<div class="rm"><div class="rh"><b>'+esc(b.product||'Flooring')+'</b></div>'
+          +(b.includes?'<div class="sub">'+esc(b.includes)+'</div>':'')+'</div>';
+      });
+      if(o.extras.length){
+        h+='<h2>'+(o.totalOnly.length?'Also included':'What is included')+'</h2>';
+        o.extras.forEach(function(e){ h+='<div class="ex"><span>'+esc(e.label)+(e.addon?' <span style="font-size:11px;font-weight:700;color:#0b5c2e;background:#dcfce7;border-radius:6px;padding:1px 6px">Optional</span>':'')+'</span></div>'; });
+      }
+    } else if(o.rooms.length){
+      h+='<h2>'+(o.matOnly==='all'?'Materials':'Rooms')+'</h2>';   // a materials-only quote has no rooms to list
+      o.rooms.forEach(function(r){
+        h+='<div class="rm"><div class="rh"><b>'+esc(r.name)+'</b><span class="amt">'+money(r.amount)+'</span></div>'
+          +(r.items&&r.items.length?lineRows(r.items):((r.product?'<div class="sub">'+esc(r.product)+'</div>':'')
+          +(r.includes?'<div class="sub">'+esc(r.includes)+'</div>':'')))+'</div>';
+      });
+    }
+    if(o.materials&&o.materials.length&&!o.itemized){   // materials-only quote (the broken-down version already lists every piece with its price): square feet of each product and the trim list
+      h+='<h2>Materials list</h2>';
+      o.materials.forEach(function(m){ h+='<div class="ex"><span>'+esc(m.label)+(m.detail?'<span class="sub" style="display:block">'+esc(m.detail)+'</span>':'')+'</span><b style="white-space:nowrap">'+esc(m.qty)+' '+esc(m.unit)+'</b></div>'; });
+    }
+    if(!o.totalOnly&&o.extras.length){
+      h+='<h2>Also included</h2>';
+      o.extras.forEach(function(e){
+        if(o.itemized&&e.qty){ h+='<div class="ex">'+lineRows([e]).replace('<div class="li">','<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%">')+'</div>'; return; }
+        h+='<div class="ex"><span>'+esc(e.label)+(e.addon?' <span style="font-size:11px;font-weight:700;color:#0b5c2e;background:#dcfce7;border-radius:6px;padding:1px 6px">Optional</span>':'')+'</span><b>'+money(e.amount)+'</b></div>';
+      });
+    }
+    h+=padHtml(o0);
+    h+=paintHtml(o0);
+    h+=addonHtml(o0);
+    if(o.addonsOff&&(Q.accepted||Q.newerToken))h+='<div class="ex"><span>Optional add-ons left out: '+esc(o.addonsOff.labels.join(', '))+'</span><b>Removed</b></div>';
+    if(o.paintOff)h+='<div class="ex"><span>Painting removed (you will not have us caulk &amp; paint)</span><b>Removed</b></div>';
+    if(o.padUp)h+='<div class="ex"><span>Pad upgrade: '+esc(o.padUp.name)+'</span><b>+'+money(o.padUp.add)+'</b></div>';
+    if(o.note)h+='<h2>A note about your quote</h2><div class="card"><div class="notes">'+esc(o.note)+'</div></div>';
+    h+='<div class="sum">';
+    if(o.totalOnly){
+      h+='<div class="row"><span class="m">Price'+(o.taxExempt?'':' before tax')+'</span><span>'+money(pre)+'</span></div>';
+      if(o.tax>0)h+='<div class="row"><span class="m">'+esc(o.taxLabel||'Sales tax')+'</span><span>'+money(o.tax)+'</span></div>';
+      else if(o.taxExempt)h+='<div class="row"><span class="m">Sales tax</span><span>Exempt</span></div>';
+      if(o.ship>0)h+='<div class="row"><span class="m">Shipping</span><span>'+money(o.ship)+'</span></div>';
+      h+='<div class="row tot"><span>Total</span><span>'+money(o.total)+'</span></div>';
+    } else {
+    h+='<div class="row"><span class="m">Subtotal</span><span>'+money((Number(o.mat)||0)+(Number(o.lab)||0))+'</span></div>';
+    if(o.disc>0)h+='<div class="row"><span class="m">Discount'+(o.discPct?' ('+esc(Math.round(o.discPct*100)/100)+'%)':'')+'</span><span>-'+money(o.disc)+'</span></div>';
+    if(o.tax>0)h+='<div class="row"><span class="m">'+esc(o.taxLabel||'Tax')+'</span><span>'+money(o.tax)+'</span></div>';
+    else if(o.taxExempt)h+='<div class="row"><span class="m">Sales tax</span><span>Exempt</span></div>';
+    if(o.ship>0)h+='<div class="row"><span class="m">Shipping</span><span>'+money(o.ship)+'</span></div>';
+    h+='<div class="row tot"><span>Total</span><span>'+money(o.total)+'</span></div>';
+    }
+    if(o.contractorSave&&o.contractorSave.amount>0)h+='<div class="row" style="color:#1a7a3a;font-weight:600"><span>Your contractor pricing saves you</span><span>'+money(o.contractorSave.amount)+'</span></div><div style="font-size:12px;color:#5b6b60;margin:-2px 0 6px">That is '+esc(o.contractorSave.pct)+'% off our standard retail pricing, already taken off the prices above.</div>';
+    if(!(o.dep>0)&&Q.depCovered&&isSsp(o))h+=coveredNote([o]);
+    if(o.dep>0){h+=o.cashCarry?'<div class="row"><span class="m">Payment in full (cash &amp; carry)</span><span>'+money(o.dep)+'</span></div>':'<div class="row"><span class="m">Deposit to schedule</span><span>'+money(o.dep)+'</span></div><div class="row"><span class="m">Balance due</span><span>'+money(o.bal)+'</span></div>';}
+    h+='</div>';
+    return h;
+  }
+
+  // T = the terms being shown; acc = the acceptance record when this is already accepted; init = the customer's initials so far
+  function termsHtml(T,acc,init){
+    if(!T)return '';
+    var shown=(acc&&acc.terms&&acc.terms.sections)?acc.terms.sections:T.sections;
+    init=(acc&&acc.terms&&acc.terms.initials)||init||{};
+    var h='<h2>Terms &amp; Expectations</h2><div class="terms"><div class="tintro">Please read these. They are part of your quote'+(acc?'.':', and accepting your quote below confirms you have read and agree to them.')+'</div>';
+    shown.forEach(function(sec){
+      h+='<div class="tsec"><h3>'+esc(sec.title)+'</h3>';
+      var inList=false;
+      sec.items.forEach(function(it){
+        if(it.bullet){ if(!inList){h+='<ul>';inList=true;} h+='<li>'+esc(it.text)+'</li>'; return; }
+        if(inList){h+='</ul>';inList=false;}
+        if(it.heading){h+='<div class="th">'+esc(it.text)+'</div>';return;}
+        if(it.initial){
+          h+='<div class="ini"><p>'+esc(it.text)+'</p>'+(acc?'<div class="done">'+esc(init[it.key]||'')+'</div>':'<label>Your initials<input class="ini-in" data-k="'+esc(it.key)+'" maxlength="6" autocomplete="off" autocapitalize="characters" value="'+esc(init[it.key]||'')+'"></label>')+'</div>';
+          return;
+        }
+        h+='<p'+(it.bold?' class="bd"':'')+'>'+esc(it.text)+'</p>';
+      });
+      if(inList)h+='</ul>';
+      h+='</div>';
+    });
+    if(acc){
+      h+='<div class="signed">✓ Accepted electronically by <b>'+esc(acc.name)+'</b> on '+esc(new Date(acc.at).toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'}))+', including the Terms &amp; Expectations above (version '+esc((acc.terms&&acc.terms.version)||T.version)+').</div>'
+        +'<button class="btn alt" id="pr">Print or save a signed copy</button>';
+    }
+    return h+'</div>';
+  }
+
+  function tbdOpts(){   // Color TBD options in front of the customer (or ticked on the final step)
+    var list=[];
+    try{ if(onFinal())list=selOpts(); else if(Q.options[idx])list=[Q.options[idx]]; }catch(e){}
+    return list.filter(function(o){return o&&o.colorTbd;});
+  }
+  function tbdBlocked(){   // a TBD option with no color list to choose from can't be signed yet
+    return tbdOpts().some(function(o){var p=o.colorPicks||[]; return !p.length||p.some(function(x){return !x.colors||!x.colors.length;});});
+  }
+  function colorPickHtml(){
+    var h='';
+    tbdOpts().forEach(function(o){
+      (o.colorPicks||[]).forEach(function(p){
+        var k=o.id+'|'+p.id;
+        h+='<label class="fld">'+(many()?esc(o.name)+' \u00b7 ':'')+esc(p.room)+' <span style="color:#6b7280">('+esc(p.style)+')</span>'
+          +'<select class="colsel" data-k="'+esc(k)+'"><option value="">Choose your color\u2026</option>'
+          +p.colors.map(function(c){return '<option value="'+esc(c)+'"'+(COLORS[k]===c?' selected':'')+'>'+esc(c)+'</option>';}).join('')
+          +'</select></label>';
+      });
+    });
+    return h?'<div class="colorbox"><b>Choose your color</b><div style="margin:2px 0 8px;font-size:13px">Pick the color you chose from your samples. This is your final color choice once you accept.</div>'+h+'</div>':'';
+  }
+  function missingColors(){
+    var miss=[];
+    tbdOpts().forEach(function(o){(o.colorPicks||[]).forEach(function(p){ if(!COLORS[o.id+'|'+p.id])miss.push(p.room); });});
+    return miss;
+  }
+  function ccAll(list){ return !!(list&&list.length)&&list.every(function(o){return o&&o.cashCarry===true;}); }   // Cash & Carry: materials only, paid in full up front
+  // How the customer will pay what is due now: online (the Pay button after signing) or by check, which we collect.
+  function checkNote(dep){ return 'After you accept, make your check for <b>'+money(dep)+'</b> payable to <b>'+esc(Q.company)+'</b> and we will collect it from you.'; }
+  function payChoiceHtml(dep,cc){
+    if(!(dep>0))return '';
+    return '<div class="paychoice" data-dep="'+esc(dep)+'"><div class="pcq">How will you pay '+(cc?'for your order':'your deposit')+'?</div>'
+      +(Q.payUrl?'<button type="button" class="pcb'+(PAYBY!=='check'?' on':'')+'" data-pb="">\ud83d\udcb3 Card or bank, online</button>':'')
+      +'<button type="button" class="pcb'+(PAYBY==='check'?' on':'')+'" data-pb="check">\u270d\ufe0f I\u2019m paying by check</button>'
+      +'<div class="pcn" id="pcn"'+(PAYBY==='check'?'':' style="display:none"')+'>'+checkNote(dep)+'</div></div>';
+  }
+  function acceptHtml(names,total,dep,T,st,count,cc){
+    if(Q.accepted)return '';
+    if(Q.newerToken)return '';
+    if(tbdBlocked())return '<h2 id="accept-here">Almost ready</h2><div class="card acc" style="margin-top:0"><div class="banner warn" style="margin:0"><b>Your flooring color isn\u2019t final yet.</b> The price above is ready, but we can\u2019t take your signature until your color is chosen. '+esc(Q.company)+' will add it and send you an updated quote to sign.</div></div>';
+    var multi=count>1;
+    return '<h2 id="accept-here">Ready to move forward?</h2><div class="card acc" style="margin-top:0">'
+      +accPadHtml(onFinal()?selOpts():[Q.options[idx]])
+      +colorPickHtml()
+      +'<label class="fld">Your full name <span style="color:#6b7280">(typing it is your electronic signature)</span><input id="nm" type="text" autocomplete="name" placeholder="Type your name" value="'+esc(F.name)+'"></label>'
+      +(T?'<label class="agree"><input type="checkbox" id="tk"'+(st.ack?' checked':'')+'><span>I have read and understand the <b>Terms &amp; Expectations</b> above for '+esc(T.scope)+', I have initialed the payment terms, and I agree to them.</span></label>':'')
+      +'<label class="agree"><input type="checkbox" id="ag"'+(st.auth?' checked':'')+'><span>I choose <b id="agopt">'+esc(names)+'</b> ('+money(total)+') and authorize '+esc(Q.company)+' to proceed.'+(dep>0?(cc?' Payment in full of '+money(dep)+' is due up front for this materials-only order.':(T&&T.cats&&T.cats[0]==='materials'?' A deposit of '+money(dep)+' is due to order your materials.':' A deposit of '+money(dep)+' is due to schedule the work.')):'')+' Final measurements may adjust pricing.</span></label>'
+      +payChoiceHtml(dep,cc)
+      +'<button class="btn" id="go">'+(multi?'Accept my '+count+' options — '+money(total):'Accept '+esc(names))+'</button><div class="err" id="err"></div></div>';
+  }
+
+  function go(i){
+    var max=many()?Q.options.length:Q.options.length-1;
+    if(i<0||i>max||i===idx)return;
+    pingNow();   // time so far belongs to the option they are leaving
+    idx=i;render();
+    window.scrollTo({top:0});
+    var t=document.getElementById('tabs');if(t){var s=t.querySelector('.tab.sel');if(s&&s.scrollIntoView)s.scrollIntoView({inline:'center',block:'nearest'});}
+  }
+
+  // Name / agree boxes / initials / Accept button for whichever option(s) are in front of the customer.
+  function bindForm(st,getIds,getTerms){
+    var nmEl=document.getElementById('nm'); if(nmEl)nmEl.oninput=function(){F.name=this.value;};
+    var cs=document.querySelectorAll('.colsel'); for(var q2=0;q2<cs.length;q2++)cs[q2].onchange=function(){ COLORS[this.getAttribute('data-k')]=this.value; };
+    var tkEl=document.getElementById('tk'); if(tkEl)tkEl.onchange=function(){st.ack=this.checked;};
+    var agEl=document.getElementById('ag'); if(agEl)agEl.onchange=function(){st.auth=this.checked;};
+    var inis=document.querySelectorAll('.ini-in');
+    for(var j=0;j<inis.length;j++)inis[j].oninput=function(){st.init[this.getAttribute('data-k')]=this.value;};
+    var pr=document.getElementById('pr'); if(pr)pr.onclick=function(){window.print();};
+    var pbs=document.querySelectorAll('.pcb');
+    for(var pb=0;pb<pbs.length;pb++)pbs[pb].onclick=function(){
+      PAYBY=this.getAttribute('data-pb')||'';
+      var all=document.querySelectorAll('.pcb'); for(var z=0;z<all.length;z++)all[z].className='pcb'+((all[z].getAttribute('data-pb')||'')===PAYBY?' on':'');
+      var n=document.getElementById('pcn'); if(n)n.style.display=PAYBY==='check'?'':'none';
+    };
+    var cl=document.querySelectorAll('.copylink');
+    for(var c=0;c<cl.length;c++)cl[c].onclick=function(){
+      var u=this.getAttribute('data-u'),b=this;
+      function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy payment link';},2000);}
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){sel();});return;} }catch(e){}
+      sel();
+      function sel(){ try{var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done();}catch(e){ b.textContent='Press and hold the link above to copy'; } }
+    };
+    var b=document.getElementById('go');
+    if(b)b.onclick=function(){
+      var name=(document.getElementById('nm').value||'').trim(),err=document.getElementById('err');
+      var ids=getIds(); if(!ids.length){err.textContent='Please choose at least one option.';return;}
+      var pm=padPending(Q.options.filter(function(o){return ids.indexOf(o.id)>=0;}));
+      if(pm.length){ err.textContent='Please confirm your pad selection'+(ids.length>1?' for '+pm.map(function(o){return o.name;}).join(', '):'')+'.'; showPadChoice(pm[0]); return; }
+      if(name.length<2){err.textContent='Please type your full name.';return;}
+      var mc=missingColors(); if(mc.length){err.textContent='Please choose your color for '+mc.join(', ')+'.';return;}
+      var T=getTerms();
+      if(T){
+        if(!document.getElementById('tk').checked){err.textContent='Please check the box to confirm you have read and agree to the Terms & Expectations.';return;}
+        var miss=T.initialKeys.some(function(k){return !String(st.init[k]||'').trim();});
+        if(miss){err.textContent='Please add your initials next to the deposit and final payment terms above.';return;}
+      }
+      if(!document.getElementById('ag').checked){err.textContent='Please check the box to accept.';return;}
+      if(PREVIEW){err.textContent='Preview only \u2014 the customer signs on the link you send them.';return;}
+      if(busy)return;busy=true;b.disabled=true;err.textContent='';
+      fetch('/api/quotes/public/accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:token,optionIds:ids,optionId:ids[0],name:name,ack:!!T,initials:st.init,pads:padsBody(ids),padKept:padKeptBody(ids),padAsk:1,paints:paintsBody(ids),offs:offsBody(ids),colors:COLORS,payBy:PAYBY||undefined})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){busy=false;
+        if(x.ok){Q.accepted=x.j.accepted;if(x.j.payUrl)Q.payUrl=x.j.payUrl;render();window.scrollTo({top:0,behavior:'smooth'});}
+        else{b.disabled=false;err.textContent=(x.j&&x.j.message)||'Could not record your acceptance. Please try again.';}
+      }).catch(function(){busy=false;b.disabled=false;err.textContent='Connection problem. Please try again.';});
+    };
+  }
+
+  function bindPads(){
+    var ac=document.querySelectorAll('.addonon');
+    for(var a2=0;a2<ac.length;a2++)ac[a2].onchange=function(){
+      var id=this.getAttribute('data-id'), aid=this.getAttribute('data-a'), m=OFFS[id]||(OFFS[id]={});
+      if(this.checked)delete m[aid]; else m[aid]=true;
+      var y=window.scrollY||0; render(); try{window.scrollTo(0,y);}catch(e){}
+    };
+    var pc=document.querySelectorAll('.paintoff');
+    for(var p2=0;p2<pc.length;p2++)pc[p2].onchange=function(){
+      var id=this.getAttribute('data-id'); if(this.checked)PAINT[id]=true; else delete PAINT[id];
+      var y=window.scrollY||0; render(); try{window.scrollTo(0,y);}catch(e){}
+    };
+    var pos=document.querySelectorAll('.padopt');
+    for(var s2=0;s2<pos.length;s2++)pos[s2].onclick=function(){
+      var id=this.getAttribute('data-id'), up=this.getAttribute('data-up')||'';
+      if(up){ PAD[id]=up; delete PADOK[id]; } else { delete PAD[id]; PADOK[id]=true; }   // an upgrade, or "keep my included pad"
+      var y=window.scrollY||0; render(); try{window.scrollTo(0,y);}catch(e){}
+    };
+  }
+  function bind(){
+    var tabs=document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){go(parseInt(this.getAttribute('data-i'),10));};
+    var p=document.getElementById('prev'),n=document.getElementById('next');
+    if(p)p.onclick=function(){go(idx-1);};if(n)n.onclick=function(){go(idx+1);};
+    var pk=document.getElementById('pick'); if(pk)pk.onclick=function(){SEL[Q.options[idx].id]=true;go(Q.options.length);};
+    var card=document.getElementById('card'),sx=null,sy=null;
+    if(card&&many()){
+      card.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+      card.addEventListener('touchend',function(e){
+        if(sx==null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+        if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?idx+1:idx-1);}
+      },{passive:true});
+    }
+    if(onFinal()){
+      var boxes=document.querySelectorAll('#picks input[type=checkbox]');
+      for(var k=0;k<boxes.length;k++)boxes[k].onchange=function(){
+        var id=this.getAttribute('data-id'); if(this.checked)SEL[id]=true; else delete SEL[id];
+        var row=this.parentNode; if(row)row.className='pickrow'+(this.checked?' on':'');
+        refreshSelection(true);
+      };
+    }else{
+      var o0=Q.options[idx];
+      bindForm(fo(o0.id),function(){return [o0.id];},function(){return termsFor(o0);});
+    }
+    bindPads();
+  }
+  document.addEventListener('keydown',function(e){if(!Q||!many())return;var t=e.target&&e.target.tagName;if(t==='INPUT')return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);});
+  // ---- "still here" pings: lets Blue Heron see how long you looked at each option (and that you are on the page right now) ----
+  var pingLast=Date.now(), pingStaff=false, pingVid='';
+  try{ pingStaff=localStorage.getItem('lfs_staff')==='1'; pingVid=localStorage.getItem('lfs_qv')||''; }catch(e){}
+  function pingOpt(){ return (!Q||!Q.options)?'':(idx>=Q.options.length?'final':(Q.options[idx]||{}).id||''); }
+  function pingNow(){
+    var now=Date.now(), secs=Math.min(20,Math.round((now-pingLast)/1000)); pingLast=now;
+    if(!Q||!token||pingStaff||Q.accepted||PREVIEW)return;
+    try{ pingVid=localStorage.getItem('lfs_qv')||pingVid; }catch(e){}   // the visitor id is created when the quote loads
+    var body=JSON.stringify({t:token,v:pingVid,o:pingOpt(),s:secs});
+    try{ if(navigator.sendBeacon){ navigator.sendBeacon('/api/quotes/public/ping',new Blob([body],{type:'application/json'})); return; } }catch(e){}
+    try{ fetch('/api/quotes/public/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}); }catch(e){}
+  }
+  setInterval(function(){ if(document.visibilityState==='visible')pingNow(); else pingLast=Date.now(); },10000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden')pingNow(); else pingLast=Date.now(); });
+  window.addEventListener('pagehide',pingNow);
+  if(!token){app.innerHTML='<div class="center"><b>This quote link is not valid.</b></div>';}else load();
+})();
+</script>
+</body>
+</html>

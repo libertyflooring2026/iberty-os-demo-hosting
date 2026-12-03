@@ -1,0 +1,33 @@
+[
+  {
+    "documentId": "doc_mx7003fk_586f99",
+    "docKey": "handbook",
+    "title": "Blue Heron Consultant Handbook",
+    "documentType": "operating_manual",
+    "version": "2026.12.02",
+    "status": "active",
+    "effectiveDate": "2026-12-03",
+    "uploadedAt": "2026-12-03T03:31:34.880Z",
+    "uploadedBy": null,
+    "originalFilename": "handbook.pdf",
+    "pageCount": 2,
+    "chunkCount": 3,
+    "allowedRoles": [
+      "owner",
+      "manager",
+      "flooring_consultant",
+      "office"
+    ],
+    "embedded": false,
+    "extractor": "pdftotext",
+    "error": null,
+    "diagnostics": {
+      "extractor": "pdftotext",
+      "chars": 2338,
+      "poppler": {
+        "available": true,
+        "path": "pdftotext"
+      }
+    }
+  }
+]

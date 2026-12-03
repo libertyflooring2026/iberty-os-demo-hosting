@@ -1,0 +1,28 @@
+{
+  "tokens": {
+    "crew": {
+      "hartwell-install-co": {
+        "name": "Hartwell Install Co.",
+        "token": "323cad7a12f8e21637dcf0a388624537"
+      },
+      "linden-hardwood-crew": {
+        "name": "Linden Hardwood Crew",
+        "token": "87c7749c44c1b7a1bb332bde3cc746d9"
+      },
+      "maplewood-flooring-team": {
+        "name": "Maplewood Flooring Team",
+        "token": "a0436a1ab9eb8f33846066dd865af4fe"
+      },
+      "riverbend-carpet-crew": {
+        "name": "Riverbend Carpet Crew",
+        "token": "8bb5434710b948be65df5c5ba412ccb1"
+      },
+      "stonegate-tile-works": {
+        "name": "Stonegate Tile Works",
+        "token": "0e827735f95d3ce5f62e888bd17f6efb"
+      }
+    },
+    "company": "512613888b807a529a87b69c22bd3afd",
+    "companyShort": "kz7v6tyvr7"
+  }
+}

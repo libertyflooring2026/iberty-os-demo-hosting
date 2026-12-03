@@ -1,0 +1,70 @@
+{
+  "employees": [
+    {
+      "id": "emp_jimmy",
+      "name": "Dana Whitfield",
+      "role": "admin",
+      "title": "Owner",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:58:54.887Z",
+      "email": "dana@oakandstone.example",
+      "phone": "(555) 011-5100",
+      "pinSalt": "f90aaacbd667b1893fb5b5a07e3e419d",
+      "pinHash": "2e0251aeead7ec5ef75f6f3af2e3ebd28996287c4fef44c286fa31b5072190f9",
+      "pinSetAt": "2025-05-30T13:00:00.042Z",
+      "goalMonthly": 39000
+    },
+    {
+      "id": "emp_avery",
+      "name": "Avery Calloway",
+      "role": "sales",
+      "title": "Flooring consultant",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:58:54.887Z",
+      "email": "avery@oakandstone.example",
+      "phone": "(555) 011-5101",
+      "pinSalt": "361d17d9a03c2c50eba02f5fe71ce5bc",
+      "pinHash": "cc63c32856568c9ba42ddf40f56e5b114d6a98bda3c6a03c9cf8051b1558a1c2",
+      "pinSetAt": "2025-05-30T13:00:00.145Z",
+      "goalMonthly": 34000
+    },
+    {
+      "id": "emp_jordan",
+      "name": "Jordan Prescott",
+      "role": "sales",
+      "title": "Flooring consultant (part-time)",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:58:54.887Z",
+      "email": "jordan@oakandstone.example",
+      "phone": "(555) 011-5102",
+      "pinSalt": "64fa40dc4413f9d42f1b1f7941d5accf",
+      "pinHash": "5c025309d1940cacd7053264c6a0dfbe9e2c2427dd0c41ea7037e07df7ef2c43",
+      "pinSetAt": "2025-05-30T13:00:00.177Z",
+      "goalMonthly": 25000
+    },
+    {
+      "id": "emp_morgan",
+      "name": "Morgan Ellison",
+      "role": "admin",
+      "title": "Office & scheduling",
+      "contactSeeded": true,
+      "pinVer": 1,
+      "createdAt": "2026-12-02T20:58:54.887Z",
+      "email": "morgan@oakandstone.example",
+      "phone": "(555) 011-5103"
+    },
+    {
+      "id": "emp_retired_4",
+      "name": "Admin",
+      "role": "admin",
+      "removed": true,
+      "contactSeeded": true,
+      "pinVer": 1,
+      "createdAt": "2026-12-02T20:58:54.887Z"
+    }
+  ],
+  "secret": "8db3a9ac6adf2b1045999f0dc6ae7c51946a4cdf6fd7242cc69d5e6f8e27cdbe"
+}

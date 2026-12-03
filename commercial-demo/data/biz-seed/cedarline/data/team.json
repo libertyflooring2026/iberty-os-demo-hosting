@@ -1,0 +1,111 @@
+{
+  "employees": [
+    {
+      "id": "emp_jimmy",
+      "name": "Grace Holloway",
+      "role": "admin",
+      "title": "Owner",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "grace@cedarline.example",
+      "phone": "(555) 012-5100",
+      "pinSalt": "98961205f3ac785048478f96b45f42fd",
+      "pinHash": "e68eb7d6f99d32bfb095804dad8ef9e30a80ef51113f157db9232c44eeaa885f",
+      "pinSetAt": "2025-05-30T13:00:00.050Z",
+      "goalMonthly": 34000
+    },
+    {
+      "id": "emp_priya",
+      "name": "Priya Raman",
+      "role": "admin",
+      "title": "Office manager (both locations)",
+      "contactSeeded": true,
+      "pinVer": 1,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "priya@cedarline.example",
+      "phone": "(555) 012-5101"
+    },
+    {
+      "id": "emp_tom",
+      "name": "Tomas Reyes",
+      "role": "admin",
+      "title": "Install coordinator",
+      "contactSeeded": true,
+      "pinVer": 1,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "tomas@cedarline.example",
+      "phone": "(555) 012-5102"
+    },
+    {
+      "id": "emp_elliot",
+      "name": "Elliot Hayes",
+      "role": "sales",
+      "title": "Design consultant · Raleigh",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "elliot@cedarline.example",
+      "phone": "(555) 012-5103",
+      "pinSalt": "684af930dccedfd42c000f2aaa316086",
+      "pinHash": "7697bc90843935522a9b1c58523f69aac014d903029e0b86df8f636c706b622d",
+      "pinSetAt": "2025-05-30T13:00:00.194Z",
+      "goalMonthly": 73000
+    },
+    {
+      "id": "emp_camila",
+      "name": "Camila Ortiz",
+      "role": "sales",
+      "title": "Design consultant · Cary",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "camila@cedarline.example",
+      "phone": "(555) 012-5104",
+      "pinSalt": "50f717494a27ae9d06ad75c1e28b1b38",
+      "pinHash": "72bb2dea3ea7273dd628f0e103ec2378b9a1381014ab53d3d6c1cf37fb5895f1",
+      "pinSetAt": "2025-05-30T13:00:00.230Z",
+      "goalMonthly": 68000
+    },
+    {
+      "id": "emp_nate",
+      "name": "Nate Brooks",
+      "role": "sales",
+      "title": "Design consultant · both",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "nate@cedarline.example",
+      "phone": "(555) 012-5105",
+      "pinSalt": "bb33e3b95072df1fef843ef7ced37fec",
+      "pinHash": "f72923425fd7700ade172e6911c4185f9367f86784114aeb84e50b2565d8ed84",
+      "pinSetAt": "2025-05-30T13:00:00.272Z",
+      "goalMonthly": 56000
+    },
+    {
+      "id": "emp_sofia",
+      "name": "Sofia Lindqvist",
+      "role": "sales",
+      "title": "Design consultant · Raleigh",
+      "contactSeeded": true,
+      "pinVer": 2,
+      "createdAt": "2026-12-02T20:59:15.506Z",
+      "email": "sofia@cedarline.example",
+      "phone": "(555) 012-5106",
+      "pinSalt": "640a6854cb191a1f7fdc0d7ad89e31ab",
+      "pinHash": "7fb2d1d1204ffba44b3223199568c6a6b9551d1f6efe32bb5848060a78e80692",
+      "pinSetAt": "2025-05-30T13:00:00.321Z",
+      "goalMonthly": 51000
+    },
+    {
+      "id": "emp_retired_4",
+      "name": "Admin",
+      "role": "admin",
+      "removed": true,
+      "contactSeeded": true,
+      "pinVer": 1,
+      "createdAt": "2026-12-02T20:59:15.506Z"
+    }
+  ],
+  "secret": "9cfdd4b396918ddafd30fd2cc4e88517f36e9325af74f33190190bc5e2add23d"
+}

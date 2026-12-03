@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "d_mc4tz2ka_fv3380",
+    "name": "Tariq Varner",
+    "phone": "555-019-5516",
+    "email": "tariq.varner@example.com",
+    "address": "4429 Sample Oak Ct, Cary, NC 27511",
+    "zillowUrl": "https://www.zillow.com/homes/4429-Sample-Oak-Ct,-Cary,-NC-27511_rb/",
+    "salesperson": "Nate Brooks",
+    "installDate": "2025-06-30",
+    "contractTotal": 7572.05,
+    "jobId": "job_q_q_mc0qo9cu_kve7jv",
+    "clientId": "c_mbv0la0b_3b4i1h",
+    "signToken": "f27xx25vm6",
+    "payments": [
+      {
+        "id": "p_mc4tz2ke_kwwe8k",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-06-20T13:13:27.998Z"
+      },
+      {
+        "id": "p_mevs8hy3_9of6q7",
+        "amount": 7472.05,
+        "date": "2025-08-28",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2025-08-28T19:14:00.027Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2025-08-28",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mc4tz2kg_szncd3",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-06-20T13:13:28.000Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mcw3n9i8_qodga0",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-07-09T15:14:00.032Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_meg2e4m3_ezn6c4",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-08-17T19:14:00.027Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mevs8hy1_qm6jeo",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2025-08-28T19:14:00.025Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mevs8hy3_td4auq",
+        "type": "Payment",
+        "content": "Recorded a payment of $7472.05 (Paid at closing)",
+        "createdAt": "2025-08-28T19:14:00.027Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mevs8hy3_j5t64y",
+        "type": "Payment",
+        "content": "Paid in full on Aug 28, 2025, 59 days after install",
+        "createdAt": "2025-08-28T19:14:00.027Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-06-20T13:13:27.994Z",
+    "updatedAt": "2025-08-28T19:14:00.027Z",
+    "paidInFullDate": "2025-08-28",
+    "listingCheckedAt": "2025-08-28T19:14:00.025Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mdnfiw12_kt2g29",
+    "name": "Nora Odom",
+    "phone": "555-017-6471",
+    "email": "nora.odom@example.com",
+    "address": "3573 Specimen Way, Raleigh, NC 27615",
+    "zillowUrl": "https://www.zillow.com/homes/3573-Specimen-Way,-Raleigh,-NC-27615_rb/",
+    "salesperson": "Elliot Hayes",
+    "installDate": "2025-08-13",
+    "contractTotal": 9614.42,
+    "jobId": "job_q_q_mdg6ixcy_w1r32x",
+    "clientId": "c_md8usbs2_xe4om3",
+    "signToken": "dz2sq9nqcu",
+    "payments": [
+      {
+        "id": "p_mdnfiw12_w0hzc9",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-07-28T18:16:18.086Z"
+      },
+      {
+        "id": "p_mj0bqspw_ew927h",
+        "amount": 9514.42,
+        "date": "2025-12-10",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2025-12-10T18:10:00.548Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2025-12-10",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mdnfiw18_sb99f6",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-07-28T18:16:18.092Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_meptrb06_u7vhov",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-08-24T15:10:00.054Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_midgp5ti_7u8k0x",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-11-24T18:10:00.246Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj0bqsps_o7xpbk",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2025-12-10T18:10:00.544Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj0bqspw_40w7yt",
+        "type": "Payment",
+        "content": "Recorded a payment of $9514.42 (Paid at closing)",
+        "createdAt": "2025-12-10T18:10:00.548Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj0bqspw_sy9nuv",
+        "type": "Payment",
+        "content": "Paid in full on Dec 10, 2025, 119 days after install",
+        "createdAt": "2025-12-10T18:10:00.548Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-07-28T18:16:18.086Z",
+    "updatedAt": "2025-12-10T18:10:00.548Z",
+    "paidInFullDate": "2025-12-10",
+    "listingCheckedAt": "2025-12-10T18:10:00.544Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mevezecs_2azlv8",
+    "name": "Lena Keever",
+    "phone": "555-017-1873",
+    "email": "lena.keever@example.com",
+    "address": "6019 Fictional Creek Dr, Holly Springs, NC 27540",
+    "zillowUrl": "https://www.zillow.com/homes/6019-Fictional-Creek-Dr,-Holly-Springs,-NC-27540_rb/",
+    "salesperson": "Camila Ortiz",
+    "installDate": "2025-09-12",
+    "contractTotal": 6943.48,
+    "jobId": "job_meupa18s_jub2y4",
+    "clientId": "c_mecualol_bhsyrw",
+    "signToken": "2tjt8v9dey",
+    "payments": [
+      {
+        "id": "p_mevezecs_d4jn42",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-08-28T13:03:00.460Z"
+      },
+      {
+        "id": "p_mgl6peh6_myroea",
+        "amount": 6843.48,
+        "date": "2025-10-10",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2025-10-10T18:33:00.042Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2025-10-10",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mevezect_y2z280",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-08-28T13:03:00.461Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mfwpsft5_xxhoc0",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-09-23T15:33:00.041Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mgl6peh4_0winav",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Sold",
+        "createdAt": "2025-10-10T18:33:00.040Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mgl6peh6_lwwgt5",
+        "type": "Payment",
+        "content": "Recorded a payment of $6843.48 (Paid at closing)",
+        "createdAt": "2025-10-10T18:33:00.042Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mgl6peh6_iu1ro6",
+        "type": "Payment",
+        "content": "Paid in full on Oct 10, 2025, 28 days after install",
+        "createdAt": "2025-10-10T18:33:00.042Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-08-28T13:03:00.460Z",
+    "updatedAt": "2025-10-10T18:33:00.042Z",
+    "paidInFullDate": "2025-10-10",
+    "listingCheckedAt": "2025-10-10T18:33:00.040Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mgh0ggn3_vr9weu",
+    "name": "Daphne Sechrest",
+    "phone": "555-019-8600",
+    "email": "daphne.sechrest@example.com",
+    "address": "4977 Fictional Creek Dr, Holly Springs, NC 27540",
+    "zillowUrl": "https://www.zillow.com/homes/4977-Fictional-Creek-Dr,-Holly-Springs,-NC-27540_rb/",
+    "salesperson": "Elliot Hayes",
+    "installDate": "2025-10-21",
+    "contractTotal": 6261.99,
+    "jobId": "job_mgh0132a_uksd2d",
+    "clientId": "c_mg2g6zs7_wukla9",
+    "signToken": "uhrdjn8dbw",
+    "payments": [
+      {
+        "id": "p_mgh0ggn3_f2dgjx",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Elliot Hayes",
+        "createdAt": "2025-10-07T20:27:00.543Z"
+      },
+      {
+        "id": "p_mj8s2aij_pvw0mu",
+        "amount": 6161.99,
+        "date": "2025-12-16",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2025-12-16T16:09:00.091Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2025-12-16",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mgh0ggnl_cgbpak",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-10-07T20:27:00.561Z",
+        "createdBy": "Elliot Hayes"
+      },
+      {
+        "id": "a_mhhujnmf_tf11vh",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-11-02T15:09:00.375Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mij24ylq_3bpgvw",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2025-11-28T16:09:00.206Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj8s2ai9_0grnrl",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2025-12-16T16:09:00.081Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj8s2aij_4w7aha",
+        "type": "Payment",
+        "content": "Recorded a payment of $6161.99 (Paid at closing)",
+        "createdAt": "2025-12-16T16:09:00.091Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mj8s2aij_z4or3u",
+        "type": "Payment",
+        "content": "Paid in full on Dec 16, 2025, 56 days after install",
+        "createdAt": "2025-12-16T16:09:00.091Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-10-07T20:27:00.543Z",
+    "updatedAt": "2025-12-16T16:09:00.091Z",
+    "paidInFullDate": "2025-12-16",
+    "listingCheckedAt": "2025-12-16T16:09:00.081Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mhkn0amw_r9t0r5",
+    "name": "Marcus Pegram",
+    "phone": "555-019-6736",
+    "email": "marcus.pegram@example.com",
+    "address": "5490 Pretend Cedar Ave, Apex, NC 27502",
+    "zillowUrl": "https://www.zillow.com/homes/5490-Pretend-Cedar-Ave,-Apex,-NC-27502_rb/",
+    "salesperson": "Elliot Hayes",
+    "installDate": "2025-11-21",
+    "contractTotal": 18510.5,
+    "jobId": "job_mhjvvjh4_jjdvw5",
+    "clientId": "c_mh6shnpk_p83hmb",
+    "signToken": "c4fyvjq9bk",
+    "payments": [
+      {
+        "id": "p_mhkn0amx_x4yhi3",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-11-04T14:01:18.297Z"
+      },
+      {
+        "id": "p_mlnyj4a2_d6jy1x",
+        "amount": 18410.5,
+        "date": "2026-02-15",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-02-15T16:26:00.170Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-02-15",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mhkn0amz_5bqhh7",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-11-04T14:01:18.299Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_miki6o9w_43xiea",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-11-29T16:26:00.164Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_ml13hhl7_qvpf85",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-01-30T16:26:00.139Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mlnyj49g_ite6a7",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-02-15T16:26:00.148Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mlnyj4a2_hb2ch9",
+        "type": "Payment",
+        "content": "Recorded a payment of $18410.50 (Paid at closing)",
+        "createdAt": "2026-02-15T16:26:00.170Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mlnyj4a3_xpxzm3",
+        "type": "Payment",
+        "content": "Paid in full on Feb 15, 2026, 86 days after install",
+        "createdAt": "2026-02-15T16:26:00.171Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-11-04T14:01:18.297Z",
+    "updatedAt": "2026-02-15T16:26:00.171Z",
+    "paidInFullDate": "2026-02-15",
+    "listingCheckedAt": "2026-02-15T16:26:00.148Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_migdoqjr_n4ayue",
+    "name": "Mila Keever",
+    "phone": "555-019-6072",
+    "email": "mila.keever@example.com",
+    "address": "8229 Notreal Brook Dr, Apex, NC 27502",
+    "zillowUrl": "https://www.zillow.com/homes/8229-Notreal-Brook-Dr,-Apex,-NC-27502_rb/",
+    "salesperson": "Sofia Lindqvist",
+    "installDate": "2025-12-15",
+    "contractTotal": 8911.75,
+    "jobId": "job_migd6614_kwwzqv",
+    "clientId": "c_mhz8bxuv_nmlrdk",
+    "signToken": "26uwhv3ynz",
+    "payments": [
+      {
+        "id": "p_migdoqjr_ygou9l",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-11-26T19:09:00.135Z"
+      },
+      {
+        "id": "p_mo0bre7h_hjgy2v",
+        "amount": 8811.75,
+        "date": "2026-04-15",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-04-15T17:29:00.077Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-04-15",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_migdoqjw_exkkfg",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-11-26T19:09:00.140Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mjoimdsu_4i1qkp",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2025-12-27T16:29:00.126Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnklx0vs_9nufqk",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-04-04T17:29:00.088Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mo0bre7e_iya9ec",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-04-15T17:29:00.074Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mo0bre7h_lbhfqm",
+        "type": "Payment",
+        "content": "Recorded a payment of $8811.75 (Paid at closing)",
+        "createdAt": "2026-04-15T17:29:00.077Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mo0bre7h_57i019",
+        "type": "Payment",
+        "content": "Paid in full on Apr 15, 2026, 121 days after install",
+        "createdAt": "2026-04-15T17:29:00.077Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-11-26T19:09:00.135Z",
+    "updatedAt": "2026-04-15T17:29:00.077Z",
+    "paidInFullDate": "2026-04-15",
+    "listingCheckedAt": "2026-04-15T17:29:00.074Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mjm7ncb0_8ut1sd",
+    "name": "Marcus Lowder",
+    "phone": "555-017-8424",
+    "email": "marcus.lowder@example.com",
+    "address": "9775 Placeholder Ridge Rd, Raleigh, NC 27609",
+    "zillowUrl": "https://www.zillow.com/homes/9775-Placeholder-Ridge-Rd,-Raleigh,-NC-27609_rb/",
+    "salesperson": "Sofia Lindqvist",
+    "installDate": "2026-01-15",
+    "contractTotal": 4161.73,
+    "jobId": "job_mjm3ukxe_jf6y7o",
+    "clientId": "c_mj8yzrxm_23nmrp",
+    "signToken": "mtwdnptwgm",
+    "payments": [
+      {
+        "id": "p_mjm7ncb0_q0o9er",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2025-12-26T01:46:16.716Z"
+      },
+      {
+        "id": "p_mnkqycwz_zkcwyl",
+        "amount": 4061.73,
+        "date": "2026-04-04",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-04-04T19:50:00.419Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-04-04",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mjm7ncb4_tyg9gv",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2025-12-26T01:46:16.720Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mktz53cl_ydfual",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-01-25T16:50:00.118Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mn6gjtzk_awbkds",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-03-25T19:50:00.080Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnkqycwh_niu07p",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-04-04T19:50:00.401Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnkqycx0_ywxzu7",
+        "type": "Payment",
+        "content": "Recorded a payment of $4061.73 (Paid at closing)",
+        "createdAt": "2026-04-04T19:50:00.420Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnkqycx0_6ruw3f",
+        "type": "Payment",
+        "content": "Paid in full on Apr 4, 2026, 79 days after install",
+        "createdAt": "2026-04-04T19:50:00.420Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2025-12-26T01:46:16.716Z",
+    "updatedAt": "2026-04-04T19:50:00.420Z",
+    "paidInFullDate": "2026-04-04",
+    "listingCheckedAt": "2026-04-04T19:50:00.401Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mjwya90f_g47b09",
+    "name": "Shane Yarborough",
+    "phone": "555-016-3013",
+    "email": "shane.yarborough@example.com",
+    "address": "4773 Sampleview Ter, Apex, NC 27502",
+    "zillowUrl": "https://www.zillow.com/homes/4773-Sampleview-Ter,-Apex,-NC-27502_rb/",
+    "salesperson": "Nate Brooks",
+    "installDate": "2026-01-21",
+    "contractTotal": 16962.08,
+    "jobId": "job_mjw6fcmx_jtnlg2",
+    "clientId": "c_mjeud36s_sd4rb8",
+    "signToken": "z6hrcnrkap",
+    "payments": [
+      {
+        "id": "p_mjwya90f_a8l871",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-01-02T14:09:37.311Z"
+      },
+      {
+        "id": "p_mnoxhl9m_ns4y8y",
+        "amount": 16862.08,
+        "date": "2026-04-07",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-04-07T18:04:00.106Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-04-07",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mjwya92n_7lmls2",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-01-02T14:09:37.391Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_ml12p70r_txfsjk",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-01-30T16:04:00.075Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mn7s7ddc_l50ks5",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-03-26T18:04:00.240Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnoxhl9j_0yb81h",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-04-07T18:04:00.103Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnoxhl9m_kt3i82",
+        "type": "Payment",
+        "content": "Recorded a payment of $16862.08 (Paid at closing)",
+        "createdAt": "2026-04-07T18:04:00.106Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mnoxhl9m_ili7du",
+        "type": "Payment",
+        "content": "Paid in full on Apr 7, 2026, 76 days after install",
+        "createdAt": "2026-04-07T18:04:00.106Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-01-02T14:09:37.311Z",
+    "updatedAt": "2026-04-07T18:04:00.106Z",
+    "paidInFullDate": "2026-04-07",
+    "listingCheckedAt": "2026-04-07T18:04:00.103Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mkl0w5fy_e49eb3",
+    "name": "Theo Ormond",
+    "phone": "555-019-5789",
+    "email": "theo.ormond@example.com",
+    "address": "5643 Example Pine Way, Holly Springs, NC 27540",
+    "zillowUrl": "https://www.zillow.com/homes/5643-Example-Pine-Way,-Holly-Springs,-NC-27540_rb/",
+    "salesperson": "Sofia Lindqvist",
+    "installDate": "2026-02-02",
+    "contractTotal": 2948.46,
+    "jobId": "job_mkkiljf9_fzeu2t",
+    "clientId": "c_mk19dare_udyxkq",
+    "signToken": "hcwp6rq3nm",
+    "payments": [
+      {
+        "id": "p_mkl0w5fy_3nygrg",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-01-19T10:29:06.574Z"
+      },
+      {
+        "id": "p_mpwybq2u_q68gw1",
+        "amount": 2848.46,
+        "date": "2026-06-02",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-06-02T18:09:00.102Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-06-02",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mkl0w5g1_r4hkb4",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-01-19T10:29:06.577Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mlmihek7_7domvr",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-02-14T16:09:00.151Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mpbipy71_58iwy9",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-05-18T18:09:00.253Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mpwybq2o_g0zwj0",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-06-02T18:09:00.096Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mpwybq2u_yn8w6n",
+        "type": "Payment",
+        "content": "Recorded a payment of $2848.46 (Paid at closing)",
+        "createdAt": "2026-06-02T18:09:00.102Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mpwybq2y_txl196",
+        "type": "Payment",
+        "content": "Paid in full on Jun 2, 2026, 120 days after install",
+        "createdAt": "2026-06-02T18:09:00.106Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-01-19T10:29:06.574Z",
+    "updatedAt": "2026-06-02T18:09:00.106Z",
+    "paidInFullDate": "2026-06-02",
+    "listingCheckedAt": "2026-06-02T18:09:00.096Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mkwjcud4_4he8zy",
+    "name": "Ivy Gurganus",
+    "phone": "555-017-2814",
+    "email": "ivy.gurganus@example.com",
+    "address": "2101 Pretend Cedar Ave, Raleigh, NC 27615",
+    "zillowUrl": "https://www.zillow.com/homes/2101-Pretend-Cedar-Ave,-Raleigh,-NC-27615_rb/",
+    "salesperson": "Sofia Lindqvist",
+    "installDate": "2026-02-04",
+    "contractTotal": 4822.06,
+    "jobId": "job_mkvukarv_mm89n0",
+    "clientId": "c_mkh9km0k_zfkvhu",
+    "signToken": "qr7c6wfyu3",
+    "payments": [
+      {
+        "id": "p_mkwjcud4_cz23h7",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-01-27T11:51:26.392Z"
+      },
+      {
+        "id": "p_mn3bf1rf_4sl0v0",
+        "amount": 4722.06,
+        "date": "2026-03-23",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-03-23T15:03:00.267Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-03-23",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mkwjcud5_czb23n",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-01-27T11:51:26.393Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mlgsia3t_r6jmqq",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-02-10T16:03:00.137Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mmkqoz2u_2ttx3v",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-03-10T15:03:00.246Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mn3bf1rc_bylaue",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-03-23T15:03:00.264Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mn3bf1rf_cbdoq5",
+        "type": "Payment",
+        "content": "Recorded a payment of $4722.06 (Paid at closing)",
+        "createdAt": "2026-03-23T15:03:00.267Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mn3bf1rf_u1ykgg",
+        "type": "Payment",
+        "content": "Paid in full on Mar 23, 2026, 47 days after install",
+        "createdAt": "2026-03-23T15:03:00.267Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-01-27T11:51:26.392Z",
+    "updatedAt": "2026-03-23T15:03:00.267Z",
+    "paidInFullDate": "2026-03-23",
+    "listingCheckedAt": "2026-03-23T15:03:00.264Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mmnpn0d2_ibckxt",
+    "name": "Declan Jernigan",
+    "phone": "555-017-9037",
+    "email": "declan.jernigan@example.com",
+    "address": "9342 Test Meadow Ln, Cary, NC 27513",
+    "zillowUrl": "https://www.zillow.com/homes/9342-Test-Meadow-Ln,-Cary,-NC-27513_rb/",
+    "salesperson": "Elliot Hayes",
+    "installDate": "2026-04-03",
+    "contractTotal": 5551.93,
+    "jobId": "job_mmnni8m7_400dny",
+    "clientId": "c_mmc4epc1_1v0g6y",
+    "signToken": "km2nc3ca2e",
+    "payments": [
+      {
+        "id": "p_mmnpn0d2_c9jkj5",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-03-12T16:56:47.510Z"
+      },
+      {
+        "id": "p_mp1h8tv1_8q6t5t",
+        "amount": 5451.93,
+        "date": "2026-05-11",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-05-11T17:30:00.109Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-05-11",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mmnpn0dd_b6vqf9",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-03-12T16:56:47.521Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mnxcmnsh_wqbptn",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-04-13T15:30:00.305Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mokbylwn_ryoi8j",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-04-29T17:30:00.167Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mp1h8tuz_fxitzh",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-05-11T17:30:00.107Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mp1h8tv1_nsuony",
+        "type": "Payment",
+        "content": "Recorded a payment of $5451.93 (Paid at closing)",
+        "createdAt": "2026-05-11T17:30:00.109Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mp1h8tv1_68n0ph",
+        "type": "Payment",
+        "content": "Paid in full on May 11, 2026, 38 days after install",
+        "createdAt": "2026-05-11T17:30:00.109Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-03-12T16:56:47.510Z",
+    "updatedAt": "2026-05-11T17:30:00.109Z",
+    "paidInFullDate": "2026-05-11",
+    "listingCheckedAt": "2026-05-11T17:30:00.107Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mn9fd02q_crz005",
+    "name": "Daphne Ormond",
+    "phone": "555-019-3292",
+    "email": "daphne.ormond@example.com",
+    "address": "6740 Demo Station Rd, Cary, NC 27511",
+    "zillowUrl": "https://www.zillow.com/homes/6740-Demo-Station-Rd,-Cary,-NC-27511_rb/",
+    "salesperson": "Elliot Hayes",
+    "installDate": "2026-04-07",
+    "contractTotal": 12981.61,
+    "jobId": "job_mn9d4pfy_zdfuu4",
+    "clientId": "c_mmt86wtr_n5fjsg",
+    "signToken": "5r9dhm3wyj",
+    "payments": [
+      {
+        "id": "p_mn9fd02q_xyqmre",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-03-27T21:40:00.290Z"
+      },
+      {
+        "id": "p_ms9ag4z8_9cfims",
+        "amount": 12881.61,
+        "date": "2026-07-31",
+        "note": "Paid at closing",
+        "createdBy": "Priya Raman",
+        "createdAt": "2026-07-31T18:41:00.212Z"
+      }
+    ],
+    "listingStatus": "Sold",
+    "closedDate": "2026-07-31",
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mn9fd02s_vwrm8r",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-03-27T21:40:00.292Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mnxd0swi_68uihq",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-04-13T15:41:00.114Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mrjkiswk_htxzms",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-07-13T18:41:00.116Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_ms9ag4yy_x71m74",
+        "type": "Listing",
+        "content": "Listing changed from Under Contract to Sold",
+        "createdAt": "2026-07-31T18:41:00.202Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_ms9ag4z9_py9ugz",
+        "type": "Payment",
+        "content": "Recorded a payment of $12881.61 (Paid at closing)",
+        "createdAt": "2026-07-31T18:41:00.213Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_ms9ag4z9_m3xy4t",
+        "type": "Payment",
+        "content": "Paid in full on Jul 31, 2026, 115 days after install",
+        "createdAt": "2026-07-31T18:41:00.213Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-03-27T21:40:00.290Z",
+    "updatedAt": "2026-07-31T18:41:00.213Z",
+    "paidInFullDate": "2026-07-31",
+    "listingCheckedAt": "2026-07-31T18:41:00.202Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mupk1dhq_d9erwi",
+    "name": "Priyanka Keever",
+    "phone": "555-017-5450",
+    "email": "priyanka.keever@example.com",
+    "address": "1584 Specimen Way, Holly Springs, NC 27540",
+    "zillowUrl": "https://www.zillow.com/homes/1584-Specimen-Way,-Holly-Springs,-NC-27540_rb/",
+    "salesperson": "Camila Ortiz",
+    "installDate": "2026-10-08",
+    "contractTotal": 12265.49,
+    "jobId": "job_muot3vwo_qy6ixt",
+    "clientId": "c_mugzzfxa_709bcp",
+    "signToken": "vpmk7hkyf4",
+    "payments": [
+      {
+        "id": "p_mupk1dhr_nbe70t",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-10-01T13:13:11.055Z"
+      }
+    ],
+    "listingStatus": "Under Contract",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mupk1dht_r6ge2y",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-01T13:13:11.057Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mvb468t2_j5dewf",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-10-16T15:20:00.278Z",
+        "createdBy": "Priya Raman"
+      },
+      {
+        "id": "a_mwqjb6rn_7drwkj",
+        "type": "Listing",
+        "content": "Listing changed from For Sale to Under Contract",
+        "createdAt": "2026-11-21T15:00:00.131Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-10-01T13:13:11.055Z",
+    "updatedAt": "2026-11-21T15:00:00.131Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-21T15:00:00.131Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mur6pnxb_8m1f9h",
+    "name": "Lydia Medlin",
+    "phone": "555-016-7668",
+    "email": "lydia.medlin@example.com",
+    "address": "2312 Mockingbird Example Pl, Raleigh, NC 27615",
+    "zillowUrl": "https://www.zillow.com/homes/2312-Mockingbird-Example-Pl,-Raleigh,-NC-27615_rb/",
+    "salesperson": "Nate Brooks",
+    "installDate": "2026-10-26",
+    "contractTotal": 8774.48,
+    "jobId": "job_mur4fg53_p4v9rs",
+    "clientId": "c_mufjmb4v_ocupb4",
+    "signToken": "mw9a9g22yh",
+    "payments": [
+      {
+        "id": "p_mur6pnxb_5bxuxn",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-10-02T16:35:42.047Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mur6pnxe_0vxwpp",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-02T16:35:42.050Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mw54izl5_83pooq",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-06T15:23:00.137Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-10-02T16:35:42.047Z",
+    "updatedAt": "2026-11-06T15:23:00.137Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-06T15:23:00.137Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_musfjf3p_diuf35",
+    "name": "Callum Albright",
+    "phone": "555-017-3068",
+    "email": "callum.albright@example.com",
+    "address": "1622 Fictional Creek Dr, Holly Springs, NC 27540",
+    "zillowUrl": "https://www.zillow.com/homes/1622-Fictional-Creek-Dr,-Holly-Springs,-NC-27540_rb/",
+    "salesperson": "Grace Holloway",
+    "installDate": "2026-10-12",
+    "contractTotal": 6404.21,
+    "jobId": "job_murn038o_teh5ux",
+    "clientId": "c_mucujiu1_ugzcfk",
+    "signToken": "pvrmtrzbm7",
+    "payments": [
+      {
+        "id": "p_musfjf3p_uu4hnc",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-10-03T13:30:33.397Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_musfjf3t_4fo74j",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-03T13:30:33.401Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mvgtm2pt_7m98ki",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-10-20T15:11:00.161Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-10-03T13:30:33.397Z",
+    "updatedAt": "2026-10-20T15:11:00.161Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-10-20T15:11:00.161Z",
+    "listingCheckedBy": "Priya Raman"
+  },
+  {
+    "id": "d_mv58hcs1_9mxbe4",
+    "name": "Leah Nifong",
+    "phone": "555-019-3028",
+    "email": "leah.nifong@example.com",
+    "address": "4680 Sampleview Ter, Raleigh, NC 27609",
+    "zillowUrl": "https://www.zillow.com/homes/4680-Sampleview-Ter,-Raleigh,-NC-27609_rb/",
+    "salesperson": "Camila Ortiz",
+    "installDate": "2026-10-22",
+    "contractTotal": 3367.11,
+    "jobId": "job_mv4h45i4_6b2uw9",
+    "clientId": "c_musue16q_elzl87",
+    "signToken": "qq8nru5mrg",
+    "payments": [
+      {
+        "id": "p_mv58hcs1_hrgsj7",
+        "amount": 100,
+        "date": null,
+        "note": "Down payment",
+        "createdBy": "Grace Holloway",
+        "createdAt": "2026-10-12T12:34:00.049Z"
+      }
+    ],
+    "listingStatus": "For Sale",
+    "closedDate": null,
+    "notes": "",
+    "activities": [
+      {
+        "id": "a_mv58hcs3_u4giyw",
+        "type": "Note",
+        "content": "Added automatically when the job sold on the $100 Down program.",
+        "createdAt": "2026-10-12T12:34:00.051Z",
+        "createdBy": "Grace Holloway"
+      },
+      {
+        "id": "a_mw0u65az_emqxj2",
+        "type": "Listing",
+        "content": "Listing changed from Not Checked to For Sale",
+        "createdAt": "2026-11-03T15:22:00.155Z",
+        "createdBy": "Priya Raman"
+      }
+    ],
+    "createdAt": "2026-10-12T12:34:00.049Z",
+    "updatedAt": "2026-11-03T15:22:00.155Z",
+    "paidInFullDate": null,
+    "listingCheckedAt": "2026-11-03T15:22:00.155Z",
+    "listingCheckedBy": "Priya Raman"
+  }
+]

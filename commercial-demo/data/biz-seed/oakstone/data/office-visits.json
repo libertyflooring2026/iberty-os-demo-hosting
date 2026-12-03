@@ -1,0 +1,1458 @@
+[
+  {
+    "id": "ov_mbtfr8ls_ddslxj",
+    "office": "Eno River Demo Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-06-12",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-06-12T13:50:00.016Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mbzidlxm_uqlp7d",
+    "office": "Ninth Street Sample Homes",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-06-16",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-06-16T19:50:00.011Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mcevd0lj_9w3nvr",
+    "office": "Hillside Example Partners",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v94_2d2x5i",
+        "name": "Dale Lanier",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-06-27",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-06-27T13:50:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mct6u45j_zn1rqx",
+    "office": "Ninth Street Sample Homes",
+    "location": "Durham",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-07-07",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-07-07T14:20:00.007Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mct6u45l_hrue1v",
+    "office": "Hillside Example Partners",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-07-07",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-07-07T14:20:00.009Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mdd701hk_tyh5ik",
+    "office": "Eno River Demo Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-07-21",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-07-21T14:20:00.008Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mdyptk5i_lafsbe",
+    "office": "Hillside Example Partners",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-08-05",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-08-05T15:50:00.006Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_me30545j_js52s0",
+    "office": "Triangle Placeholder Group",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-08-08",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-08-08T15:50:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_me7ago5i_26r3kj",
+    "office": "Hillside Example Partners",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-08-11",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-08-11T15:50:00.006Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mfcyt0lo_yvo77p",
+    "office": "Ninth Street Sample Homes",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-09-09",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-09-09T19:50:00.012Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mflby2dj_nhclee",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-09-15",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-09-15T16:20:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mfoebtxn_l6xwvr",
+    "office": "Bull City Example Realty",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v9b_ay5q7u",
+        "name": "Grant Ashworth",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-09-17",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-09-17T19:50:00.011Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mg9h2n9j_ljq8p1",
+    "office": "Ninth Street Sample Homes",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-10-02",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-10-02T13:50:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mg9lcytm_f77ube",
+    "office": "Eno River Demo Realty",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v8z_4l9rtv",
+        "name": "Tasha Durham-Ray",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-10-02",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-10-02T15:50:00.010Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mgl9gfa3_0qsgiz",
+    "office": "Eno River Demo Realty",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v8z_4l9rtv",
+        "name": "Tasha Durham-Ray",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-10-10",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-10-10T19:50:00.027Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mhjm611o_zsxxa8",
+    "office": "Eno River Demo Realty",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-11-03",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-11-03T20:50:00.012Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mhyz5fq6_g7e089",
+    "office": "Ninth Street Sample Homes",
+    "location": "Durham",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-11-14",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-11-14T14:50:00.030Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mi9c3d1m_8jpitx",
+    "office": "Triangle Placeholder Group",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-11-21",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-11-21T20:50:00.010Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_miop2rpw_9wukly",
+    "office": "Ninth Street Sample Homes",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-12-02",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-12-02T14:50:00.020Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_miq4imdr_baidzj",
+    "office": "Hillside Example Partners",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-12-03",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-12-03T14:50:00.015Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_miq8sxxn_27hsuk",
+    "office": "Hillside Example Partners",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2025-12-03",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2025-12-03T16:50:00.011Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mk1mwp1j_t3sjdf",
+    "office": "Bull City Example Realty",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v9b_ay5q7u",
+        "name": "Grant Ashworth",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-01-05",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-01-05T20:50:00.007Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mkln2mdm_6w1jrp",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-01-19",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-01-19T20:50:00.010Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mkx2lfpj_ac1dsf",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-01-27",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-01-27T20:50:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mlfnbidl_k6tpbh",
+    "office": "Eno River Demo Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-02-09",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-02-09T20:50:00.009Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mlpbm39k_gbeexz",
+    "office": "Triangle Placeholder Group",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va1_346mpz",
+        "name": "Meredith Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-02-16",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-02-16T15:20:00.008Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mltkv2dm_uigwhe",
+    "office": "Triangle Placeholder Group",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-02-19",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-02-19T14:50:00.010Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mm9bs0ll_8os6b2",
+    "office": "Triangle Placeholder Group",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va1_346mpz",
+        "name": "Meredith Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-03-02",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-03-02T15:20:00.009Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mmdl0zpi_ddy8yx",
+    "office": "Triangle Placeholder Group",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-03-05",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-03-05T14:50:00.006Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mmfdbt2g_w2oxgb",
+    "office": "Eno River Demo Realty",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v8z_4l9rtv",
+        "name": "Tasha Durham-Ray",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-03-06",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-03-06T20:50:00.040Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mntblglp_7pdbdb",
+    "office": "Hillside Example Partners",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-04-10",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-04-10T19:50:00.013Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mnxdcdhk_ttb235",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-04-13",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-04-13T15:50:00.008Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mo7lzz9h_ttvbhz",
+    "office": "Eno River Demo Realty",
+    "location": "Morrisville",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-04-20",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-04-20T19:50:00.005Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mosoqslq_5aecnj",
+    "office": "Ninth Street Sample Homes",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-05-05",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-05-05T13:50:00.014Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mp4h4km3_njkqxs",
+    "office": "Eno River Demo Realty",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v8z_4l9rtv",
+        "name": "Tasha Durham-Ray",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-05-13",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-05-13T19:50:00.027Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mpmozolj_utws9q",
+    "office": "Ninth Street Sample Homes",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-05-26",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-05-26T13:50:00.007Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mqgtiw5u_7utv77",
+    "office": "Triangle Placeholder Group",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-06-16",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-06-16T15:50:00.018Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mqkzk4p2_yrem8j",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-06-19",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-06-19T13:50:00.134Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mqpay9hs_ytw0wf",
+    "office": "Ninth Street Sample Homes",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-06-22",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-06-22T14:20:00.016Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_mrja4kme_9w9p9d",
+    "office": "Hillside Example Partners",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-07-13",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-07-13T13:50:00.038Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mrpcqxxy_tbd91l",
+    "office": "Triangle Placeholder Group",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v83_i132e2",
+        "name": "Paul Satterfield",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9q_m6tsvk",
+        "name": "Hollis Gaskins",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va1_346mpz",
+        "name": "Meredith Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-07-17",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-07-17T19:50:00.023Z",
+    "createdBy": "Avery Calloway"
+  },
+  {
+    "id": "ov_ms3o81hy_2kvjwx",
+    "office": "Ninth Street Sample Homes",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8va4_h8p9c7",
+        "name": "Javier Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-07-27",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-07-27T20:20:00.022Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_msxblytn_zprhbb",
+    "office": "Eno River Demo Realty",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-08-17",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-08-17T14:20:00.011Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mt1kuxyl_cwntcr",
+    "office": "Ninth Street Sample Homes",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vag_ebrmx1",
+        "name": "Shauna Ledford",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9f_x8lr9a",
+        "name": "Lacey Ormond",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-08-20",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-08-20T13:50:00.045Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mtbp885o_dsj84l",
+    "office": "Hillside Example Partners",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v94_2d2x5i",
+        "name": "Dale Lanier",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-08-27",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-08-27T15:50:00.012Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mtj304lo_vtm2a6",
+    "office": "Hillside Example Partners",
+    "location": "Chapel Hill",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v94_2d2x5i",
+        "name": "Dale Lanier",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-09-01",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-09-01T19:50:00.012Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mtvl3txx_rqltcc",
+    "office": "Eno River Demo Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-09-10",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-09-10T13:50:00.021Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mu1f5k87_ah2nj1",
+    "office": "Bull City Example Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Brought coffee; talked about listing prep.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v9b_ay5q7u",
+        "name": "Grant Ashworth",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-09-14",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-09-14T15:50:00.103Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_muppn1i3_w6rnhl",
+    "office": "Bull City Example Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v9b_ay5q7u",
+        "name": "Grant Ashworth",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-10-01",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-10-01T15:50:00.027Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mv10vja1_5e6xm3",
+    "office": "Hillside Example Partners",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-10-09",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-10-09T13:50:00.025Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mv9ydlys_jyhg9y",
+    "office": "Hillside Example Partners",
+    "location": "Hillsborough",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8vac_su84oo",
+        "name": "Trent Bynum",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9m_quawm1",
+        "name": "Brenda Harrelson",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-10-15",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-10-15T19:50:00.052Z",
+    "createdBy": "Dana Whitfield"
+  },
+  {
+    "id": "ov_mvzhvglv_egt9vm",
+    "office": "Eno River Demo Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Dropped off sample boards and program flyers.",
+    "people": [
+      {
+        "realtorId": "r_mbat8va8_ktb93n",
+        "name": "Opal Gurganus",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v9w_q1yvl8",
+        "name": "Curtis Fogleman",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      },
+      {
+        "realtorId": "r_mbat8v8z_4l9rtv",
+        "name": "Tasha Durham-Ray",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-11-02",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-11-02T16:50:00.019Z",
+    "createdBy": "Jordan Prescott"
+  },
+  {
+    "id": "ov_mwjdr2fa_fibqqg",
+    "office": "Bull City Example Realty",
+    "location": "Durham",
+    "website": "",
+    "note": "Left Seller’s Solutions info for the team meeting.",
+    "people": [
+      {
+        "realtorId": "r_mbat8v9b_ay5q7u",
+        "name": "Grant Ashworth",
+        "phone": "",
+        "email": "",
+        "cardPhotoId": null
+      }
+    ],
+    "visitedAt": "2026-11-16",
+    "photoKey": "",
+    "photoIds": [],
+    "createdAt": "2026-11-16T14:50:00.070Z",
+    "createdBy": "Jordan Prescott"
+  }
+]

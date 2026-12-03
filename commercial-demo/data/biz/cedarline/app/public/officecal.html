@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="lfs-token" content="__FEED_TOKEN__">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Liberty OS Calendar Sync</title>
+<meta name="description" content="Every Cedarline estimate, measure, install and delivery in your own phone calendar. Tap to add it once; it stays up to date.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedarline Floors & Design">
+<meta property="og:title" content="Liberty OS Calendar Sync">
+<meta property="og:description" content="Every Cedarline estimate, measure, install and delivery in your own phone calendar. Tap to add it once; it stays up to date.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Liberty OS Calendar Sync">
+<meta name="twitter:description" content="Every Cedarline estimate, measure, install and delivery in your own phone calendar. Tap to add it once; it stays up to date.">
+<style>
+:root{--navy:#0f2742;--green:#0f7a3d;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+.hd{background:var(--navy);color:#fff;padding:22px 16px 20px}
+.hd .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.hd h1{margin:4px 0 4px;font-size:22px}.hd p{margin:0;opacity:.88;font-size:14px;line-height:1.4}
+.wrap{padding:14px 12px;max-width:640px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 8px;color:var(--navy)}
+ul{margin:0;padding:0;list-style:none}
+li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;color:#374151;padding:5px 0}
+li i{font-style:normal;flex:none;width:22px;text-align:center}
+.lead{font-size:14px;color:#374151;line-height:1.5;margin:0 0 12px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:14px;border-radius:10px;border:0;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.ev{display:flex;gap:8px;margin:10px 0 0;font-size:13px;color:#374151}
+.ev div{flex:1;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:8px 10px;background:#fafafa;line-height:1.35}
+.ev b{display:block;font-size:13.5px;color:var(--ink)}
+details{margin-top:6px;font-size:14px;line-height:1.5;color:#374151}
+summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}
+details p{margin:6px 0 10px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="hd"><div class="k">Cedarline Floors & Design</div><h1>Liberty OS Calendar Sync</h1><p>Every job on our schedule, in the calendar you already use.</p></div>
+<div class="wrap">
+  <div class="card">
+    <h2>What this does for you</h2>
+    <ul>
+      <li><i>📅</i><span>Shows <b>every estimate, measure, install and delivery</b> on the Cedarline schedule right in your phone or computer calendar. No need to open the app to check the day.</span></li>
+      <li><i>🔄</i><span><b>Updates itself.</b> When a job is added, moved or cancelled in the Liberty OS app, your calendar follows (usually within an hour or two).</span></li>
+      <li><i>📍</i><span>Each event has the <b>customer, phone, address</b>, who it’s with, the job or quote number, and a tap-to-open <b>work order</b> on installs.</span></li>
+      <li><i>👀</i><span>It’s <b>view-only</b>. Add and change jobs in the Liberty OS app; edits made in your calendar don’t go back.</span></li>
+    </ul>
+    <div class="ev"><div><b>Installation – Sample Customer</b>Job #214 · Installer: Rafael<br>Tap to open the work order</div><div><b>Measurement – Sample Customer</b>Salesperson: Grace<br>123 Main St, Durham NC</div></div>
+  </div>
+  <div class="card">
+    <h2>Add it to your calendar (one time)</h2>
+    <p class="lead">Pick the one you use. After that, you’re done.</p>
+    <a class="btn" id="ios" href="#">iPhone / Mac Calendar</a>
+    <a class="btn alt" id="goog" href="#" target="_blank" rel="noopener">Google Calendar / Gmail</a>
+    <button class="btn alt" id="copy" type="button">Copy link for Outlook</button>
+    <details><summary>Step by step</summary>
+      <p><b>iPhone:</b> tap <b>iPhone / Mac Calendar</b>, then <b>Subscribe</b>.</p>
+      <p><b>Android / Gmail:</b> tap <b>Google Calendar</b>, then <b>Add</b>. It shows up in the Google Calendar app on your phone after a minute.</p>
+      <p><b>Outlook:</b> tap <b>Copy link for Outlook</b>. In Outlook go to Calendar → Add calendar → Subscribe from web → paste the link → Import.</p>
+    </details>
+    <div class="note">Calendar apps refresh on their own schedule, so a brand-new job can take a little while to show. Keep this link to yourself and don’t post it anywhere public: it shows customer names, phone numbers and addresses.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var mt=document.querySelector('meta[name=lfs-token]'), tk=mt&&/^[a-f0-9]{32}$/.test(mt.content)?mt.content:'';
+  var m=tk?[0,tk]:location.pathname.match(/\/cal\/([a-f0-9]{32})/i); if(!m)return;
+  var feed=location.origin+'/cal/'+m[1]+'.ics', web=feed.replace(/^https?:/,'webcal:');
+  document.getElementById('ios').href=web;
+  document.getElementById('goog').href='https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web);
+  function toast(t){var e=document.getElementById('toast');e.textContent=t;e.className='toast on';setTimeout(function(){e.className='toast';},2400);}
+  document.getElementById('copy').onclick=function(){
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(feed).then(function(){toast('Link copied. Paste it into Outlook.');},function(){toast('Could not copy. Try again.');}); return; } }catch(e){}
+    var t=document.createElement('textarea'); t.value=feed; document.body.appendChild(t); t.select(); try{document.execCommand('copy');toast('Link copied. Paste it into Outlook.');}catch(e){toast('Could not copy.');} t.remove();
+  };
+})();
+</script>
+</body>
+</html>

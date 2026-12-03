@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Work Order</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16202a;--mute:#5d6b79;--line:#e3e8ee;--brand:#12508f;--ok:#0f7a3d;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e8edf2;--mute:#9aa8b6;--line:#26323f;--brand:#6fb1f0;--ok:#4cc27f;--warn:#f0b35f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:20px 0 8px}
+.brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+h1{font-size:24px;margin:4px 0 2px;line-height:1.15}
+.sub{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}
+.row .l{color:var(--mute);flex:none}
+.row .v{text-align:right;font-weight:600;min-width:0;overflow-wrap:anywhere}
+a.act{display:block;text-align:center;padding:13px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;margin:8px 0}
+a.act.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+button.act{display:block;width:100%;text-align:center;padding:14px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;border:0;font-size:16px;margin:8px 0;cursor:pointer;font-family:inherit}
+button.act.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.pay{font-size:34px;font-weight:800;color:var(--ok);letter-spacing:-.01em}
+.paysub{color:var(--mute);font-size:13px}
+.pl{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;color:var(--mute)}
+.mgroup{font-size:12px;font-weight:700;color:var(--brand);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.mgroup:first-of-type{margin-top:0}
+.mat{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.mat input{width:22px;height:22px;margin-top:2px;flex:none}
+.mat .t{flex:1;min-width:0}
+.mat .t b{display:block;font-weight:600;overflow-wrap:anywhere}
+.mat .t small{color:var(--mute);display:block}
+.mat .q{font-weight:800;white-space:nowrap;text-align:right}
+.mat input:checked ~ .t b{text-decoration:line-through;color:var(--mute)}
+.room{border-top:1px solid var(--line);padding:12px 0}
+.room:first-of-type{border-top:0;padding-top:0}
+.room h3{margin:0;font-size:17px}
+.room .meta{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12.5px;font-weight:650;padding:4px 9px;border-radius:999px;background:rgba(18,80,143,.1);color:var(--brand)}
+.chip.warn{background:rgba(180,83,9,.12);color:var(--warn)}
+.note{background:rgba(180,83,9,.09);border-left:3px solid var(--warn);padding:8px 10px;border-radius:6px;font-size:14px;margin:6px 0;white-space:pre-wrap}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:3px 0}
+.empty{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:8px;margin:12px 0 0}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--brand);color:#fff}
+.sec{font-weight:700;margin:10px 0 6px;font-size:13px}
+.drawing{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.drawing .wcs{font-size:13px}
+.signoff{display:flex;gap:18px}
+.so{flex:1;display:flex;align-items:flex-end;gap:8px;font-size:13px;color:var(--mute)}
+.so i{flex:1;border-bottom:1.5px solid var(--mute);height:22px}
+.msg{text-align:center;color:var(--mute);padding:60px 20px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
+
+/* on the job: arrive / leave + photos */
+.site h2{display:flex;justify-content:space-between;gap:8px}
+.st{border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.4;margin-bottom:10px;background:rgba(18,80,143,.08)}
+.st.on{background:rgba(15,122,61,.12);color:var(--ok);font-weight:650}
+.st.done{background:rgba(15,122,61,.12);color:var(--ok);font-weight:650}
+.st.warn{background:rgba(180,83,9,.1);color:var(--warn)}
+.st small{display:block;font-weight:500;color:var(--mute);margin-top:2px}
+button.big{display:block;width:100%;padding:18px;border-radius:14px;border:0;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;background:var(--ok)}
+button.big.leave{background:#b4380f}
+button.big:disabled{opacity:.55}
+.linkbtn{background:none;border:0;color:var(--brand);font:inherit;font-size:14px;padding:10px 4px;cursor:pointer;text-decoration:underline}
+.phead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.phead select{flex:1 1 140px;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.addph{flex:1 1 140px;display:block;text-align:center;padding:13px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.addph input{display:none}
+.hint{color:var(--mute);font-size:13px;line-height:1.4;margin:4px 0 10px}
+.pairs{display:flex;flex-direction:column;gap:12px;margin:8px 0}
+.pair{border:1px solid var(--line);border-radius:12px;padding:8px}
+.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair .cap{font-size:12px;color:var(--mute);margin-top:6px}
+.ph{position:relative;display:block;padding:0;border:0;background:#0001;border-radius:8px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .tag{position:absolute;left:6px;top:6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff}
+.ph .tag.before{background:#b4380f}.ph .tag.after{background:#0f7a3d}.ph .tag.progress{background:#12508f}.ph .tag.none{background:#6b7280}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.gh{font-size:12px;font-weight:700;color:var(--brand);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.ov{position:fixed;inset:0;background:rgba(10,15,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:10px}
+.sheet{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 8px;font-size:18px}
+.seg{display:flex;gap:8px;margin:8px 0}
+.seg button{flex:1;padding:14px 4px;border-radius:12px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font-weight:800;font-size:17px;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--brand);color:#fff}
+.sheet .full{display:block;width:100%;padding:14px;border-radius:12px;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;background:var(--brand);color:#fff}
+.sheet .full.ok{background:var(--ok)}.sheet .full.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}.sheet .full.del{background:transparent;color:#b91c1c;border:1.5px solid #b91c1c}
+.sheet img.big{width:100%;border-radius:10px;display:block;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;z-index:60}
+.toast.on{opacity:1}
+@media print{.site{display:none!important}}
+@media print{body{background:#fff;color:#000}.tabs,.act,.noprint{display:none!important}.card{break-inside:avoid;border-color:#bbb}.mat input{appearance:auto}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="msg">Loading work order…</div></div>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var tok=(location.pathname.match(/\/wo\/([a-z0-9]{10})/)||[])[1]||'';
+  var D=null, view='main';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function money(n){ return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function when(j){
+    if(!j.start)return '';
+    var s=new Date(j.start); if(isNaN(s))return '';
+    var d=s.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    if(j.allDay)return d+' (all day)';
+    var t=s.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}), e=j.end?new Date(j.end):null;
+    return d+' · '+t+((e&&!isNaN(e)&&e>s)?' – '+e.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'');
+  }
+  function isPaint(){ return !!(D&&D.kind==='paint'); }   // a caulk & paint job: its own work order, nothing to pull
+  function row(l,v){ return v?'<div class="row"><span class="l">'+esc(l)+'</span><span class="v">'+v+'</span></div>':''; }
+  function mapsUrl(a){ return 'https://maps.google.com/?q='+encodeURIComponent(a); }
+  function tabs(on){
+    var t=[['main',isPaint()?'Paint work order':'Work order']]; if(!isPaint())t.push(['pick','Pick ticket']); if(D.carpet&&!isPaint())t.push(['carpet','Carpet cuts']);
+    return '<div class="tabs noprint">'+t.map(function(x){ return '<button data-v="'+x[0]+'"'+(x[0]===on?' class="on"':'')+'>'+x[1]+'</button>'; }).join('')+'</div>';
+  }
+  // The pick ticket: one printable sheet for whoever pulls the material at the warehouse.
+  function pick(){
+    var j=D.job||{}, mats=D.materials||[], h='';
+    h+='<header><div class="brand">Cedarline Floors & Design · Pick ticket</div><h1>'+esc(j.client||'Install')+'</h1><div class="sub">'+esc(when(j))+'</div></header>';
+    h+=tabs('pick');
+    h+='<div class="card"><h2>Job</h2>'+row('Address',esc(j.address))+row('Installer',esc(j.installer))+row('Job #',esc(j.jobNo))+row('Quote #',esc(j.quoteNo||D.quoteNo))+row('Sold by',esc(j.salesperson))+row('Option',esc(D.optionName))+'</div>';
+    h+='<div class="card"><h2>Materials to pull</h2>';
+    if(!mats.length)h+='<div class="empty">Nothing listed yet.</div>';
+    else{
+      var groups=[], by={};
+      mats.forEach(function(m){ var g=m.group||'Materials'; if(!by[g]){by[g]=[];groups.push(g);} by[g].push(m); });
+      var n=0;
+      groups.forEach(function(g){
+        if(!(groups.length===1&&g==='Materials'))h+='<div class="mgroup">'+esc(g)+'</div>';
+        by[g].forEach(function(m){
+          var id='p'+(n++);
+          h+='<label class="mat"><input type="checkbox" id="'+id+'" data-k="'+id+'"><span class="t"><b>'+esc(m.label)+'</b>'+(m.detail?'<small>'+esc(m.detail)+'</small>':'')+'</span><span class="q">'+esc(m.qty)+(m.unit?' '+esc(m.unit):'')+'</span></label>';
+        });
+      });
+    }
+    h+='</div>';
+    if(D.notes)h+='<div class="card"><h2>Notes</h2><div style="white-space:pre-wrap">'+esc(D.notes)+'</div></div>';
+    h+='<div class="card signoff"><div class="so"><span>Pulled by</span><i></i></div><div class="so"><span>Date</span><i></i></div></div>';
+    h+='<button class="act ghost noprint" onclick="window.print()">Print this pick ticket</button>';
+    h+='<div class="foot">Updated '+esc(D.builtAt?new Date(D.builtAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'</div>';
+    return h;
+  }
+  function main(){
+    var j=D.job||{}, h='';
+    h+='<header><div class="brand">Cedarline Floors & Design · '+(isPaint()?'Paint work order':'Work order')+'</div><h1>'+esc(j.client||(isPaint()?'Paint job':'Install'))+'</h1><div class="sub">'+esc(when(j))+'</div>'+(j.salesperson?'<div class="sub">Sold by '+esc(j.salesperson)+'</div>':'')+'</header>';
+    h+=tabs('main');
+    h+='<div id="jobsite" class="site"></div>';
+    if(isPaint()&&(D.other||[]).length)h+='<div class="card"><h2>\uD83C\uDFA8 The painting</h2><ul class="plain">'+D.other.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
+    // job
+    h+='<div class="card"><h2>The job</h2>';
+    if(j.address)h+='<a class="act" href="'+esc(mapsUrl(j.address))+'">🗺 '+esc(j.address)+'</a>';
+    if(j.phone)h+='<a class="act ghost" href="tel:'+esc(String(j.phone).replace(/[^0-9+]/g,''))+'">📞 Call '+esc(j.phone)+'</a>';
+    h+=row(isPaint()?'Painter':'Installer',esc(j.installer))+row('Job #',esc(j.jobNo))+row('Quote #',esc(j.quoteNo||D.quoteNo))+row('Sold by',esc(j.salesperson))+row('Option',esc(D.optionName));
+    if(j.notes)h+='<div class="note">'+esc(j.notes)+'</div>';
+    h+='</div>';
+    // pay
+    var p=D.pay||{};
+    if(p.total>0){
+      h+='<div class="card"><h2>What this job pays</h2><div class="pay">'+money(p.total)+'</div>';
+      if(!p.overridden&&(p.lines||[]).length){ h+='<div style="margin-top:8px">'+p.lines.map(function(l){return '<div class="pl"><span>'+esc(l.label)+'</span><span>'+money(l.amount)+'</span></div>';}).join('')+'</div>'; }
+      if(p.note)h+='<div class="paysub">'+esc(p.note)+'</div>';
+      h+='</div>';
+    }
+    // materials (a paint job has none to pull)
+    var mats=D.materials||[];
+    if(!isPaint()){
+    h+='<div class="card"><h2>Pick up at the warehouse</h2>';
+    if(!mats.length)h+='<div class="empty">Nothing listed.</div>';
+    else{
+      var groups=[], by={};
+      mats.forEach(function(m){ var g=m.group||'Materials'; if(!by[g]){by[g]=[];groups.push(g);} by[g].push(m); });
+      var n=0;
+      groups.forEach(function(g){
+        h+='<div class="mgroup">'+esc(g)+'</div>';
+        by[g].forEach(function(m){
+          var id='m'+(n++);
+          h+='<label class="mat"><input type="checkbox" id="'+id+'" data-k="'+id+'"><span class="t"><b>'+esc(m.label)+'</b>'+(m.detail?'<small>'+esc(m.detail)+'</small>':'')+'</span><span class="q">'+esc(m.qty)+(m.unit?' '+esc(m.unit):'')+'</span></label>';
+        });
+      });
+    }
+    h+='</div>';
+    }
+    // rooms
+    var rooms=D.rooms||[];
+    h+='<div class="card"><h2>'+(isPaint()?'Rooms on this job':'Rooms to install')+'</h2>';
+    if(!rooms.length)h+='<div class="empty">No rooms listed.</div>';
+    rooms.forEach(function(r){
+      h+='<div class="room"><h3>'+esc(r.name)+'</h3><div class="meta">'+esc([r.dims,r.sy?r.sy+' SY':(r.sf?r.sf+' SF':'')].filter(Boolean).join(' · '))+'</div>';
+      h+='<div style="font-weight:600">'+esc(r.flooring)+'</div>';
+      var chips='';
+      if(r.install)chips+='<span class="chip">'+esc(r.install)+'</span>';
+      if(r.removal&&!/^none$/i.test(r.removal))chips+='<span class="chip warn">Remove: '+esc(r.removal)+'</span>';
+      if(r.furniture&&/^yes/i.test(r.furniture))chips+='<span class="chip warn">Furniture to move</span>';
+      if(r.appliances)chips+='<span class="chip warn">'+esc(r.appliances)+'</span>';
+      if(r.subfloor)chips+='<span class="chip">Subfloor: '+esc(r.subfloor)+'</span>';
+      if(chips)h+='<div class="chips">'+chips+'</div>';
+      if(r.existing)h+='<div class="meta">Existing: '+esc(r.existing)+'</div>';
+      (r.conditions||[]).forEach(function(c){ h+='<div class="note">'+esc(c)+'</div>'; });
+      if((r.trims||[]).length)h+='<div class="meta">Trim: '+esc(r.trims.join(' · '))+'</div>';
+      if(r.notes)h+='<div class="note">'+esc(r.notes)+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+    // stairs
+    if((D.stairs||[]).length){
+      h+='<div class="card"><h2>Stairs</h2>'+D.stairs.map(function(s){ return '<div class="row"><span class="l">'+esc(s.type)+'</span><span class="v">'+esc(s.steps)+' steps</span></div>'+(s.detail?'<div class="meta" style="color:var(--mute);font-size:13px">'+esc(s.detail)+'</div>':''); }).join('')+'</div>';
+    }
+    if(!isPaint()&&(D.other||[]).length)h+='<div class="card"><h2>Also on this job</h2><ul class="plain">'+D.other.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
+    if(D.notes)h+='<div class="card"><h2>Notes</h2><div style="white-space:pre-wrap">'+esc(D.notes)+'</div></div>';
+    h+='<button class="act ghost noprint" onclick="window.print()">Print this work order</button>';
+    h+='<div class="foot">Updated '+esc(D.builtAt?new Date(D.builtAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+' · Questions? Call the office.</div>';
+    return h;
+  }
+  function carpet(){
+    var c=D.carpet||{}, h='';
+    h+='<header><div class="brand">Cedarline Floors & Design · Work order</div><h1>Carpet cuts &amp; layouts</h1><div class="sub">'+esc((D.job||{}).client||'')+'</div></header>';
+    h+=tabs('carpet');
+    if((c.summary||[]).length)h+='<div class="card"><h2>Carpet summary</h2>'+c.summary.map(function(t){return '<div class="row"><span class="v" style="text-align:left">'+esc(t)+'</span></div>';}).join('')+'</div>';
+    h+='<div class="card"><h2>Roll cut sheet</h2><div class="drawing">'+(c.cutHtml||'<div class="empty">No cut sheet.</div>')+'</div></div>';
+    h+='<div class="card"><h2>Room layouts &amp; seams</h2><div class="drawing">'+(c.layoutHtml||'<div class="empty">No room layouts.</div>')+'</div></div>';
+    h+='<button class="act ghost noprint" onclick="window.print()">Print</button>';
+    return h;
+  }
+  function paint(){
+    app.innerHTML=(view==='carpet'&&D.carpet)?carpet():(view==='pick'?pick():main());
+    // remembered "picked up" ticks, per work order, on this phone only
+    var key='wo_'+tok+(view==='pick'?'_pick':''), saved={}; try{ saved=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
+    [].forEach.call(app.querySelectorAll('.mat input'),function(b){ b.checked=!!saved[b.getAttribute('data-k')]; b.onchange=function(){ saved[b.getAttribute('data-k')]=b.checked; try{ localStorage.setItem(key,JSON.stringify(saved)); }catch(e){} }; });
+    [].forEach.call(app.querySelectorAll('.tabs button'),function(b){ b.onclick=function(){ view=b.getAttribute('data-v'); paint(); window.scrollTo(0,0); }; });
+    if(view==='main')renderSite();
+  }
+
+  // ===================== ON THE JOB: arrive / leave + photos =====================
+  var S=null, busy=false, upl=null, ticker=null;      // S = what the server says: { job, photos, rooms }
+  function toast(m){ var t=document.getElementById('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); } t.textContent=m; t.className='toast on'; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.className='toast'; },3200); }
+  function jpost(path,body){
+    body=Object.assign({t:tok},body||{});
+    return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok,j:j}; }); },function(){ return {ok:false,j:{message:'No signal. Try again in a moment.'}}; });
+  }
+  function loadSite(){ return fetch('/api/jobsite?t='+encodeURIComponent(tok)).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); }).then(function(x){ if(x.ok&&x.j&&x.j.job){ S=x.j; renderSite(); } }).catch(function(){}); }
+  function took(x,okMsg){ busy=false; if(x.ok&&x.j&&x.j.job){ S=x.j; if(okMsg)toast(okMsg); } else toast((x.j&&x.j.message)||'That didn’t work. Try again.'); renderSite(); }
+  function fmtT(iso){ var d=new Date(iso); return isNaN(d)?'':d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+  function dur(ms){ var m=Math.max(0,Math.round(ms/60000)), h=Math.floor(m/60); return h?(h+' h '+(m%60)+' m'):(m+' m'); }
+  function siteMs(j){ var t=0; (j.sessions||[]).forEach(function(s){ if(s.abandoned)return; var a=Date.parse(s.in), b=s.out?Date.parse(s.out):(j.onSite&&s===lastOpen(j)?Date.now():NaN); if(isFinite(a)&&isFinite(b))t+=Math.max(0,b-a); }); return t; }
+  function lastOpen(j){ var ss=j.sessions||[]; for(var i=ss.length-1;i>=0;i--){ if(!ss[i].out&&!ss[i].abandoned)return ss[i]; } return null; }
+  function tagName(k){ return k==='before'?'Before':k==='after'?'After':k==='progress'?'Progress':'Not sorted'; }
+  function ph(p){ return '<button class="ph" data-id="'+esc(p.id)+'" aria-label="'+esc(tagName(p.kind))+' photo"><img loading="lazy" src="/jobphoto/'+esc(p.id)+'/t" alt=""><span class="tag '+(p.kind||'none')+'">'+tagName(p.kind)+'</span></button>'; }
+  function siteHTML(){
+    if(!S)return '<div class="card"><h2>On the job</h2><div class="empty">Loading…</div></div>';
+    var j=S.job, h='<div class="card noprint"><h2>On the job</h2>';
+    if(j.complete){
+      h+='<div class="st done">✓ Job finished<small>'+esc(dur(siteMs(j)))+' on site'+(j.completedAt?' · done at '+esc(fmtT(j.completedAt)):'')+'</small></div><div class="empty" style="margin:6px 0 2px;text-align:left">Saved to your completed installs. You can see it and what it pays on your Cedarline schedule page.</div><button class="linkbtn" id="js-reopen">Not finished? Open it again</button>';
+    } else if(j.onSite){
+      h+='<div class="st on">On site since '+esc(fmtT(j.openSince))+'<small id="js-clock">'+esc(dur(siteMs(j)))+' so far</small></div><button class="big leave" id="js-leave"'+(busy?' disabled':'')+'>I’m leaving</button>';
+    } else {
+      var past=(j.sessions||[]).filter(function(s){return s.out&&!s.abandoned;}).length;
+      if(j.needsReview)h+='<div class="st warn">An earlier visit was never closed. The office will fix the times. Tap below to start again.</div>';
+      else if(past)h+='<div class="st">Back for another visit?<small>'+past+(past===1?' visit':' visits')+' so far · '+esc(dur(siteMs(j)))+' on site</small></div>';
+      else h+='<div class="hint" style="margin-top:0">Tap when you get to the job. It tracks your hours so we can plan installs better.</div>';
+      h+='<button class="big" id="js-arrive"'+(busy?' disabled':'')+'>I’ve arrived</button>';
+    }
+    h+='<h2 style="margin-top:18px">Job photos</h2>';
+    h+='<div class="hint">Take <b>before</b> photos when you get here, <b>progress</b> photos as you go, and <b>after</b> photos when you finish. The app sorts them for you from the time each was taken, and lines up each before with its after.</div>';
+    var rooms=S.rooms||[];
+    h+='<div class="phead">'+(rooms.length?'<select id="js-room"><option value="">Which room? (optional)</option>'+rooms.map(function(r){return '<option>'+esc(r)+'</option>';}).join('')+'</select>':'')+
+      '<label class="addph">📷 Add photos<input type="file" id="js-file" accept="image/*" multiple></label></div>';
+    if(upl)h+='<div class="st">Sending photo '+upl.done+' of '+upl.total+'…</div>';
+    var G=S.photos||{pairs:[]};
+    if(G.pairs&&G.pairs.length){
+      h+='<div class="gh">Before &amp; after</div><div class="pairs">'+G.pairs.map(function(x){
+        return '<div class="pair"><div class="two">'+ph(x.before)+ph(x.after)+'</div>'+(x.before.room?'<div class="cap">'+esc(x.before.room)+'</div>':'')+(x.conf==='low'?'<div class="cap">Matched by the order they were taken. Tap a photo if it’s the wrong spot.</div>':'')+'</div>';
+      }).join('')+'</div>';
+    }
+    [['before','Before'],['progress','Progress'],['after','After'],['unsorted','Not sorted yet']].forEach(function(g){
+      var a=G[g[0]]||[]; if(a.length)h+='<div class="gh">'+g[1]+' ('+a.length+')</div><div class="grid3">'+a.map(ph).join('')+'</div>';
+    });
+    if(!G.total)h+='<div class="empty">No photos yet.</div>';
+    return h+'</div>';
+  }
+  function renderSite(){
+    var el=document.getElementById('jobsite'); if(!el)return;
+    el.innerHTML=siteHTML();
+    var a=document.getElementById('js-arrive'); if(a)a.onclick=askCrew;
+    var l=document.getElementById('js-leave'); if(l)l.onclick=askLeave;
+    var r=document.getElementById('js-reopen'); if(r)r.onclick=function(){ if(busy)return; busy=true; jpost('/api/jobsite/reopen').then(function(x){ took(x,'Job opened again'); }); };
+    var f=document.getElementById('js-file'); if(f)f.onchange=function(){ var rm=(document.getElementById('js-room')||{}).value||''; sendPhotos(f.files,rm); };
+    [].forEach.call(el.querySelectorAll('.ph'),function(b){ b.onclick=function(){ openPhoto(b.getAttribute('data-id')); }; });
+    clearInterval(ticker);
+    if(S&&S.job&&S.job.onSite)ticker=setInterval(function(){ var c=document.getElementById('js-clock'); if(c)c.textContent=dur(siteMs(S.job))+' so far'; },30000);
+  }
+  function sheet(html,onClose){
+    var ov=document.createElement('div'); ov.className='ov'; ov.innerHTML='<div class="sheet">'+html+'</div>';
+    ov.onclick=function(e){ if(e.target===ov){ ov.remove(); if(onClose)onClose(); } };
+    document.body.appendChild(ov); return ov;
+  }
+  function askCrew(){
+    if(busy)return;
+    var crew=1; try{ crew=Math.min(8,Math.max(1,parseInt(localStorage.getItem('wo_crew'),10)||1)); }catch(e){}
+    var ov=sheet('<h3>Starting the job</h3><div>How many people are working this job today?</div><div class="seg" id="cw">'+[1,2,3,4].map(function(n){return '<button data-n="'+n+'"'+(n===crew?' class="on"':'')+'>'+n+'</button>';}).join('')+'</div><button class="full ok" id="cgo">Start the clock</button><button class="full ghost" id="cno">Cancel</button>');
+    [].forEach.call(ov.querySelectorAll('#cw button'),function(b){ b.onclick=function(){ crew=parseInt(b.getAttribute('data-n'),10); [].forEach.call(ov.querySelectorAll('#cw button'),function(x){ x.className=(x===b?'on':''); }); }; });
+    ov.querySelector('#cno').onclick=function(){ ov.remove(); };
+    ov.querySelector('#cgo').onclick=function(){ ov.remove(); try{ localStorage.setItem('wo_crew',String(crew)); }catch(e){} busy=true; renderSite(); jpost('/api/jobsite/arrive',{crew:crew}).then(function(x){ took(x,'Clock started. Have a good one!'); }); };
+  }
+  function askLeave(){
+    if(busy)return;
+    var ov=sheet('<h3>Leaving the job</h3><div>Is the job finished?</div><button class="full ok" id="ldone">Yes, the job is finished</button><button class="full" id="lback">No, I’m coming back</button><button class="full ghost" id="lno">Cancel</button>');
+    ov.querySelector('#lno').onclick=function(){ ov.remove(); };
+    function go(done){ ov.remove(); busy=true; renderSite(); jpost('/api/jobsite/leave',{done:done}).then(function(x){ took(x,done?'Job finished and saved to your installs. Thank you!':'Time saved. See you next visit.'); }); }
+    ov.querySelector('#ldone').onclick=function(){ go(true); };
+    ov.querySelector('#lback').onclick=function(){ go(false); };
+  }
+  function openPhoto(id){
+    var all=[]; var G=S.photos||{}; (G.pairs||[]).forEach(function(x){ all.push(x.before,x.after); }); ['before','progress','after','unsorted'].forEach(function(k){ (G[k]||[]).forEach(function(p){ all.push(p); }); });
+    var p=all.filter(function(x){return x.id===id;})[0]; if(!p)return;
+    var rooms=S.rooms||[];
+    var ov=sheet('<img class="big" src="/jobphoto/'+esc(p.id)+'" alt=""><div class="hint" style="margin:0 0 6px">Sorted as <b>'+esc(tagName(p.kind))+'</b>'+(p.kindSrc==='installer'?' (you set this)':' from when it was taken')+'. Change it if that’s wrong:</div>'+
+      '<div class="seg" id="kn">'+[['before','Before'],['progress','Progress'],['after','After']].map(function(k){ return '<button data-k="'+k[0]+'"'+(p.kind===k[0]&&p.kindSrc==='installer'?' class="on"':'')+'>'+k[1]+'</button>'; }).join('')+'</div>'+
+      (rooms.length?'<select id="pr" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px"><option value="">Room (optional)</option>'+rooms.map(function(r){return '<option'+(r===p.room?' selected':'')+'>'+esc(r)+'</option>';}).join('')+'</select>':'')+
+      '<button class="full ghost" id="pauto">Let the app decide again</button><button class="full del" id="pdel">Delete this photo</button><button class="full ghost" id="pclose">Close</button>');
+    function upd(body){ ov.remove(); jpost('/api/jobsite/photo/update',Object.assign({id:p.id},body)).then(function(x){ took(x,'Saved'); }); }
+    [].forEach.call(ov.querySelectorAll('#kn button'),function(b){ b.onclick=function(){ upd({kind:b.getAttribute('data-k')}); }; });
+    var pr=ov.querySelector('#pr'); if(pr)pr.onchange=function(){ upd({room:pr.value}); };
+    ov.querySelector('#pauto').onclick=function(){ upd({kind:''}); };
+    ov.querySelector('#pdel').onclick=function(){ if(!confirm('Delete this photo?'))return; ov.remove(); jpost('/api/jobsite/photo/delete',{id:p.id}).then(function(x){ took(x,'Photo deleted'); }); };
+    ov.querySelector('#pclose').onclick=function(){ ov.remove(); };
+  }
+
+  // ---- reading a photo's own details (when and where it was taken) ----
+  function readExif(file){
+    return file.slice(0,262144).arrayBuffer().then(function(buf){
+      var v=new DataView(buf), out={};
+      try{
+        if(v.byteLength<12||v.getUint16(0)!==0xFFD8)return out;
+        var off=2;
+        while(off+4<v.byteLength){
+          var m=v.getUint16(off); if((m&0xFF00)!==0xFF00)break;
+          if(m===0xFFE1&&v.getUint32(off+4)===0x45786966){ tiff(v,off+10,out); break; }
+          off+=2+v.getUint16(off+2);
+        }
+      }catch(e){}
+      return out;
+    }).catch(function(){ return {}; });
+  }
+  function tiff(v,t,out){
+    var le=v.getUint16(t)===0x4949;
+    function u16(o){ return v.getUint16(o,le); } function u32(o){ return v.getUint32(o,le); }
+    if(u16(t+2)!==42)return;
+    function entries(ifd,cb){ var n=u16(ifd); for(var i=0;i<n&&i<200;i++){ var e=ifd+2+i*12; cb(u16(e),u16(e+2),u32(e+4),e+8); } }
+    function ascii(cnt,vo){ var p=cnt>4?t+u32(vo):vo, s=''; for(var i=0;i<cnt-1;i++)s+=String.fromCharCode(v.getUint8(p+i)); return s; }
+    function rat3(vo){ var p=t+u32(vo), r=[]; for(var i=0;i<3;i++){ var d=u32(p+i*8+4); r.push(d?u32(p+i*8)/d:0); } return r[0]+r[1]/60+r[2]/3600; }
+    var exif=0, gps=0, dt='';
+    entries(t+u32(t+4),function(tag,ty,cnt,vo){ if(tag===0x8769)exif=t+u32(vo); else if(tag===0x8825)gps=t+u32(vo); else if(tag===0x0132&&ty===2)dt=ascii(cnt,vo); });
+    if(exif)entries(exif,function(tag,ty,cnt,vo){ if(tag===0x9003&&ty===2)dt=ascii(cnt,vo); });
+    var m=/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/.exec(dt||'');
+    if(m){ var d=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]); if(!isNaN(d))out.takenAt=d.toISOString(); }
+    if(gps){
+      var la=null, lo=null, lr='N', or='E';
+      entries(gps,function(tag,ty,cnt,vo){ if(tag===1)lr=ascii(cnt,vo); else if(tag===2)la=rat3(vo); else if(tag===3)or=ascii(cnt,vo); else if(tag===4)lo=rat3(vo); });
+      if(la!=null&&lo!=null&&(la||lo))out.gps={lat:(lr==='S'?-1:1)*la,lon:(or==='W'?-1:1)*lo};
+    }
+  }
+  // ---- shrink, make a preview, and a 64-bit "look" fingerprint (so a before can be matched to its after) ----
+  function processImage(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){
+        try{
+          var W=img.naturalWidth, H=img.naturalHeight, k=Math.min(1,1600/Math.max(W,H)), c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(W*k)); c.height=Math.max(1,Math.round(H*k)); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          var data=c.toDataURL('image/jpeg',0.8);
+          var tk=Math.min(1,360/Math.max(W,H)), t=document.createElement('canvas'); t.width=Math.max(1,Math.round(W*tk)); t.height=Math.max(1,Math.round(H*tk)); t.getContext('2d').drawImage(img,0,0,t.width,t.height);
+          var g=document.createElement('canvas'); g.width=9; g.height=8; var gx=g.getContext('2d'); gx.drawImage(img,0,0,9,8);
+          var px=gx.getImageData(0,0,9,8).data, gray=[]; for(var i=0;i<72;i++)gray.push(0.299*px[i*4]+0.587*px[i*4+1]+0.114*px[i*4+2]);
+          var bits=''; for(var y=0;y<8;y++)for(var x=0;x<8;x++)bits+=gray[y*9+x]>gray[y*9+x+1]?'1':'0';
+          var hex=''; for(var b=0;b<64;b+=4)hex+=parseInt(bits.substr(b,4),2).toString(16);
+          URL.revokeObjectURL(url);
+          resolve({data:data,thumb:t.toDataURL('image/jpeg',0.7),w:c.width,h:c.height,hash:hex});
+        }catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+      img.src=url;
+    });
+  }
+  function sendPhotos(files,room){
+    files=[].slice.call(files||[]).filter(function(f){ return /^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name); });
+    if(!files.length)return;
+    upl={done:0,total:files.length}; renderSite();
+    var failed=0, chain=Promise.resolve();
+    files.forEach(function(f){
+      chain=chain.then(function(){
+        return Promise.all([readExif(f),processImage(f)]).then(function(r){
+          var ex=r[0], im=r[1];
+          var body={name:f.name,data:im.data,thumb:im.thumb,w:im.w,h:im.h,hash:im.hash,room:room||'',takenAt:ex.takenAt||(f.lastModified?new Date(f.lastModified).toISOString():''),takenSrc:ex.takenAt?'exif':'file',gps:ex.gps||null};
+          return jpost('/api/jobsite/photo',body);
+        }).then(function(x){ upl.done++; if(x.ok&&x.j&&x.j.job){ S=x.j; } else failed++; renderSite(); },function(){ failed++; upl.done++; renderSite(); });
+      });
+    });
+    chain.then(function(){ upl=null; renderSite(); toast(failed?(failed+' photo'+(failed===1?'':'s')+' didn’t go through. Try those again.'):(files.length===1?'Photo added':files.length+' photos added')); });
+  }
+  if(!tok){ app.innerHTML='<div class="msg">This work order link is not valid.</div>'; return; }
+  fetch('/api/workorders/public?t='+encodeURIComponent(tok)).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); }).then(function(x){
+    if(!x.ok||!x.j||!x.j.data){ app.innerHTML='<div class="msg">'+esc((x.j&&x.j.message)||'This work order link is not valid.')+'</div>'; return; }
+    D=x.j.data; document.title=(D.kind==='paint'?'Paint work order — ':'Work order — ')+((D.job||{}).client||'Install');
+    if(location.hash==='#carpet'&&D.carpet)view='carpet'; else if(location.hash==='#pick'&&D.kind!=='paint')view='pick';
+    paint(); loadSite();
+  }).catch(function(){ app.innerHTML='<div class="msg">Could not load the work order. Check your connection and try again.</div>'; });
+})();
+</script>
+</body>
+</html>

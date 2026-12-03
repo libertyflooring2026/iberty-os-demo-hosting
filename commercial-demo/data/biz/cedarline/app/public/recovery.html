@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberty OS Recovery Tool</title>
+<!--
+  LIBERTY OS RECOVERY TOOL — works offline, on any computer, with no server.
+  Opens a Liberty OS backup (.tar.gz, or the encrypted .tar.gz.enc kept in off-site storage), checks every file
+  against its SHA-256 fingerprint in MANIFEST.json, shows what is inside, and saves:
+    • the decrypted backup (.tar.gz) — what a recovery is rebuilt from (see RECOVERY.md), or
+    • a TEST copy with the saved sign-in secrets left out — safe to hand over for a restore test.
+  The key and the backup never leave this computer: this page makes no network requests at all.
+  Encrypted layout (src/backupCrypt.js): "LBK1" + 12-byte IV + AES-256-GCM ciphertext + 16-byte tag.
+-->
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#0f172a;--muted:#5b6475;--line:#e2e8f0;--strong:#cbd5e1;--accent:#1d4ed8;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--code:#eef2f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--surface:#111a2e;--ink:#e5e7eb;--muted:#9aa4b5;--line:#1f2a40;--strong:#334155;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--code:#1b2540}}
+:root[data-theme="dark"]{--bg:#0b1120;--surface:#111a2e;--ink:#e5e7eb;--muted:#9aa4b5;--line:#1f2a40;--strong:#334155;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--code:#1b2540}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-weight:600;margin:10px 0 6px}
+input[type=file],input[type=password]{width:100%;padding:10px;border:1.5px solid var(--strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+button{padding:11px 16px;border-radius:10px;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;min-height:44px}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+.dim{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap}
+#log div{margin:3px 0}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Liberty OS Recovery Tool</h1>
+  <p class="sub">Opens and checks a Liberty OS backup on this computer. Works without internet. Nothing you choose or type here leaves this computer.</p>
+
+  <div class="card">
+    <h2>1. Choose the backup</h2>
+    <input type="file" id="file" accept=".gz,.enc,application/gzip,application/octet-stream">
+    <div class="dim" style="margin-top:6px">From Cloudflare R2: <code>liberty-os/backups/…tar.gz.enc</code> (encrypted). From the app’s Download button: <code>…tar.gz</code>.</div>
+    <div id="keybox" hidden>
+      <label for="key">Backup key (64 characters, from your password manager)</label>
+      <input type="password" id="key" autocomplete="off" spellcheck="false">
+      <div class="dim" id="fp"></div>
+    </div>
+    <div class="row"><button class="pri" id="go" disabled>Open and check</button></div>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <h2>2. What’s inside</h2>
+    <div id="log"></div>
+    <div id="summary"></div>
+    <div class="row" id="saves" hidden>
+      <button id="saveFull">Save the decrypted backup (.tar.gz)</button>
+      <button id="saveTest">Save a test copy (confidential — sign-in material removed)</button>
+    </div>
+    <div class="dim" id="savenote" hidden style="margin-top:8px">The decrypted backup contains everything, including saved sign-ins — keep it private and delete it when the recovery is done. The test copy removes all sign-in material (Imported and Google connections, the team sign-in secret and every PIN hash) but is still <b>confidential</b>: it contains customer names, addresses, quotes, payments and photos. Share it only for a restore test and delete it afterwards.</div>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+var SECRET_FILES=['data/jobber/connection.json','data/jobber/oauth_pending.json','app/.google-tokens.json'], SECRET_FILE_RE=/^app\/(?:.+\/)?\.env(?!\.example$)(\..+)?$/;
+var CONFIDENTIAL='CONFIDENTIAL — this test copy still contains customer names, addresses, phone numbers, quotes, signed quotes, payments and photos, and the customer-facing link codes of quotes, photos and work orders (which open those pages on the live site). Sign-in material is removed. Keep it private and delete it after the test.';
+// sign-in material inside files that must stay: the team token secret and every PIN hash + salt
+var CLEAN={ 'data/team.json':function(j){ return cleanTeam(j); },
+  'data/calendar.json':function(j){ if(j&&j.tokens){ delete j.tokens; return ['calendar feed link codes']; } return []; },
+  'data/installer_busy.json':function(j){ var n=0, ins=(j&&j.installers)||{}; Object.keys(ins).forEach(function(k){ if(ins[k]&&Object.prototype.hasOwnProperty.call(ins[k],'url')){ delete ins[k].url; n++; } }); return n?['installers’ private calendar links']:[]; } };
+function cleanTeam(j){ var gone=[]; if(j&&Object.prototype.hasOwnProperty.call(j,'secret')){ delete j.secret; gone.push('secret'); } var n=0; ((j&&j.employees)||[]).forEach(function(e){ ['pinHash','pinSalt'].forEach(function(k){ if(e&&Object.prototype.hasOwnProperty.call(e,k)){ delete e[k]; n++; } }); }); if(n)gone.push('every PIN hash + salt'); return gone; }
+var $=function(id){ return document.getElementById(id); };
+var state={ file:null, gz:null, entries:null, manifest:null, top:'' };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function log(ok,msg){ var d=document.createElement('div'); d.innerHTML=(ok===true?'<span class="ok">✓</span> ':ok===false?'<span class="bad">✗</span> ':'• ')+msg; $('log').appendChild(d); }
+function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+function keyBytes(){ var h=String($('key').value||'').trim().toLowerCase(); if(!/^[0-9a-f]{64}$/.test(h))return null; var b=new Uint8Array(32); for(var i=0;i<32;i++)b[i]=parseInt(h.substr(i*2,2),16); return b; }
+function isEnc(){ return state.file && /\.enc$/i.test(state.file.name); }
+function ready(){ $('go').disabled=!state.file||(isEnc()&&!keyBytes()); }
+$('file').addEventListener('change',function(){ state.file=this.files[0]||null; $('keybox').hidden=!isEnc(); ready(); });
+$('key').addEventListener('input',function(){
+  ready(); var k=keyBytes(); if(!k){ $('fp').textContent=''; return; }
+  crypto.subtle.digest('SHA-256',k).then(function(d){ $('fp').innerHTML='Key fingerprint <span class="mono">'+hex(d).slice(0,16)+'</span> — it should match the fingerprint on the Backups screen and in the backup’s <code>.manifest.json</code>.'; });
+});
+function gunzip(bytes){ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+function gzip(bytes){ return new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+function str(b){ var s=new TextDecoder().decode(b); var z=s.indexOf('\0'); return z>=0?s.slice(0,z):s; }
+function readTar(t){
+  var out=[], off=0, longName=null;
+  while(off+512<=t.length){
+    var h=t.subarray(off,off+512); var empty=true; for(var i=0;i<512;i++){ if(h[i]){ empty=false; break; } }
+    if(empty){ off+=512; continue; }
+    var name=str(h.subarray(0,100)), prefix=str(h.subarray(345,500)), size=parseInt(str(h.subarray(124,136)).trim()||'0',8), type=String.fromCharCode(h[156]||48);
+    var start=off+512; off=start+Math.ceil(size/512)*512;
+    if(type==='L'){ longName=str(t.subarray(start,start+size)); continue; }
+    var full=longName||((prefix?prefix+'/':'')+name); longName=null;
+    if(type==='0'||type==='\0') out.push({ name:full, start:start, size:size });
+  }
+  return out;
+}
+function go(){
+  $('go').disabled=true; $('out').hidden=false; $('log').innerHTML=''; $('summary').innerHTML=''; $('saves').hidden=true; $('savenote').hidden=true;
+  var t0=performance.now();
+  state.file.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf);
+    log(null,'Read '+esc(state.file.name)+' ('+(bytes.length/1048576).toFixed(1)+' MB)');
+    if(!isEnc()) return bytes;
+    if(!(bytes[0]===76&&bytes[1]===66&&bytes[2]===75&&bytes[3]===49)) throw new Error('This is not a Liberty OS encrypted backup.');
+    return crypto.subtle.importKey('raw',keyBytes(),{name:'AES-GCM'},false,['decrypt']).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(4,16),tagLength:128},k,bytes.subarray(16));
+    }).then(function(p){ log(true,'Decrypted with your key (the file is exactly as it was uploaded — any change would have been detected)'); return new Uint8Array(p); },
+      function(){ throw new Error('Could not decrypt: wrong key, or the file was changed or is incomplete.'); });
+  }).then(function(gz){
+    state.gz=gz; return gunzip(gz);
+  }).then(function(tar){
+    var entries=readTar(tar); state.tar=tar; state.entries=entries;
+    state.top=(entries[0]&&entries[0].name.split('/')[0])||'';
+    var m=entries.filter(function(e){ return e.name===state.top+'/MANIFEST.json'; })[0];
+    if(!m) throw new Error('No MANIFEST.json in this backup (very old format).');
+    state.manifest=JSON.parse(new TextDecoder().decode(tar.subarray(m.start,m.start+m.size)));
+    log(true,'Unpacked '+entries.length+' files');
+    var byName={}; entries.forEach(function(e){ byName[e.name.slice(state.top.length+1)]=e; });
+    var files=state.manifest.files||[], i=0, bad=[], missing=[];
+    return new Promise(function(resolve){
+      (function next(){
+        if(i>=files.length) return resolve({bad:bad,missing:missing});
+        var f=files[i++], e=byName[f.path];
+        if(!e){ missing.push(f.path); return next(); }
+        if(e.size!==f.size){ bad.push(f.path); return next(); }
+        crypto.subtle.digest('SHA-256',tar.subarray(e.start,e.start+e.size)).then(function(d){ if(hex(d)!==f.sha256)bad.push(f.path); if(i%200===0)$('fp').textContent=''; next(); });
+      })();
+    });
+  }).then(function(r){
+    var m=state.manifest, n=(m.files||[]).length;
+    log(!r.bad.length&&!r.missing.length,'Every file matches its SHA-256 fingerprint — '+n+' checked'+(r.missing.length?', <b>'+r.missing.length+' missing</b>':'')+(r.bad.length?', <b>'+r.bad.length+' different</b>: '+esc(r.bad.slice(0,5).join(', ')):''));
+    var c=m.consistency;
+    log(c?true:false,c?'Taken as one moment in time ('+esc(new Date(m.snapshotAt).toLocaleString())+'; app paused '+esc(c.pausedMs)+' ms)':'Made before point-in-time snapshots — make a newer backup if you can');
+    (m.warnings||[]).forEach(function(w){ log(false,'<span class="warn">Warning:</span> '+esc(w)); });
+    if(m.testCopy) log(null,'This is a TEST copy — left out: '+esc((m.redacted||[]).map(function(x){ return x.path; }).join(', ')));
+    var rows=Object.keys(m.counts||{}).map(function(k){ var v=m.counts[k]; return '<tr><td>'+esc(k)+'</td><td class="n">'+esc(typeof v==='number'?v.toLocaleString():v)+'</td></tr>'; }).join('');
+    $('summary').innerHTML='<p class="dim" style="margin:12px 0 6px">App version <span class="mono">'+esc(m.appVersion||'unknown')+'</span> · made by '+esc(m.madeBy||'')+' ('+esc(m.reason||'')+') · '+(m.dataFiles||0)+' data files + '+(m.appFiles||0)+' app files · checked in '+((performance.now()-t0)/1000).toFixed(1)+' s</p><table>'+rows+'</table>';
+    window.__recovery={ verified:!r.bad.length&&!r.missing.length, checked:n, counts:m.counts, testCopy:!!m.testCopy };
+    $('saves').hidden=false; $('savenote').hidden=false; $('saveTest').disabled=!!m.testCopy;
+  }).catch(function(e){ log(false,esc(e.message||String(e))); window.__recovery={ error:e.message||String(e) }; }).then(function(){ $('go').disabled=false; });
+}
+$('go').addEventListener('click',go);
+function save(bytes,name){ var u=URL.createObjectURL(new Blob([bytes],{type:'application/gzip'})); var a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },60000); }
+$('saveFull').addEventListener('click',function(){ save(state.gz,state.top+'.tar.gz'); });
+
+// ---- tar writer for the test copy ----
+function octal(n,len){ var s=n.toString(8); return '7000000000001'.slice(0,len-1-s.length)+s+'\0'; }
+function header(name,size,type){
+  var enc=new TextEncoder(), b=new Uint8Array(512), nb=enc.encode(name), prefix=new Uint8Array(0);
+  if(nb.length>100){
+    var i=name.lastIndexOf('/');
+    while(i>0&&(enc.encode(name.slice(i+1)).length>100||enc.encode(name.slice(0,i)).length>155))i=name.lastIndexOf('/',i-1);
+    if(i<=0)return null;
+    prefix=enc.encode(name.slice(0,i)); nb=enc.encode(name.slice(i+1));
+  }
+  var put=function(s,at){ var x=typeof s==='string'?enc.encode(s):s; b.set(x.subarray(0,Math.min(x.length,512-at)),at); };
+  put(nb,0); put(octal(420,8),100); put(octal(0,8),108); put(octal(0,8),116); put(octal(size,12),124); put(octal(Math.floor(Date.now()/1000),12),136);
+  put('        ',148); put(type||'0',156); put('ustar\0',257); put('00',263); put(prefix,345);
+  var sum=0; for(var k=0;k<512;k++)sum+=b[k]; put(octal(sum,7)+' ',148); return b;
+}
+function tarOf(items){
+  var parts=[], pad=function(n){ var r=n%512; if(r)parts.push(new Uint8Array(512-r)); };
+  items.forEach(function(it){
+    var h=header(it.name,it.data.length);
+    if(!h){ var nb=new TextEncoder().encode(it.name+'\0'); parts.push(header('././@LongLink',nb.length,'L')); parts.push(nb); pad(nb.length); h=header(it.name.slice(0,99),it.data.length); }
+    parts.push(h); parts.push(it.data); pad(it.data.length);
+  });
+  parts.push(new Uint8Array(1024));
+  var len=parts.reduce(function(s,p){ return s+p.length; },0), out=new Uint8Array(len), o=0;
+  parts.forEach(function(p){ out.set(p,o); o+=p.length; }); return out;
+}
+$('saveTest').addEventListener('click',function(){
+  var m=JSON.parse(JSON.stringify(state.manifest)), top=state.top+'-TEST-COPY-CONFIDENTIAL', items=[], redacted=[], newFiles=[];
+  var byPath={}; (m.files||[]).forEach(function(f){ byPath[f.path]=f; });
+  var jobs=state.entries.filter(function(e){ return !/\/MANIFEST\.(json|txt)$/.test(e.name); }).map(function(e){
+    var p=e.name.slice(state.top.length+1), data=state.tar.subarray(e.start,e.start+e.size);
+    if(/\/CONFIDENTIAL\.txt$/.test(e.name)) return Promise.resolve(null);
+    if(SECRET_FILES.indexOf(p)>=0||SECRET_FILE_RE.test(p)){ redacted.push({path:p,action:'left out',why:'saved sign-in tokens'}); return Promise.resolve(null); }
+    var cleaner=CLEAN[p];
+    if(cleaner){ var j; try{ j=JSON.parse(new TextDecoder().decode(data)); }catch(x){ return Promise.reject(new Error('Could not read '+p+' to remove its sign-in material — no test copy was made.')); } var gone=cleaner(j); if(gone.length){ data=new TextEncoder().encode(JSON.stringify(j,null,2)); redacted.push({path:p,action:'removed: '+gone.join(', '),why:'sign-in / private link material'}); } }
+    return crypto.subtle.digest('SHA-256',data).then(function(d){ items.push({name:top+'/'+p,data:data}); if(byPath[p])newFiles.push({path:p,size:data.length,sha256:hex(d)}); });
+  });
+  Promise.all(jobs).then(function(){
+    var order={}; (m.files||[]).forEach(function(f,i){ order[f.path]=i; });
+    newFiles.sort(function(a,b){ return order[a.path]-order[b.path]; });
+    items.sort(function(a,b){ return (order[a.name.slice(top.length+1)]||0)-(order[b.name.slice(top.length+1)]||0); });
+    m.files=newFiles; m.testCopy=true; m.confidential=CONFIDENTIAL; m.redacted=(m.redacted||[]).concat(redacted); m.root=top; m.testCopyMadeAt=new Date().toISOString(); m.testCopyMadeBy='Liberty OS Recovery Tool';
+    m.dataFiles=newFiles.filter(function(f){ return f.path.indexOf('data/')===0; }).length; m.appFiles=newFiles.filter(function(f){ return f.path.indexOf('app/')===0; }).length;
+    m.bytes=newFiles.reduce(function(s,f){ return s+f.size; },0);
+    // record counts don't involve the secrets, except the file totals, which drop by the files left out
+    // file totals drop by the files left out (same folder labels as the server's record counter)
+    var FOLDERS={'quote_shares/':'signed + shared quote pages','client_photos/':'client photo files','installers/':'installer files','work_orders/':'work order files','knowledge/files/':'knowledge PDF files','jobber/':'Imported mirror files','rollmaster/':'Catalog catalog files'};
+    redacted.filter(function(r){ return r.action==='left out'&&r.path.indexOf('data/')===0; }).forEach(function(r){
+      var rel=r.path.slice(5); if(m.counts&&m.counts['all files']!=null) m.counts['all files']-=1;
+      Object.keys(FOLDERS).forEach(function(f){ var k=FOLDERS[f]; if(rel.indexOf(f)===0&&m.counts&&m.counts[k]!=null){ m.counts[k]-=1; if(!m.counts[k]){ delete m.counts[k]; delete m.counts[k+' (MB)']; } } });
+    });
+    items.push({name:top+'/MANIFEST.json',data:new TextEncoder().encode(JSON.stringify(m,null,1))});
+    items.push({name:top+'/MANIFEST.txt',data:new TextEncoder().encode(CONFIDENTIAL+'\n\nLiberty OS backup — TEST COPY made by the Recovery Tool from '+state.top+'\nLeft out: '+redacted.map(function(r){ return r.path+' ('+r.action+')'; }).join('; ')+'\n')});
+    items.push({name:top+'/CONFIDENTIAL.txt',data:new TextEncoder().encode(CONFIDENTIAL+'\n')});
+    return gzip(tarOf(items));
+  }).then(function(gz){ save(gz,top+'.tar.gz'); log(true,'Test copy saved: '+esc(top)+'.tar.gz — left out '+esc(redacted.map(function(r){ return r.path; }).join(', '))+'. <b>Confidential:</b> it still holds customer and payment data.'); }).catch(function(e){ log(false,esc(e.message||String(e))); });
+});
+})();
+</script>
+</body>
+</html>

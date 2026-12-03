@@ -1,0 +1,33 @@
+[
+  {
+    "documentId": "doc_mx6r3hg1_80486f",
+    "docKey": "handbook",
+    "title": "Cedarline Consultant Handbook",
+    "documentType": "operating_manual",
+    "version": "2026.12.02",
+    "status": "active",
+    "effectiveDate": "2026-12-02",
+    "uploadedAt": "2026-12-02T23:22:16.465Z",
+    "uploadedBy": null,
+    "originalFilename": "handbook.pdf",
+    "pageCount": 2,
+    "chunkCount": 3,
+    "allowedRoles": [
+      "owner",
+      "manager",
+      "flooring_consultant",
+      "office"
+    ],
+    "embedded": false,
+    "extractor": "pdftotext",
+    "error": null,
+    "diagnostics": {
+      "extractor": "pdftotext",
+      "chars": 2207,
+      "poppler": {
+        "available": true,
+        "path": "pdftotext"
+      }
+    }
+  }
+]

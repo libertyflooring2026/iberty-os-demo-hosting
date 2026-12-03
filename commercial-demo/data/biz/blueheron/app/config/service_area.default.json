@@ -1,0 +1,40 @@
+{
+  "name": "",
+  "counties": [
+    {
+      "name": "Durham",
+      "state": "NC"
+    },
+    {
+      "name": "Orange",
+      "state": "NC"
+    },
+    {
+      "name": "Wake",
+      "state": "NC"
+    },
+    {
+      "name": "Chatham",
+      "state": "NC"
+    },
+    {
+      "name": "New Hanover",
+      "state": "NC"
+    },
+    {
+      "name": "Brunswick",
+      "state": "NC"
+    },
+    {
+      "name": "Pender",
+      "state": "NC"
+    },
+    {
+      "name": "Onslow",
+      "state": "NC"
+    }
+  ],
+  "cities": [],
+  "zips": [],
+  "notes": "Demo service area: the counties the demo businesses work in (fictional businesses, real public counties)."
+}
