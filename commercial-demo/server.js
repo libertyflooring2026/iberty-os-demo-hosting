@@ -47,7 +47,12 @@ function rateLimited(ip) {
   return arr.length > max;
 }
 
+// The savings calculator has one implementation, on the website (commercial-site/public/calc.js); the packaged demo carries a copy.
+const CALC = [path.join(__dirname, '..', 'commercial-site', 'public', 'calc.js'), path.join(__dirname, 'public', 'vendor', 'calc.js')].filter(function (f) { return fs.existsSync(f); })[0];
 function serveStatic(req, res, urlPath) {
+  if (urlPath === '/calc.js' && CALC) {
+    return fs.readFile(CALC, function (err, buf) { if (err) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-cache' }); res.end(buf); });
+  }
   let rel = urlPath === '/' || urlPath === '/join' || urlPath === '/app' ? '/index.html' : urlPath;
   const file = path.normalize(path.join(PUBLIC, rel));
   if (file.indexOf(PUBLIC) !== 0) { res.writeHead(403); return res.end(); }

@@ -649,6 +649,34 @@
   });
 
   // ---------- public site ----------
+  // Software savings calculator: the website's one implementation (window.LibertyCalc, /calc.js). Only the visitor's numbers.
+  function roiSection() {
+    var f = function (name, label, ph, mode) { return '<div class="field"><label for="roi_' + name + '">' + label + '</label><input id="roi_' + name + '" name="' + name + '" inputmode="' + (mode || 'decimal') + '" placeholder="' + ph + '" autocomplete="off"></div>'; };
+    return '<section class="site-sec" id="roi"><h2>How fast it pays for itself</h2><p class="muted">Enter what you pay for software today. Nothing is estimated for you.</p>' +
+      '<div class="grid g2" style="margin-top:16px;align-items:start"><form class="card" id="roiForm" novalidate>' +
+      f('currentMonthly', 'Your flooring software today ($ per month)', 'e.g. 650') +
+      '<div class="grid g2" style="gap:12px">' + f('perUserMonthly', 'Per-user fees ($ per user, per month)', 'e.g. 45') + f('users', 'Number of users', 'e.g. 6', 'numeric') + '</div>' +
+      f('otherMonthly', 'Other software Liberty OS replaces ($ per month)', 'e.g. scheduling, CRM, payroll add-ons') +
+      '<div class="grid g2" style="gap:12px">' + f('hostingMonthly', 'Hosting for Liberty OS ($ per month)', 'e.g. 25') + f('aiMonthly', 'AI usage ($ per month)', 'e.g. 20') + '</div>' +
+      '<div class="field"><label for="roi_plan">Innovation Network (optional)</label><select id="roi_plan" name="plan">' + window.LibertyCalc.ORDER.map(function (k) { var p = window.LibertyCalc.PLANS[k]; return '<option value="' + k + '">' + esc(p.label) + (p.monthly ? ' · $' + p.monthly + '/month' : '') + '</option>'; }).join('') + '</select></div>' +
+      '</form><div id="roiOut"></div></div></section>';
+  }
+  function bindRoi(hosted) {
+    var form = document.getElementById('roiForm'), out = document.getElementById('roiOut'); if (!form || !out || !window.LibertyCalc) return;
+    var usd = function (n) { return (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); };
+    var save = function (n) { return n >= 0 ? '<div class="value" style="color:var(--green,#067647)">' + usd(n) + '</div><div class="note">saved</div>' : '<div class="value" style="color:#b42318">' + usd(n) + '</div><div class="note">costs more than today</div>'; };
+    var when = function (m) { return m == null ? 'Not within 10 years' : m <= 24 ? m + ' month' + (m === 1 ? '' : 's') : (m / 12).toFixed(1) + ' years'; };
+    var run = function () {
+      var v = {}; [].forEach.call(form.elements, function (el) { if (el.name) v[el.name] = String(el.value).replace(/[$,\s]/g, ''); });
+      var r = window.LibertyCalc.compute(v, hosted ? { complimentaryMonths: 0 } : null);
+      var s = r.scenarios.filter(function (x) { return x.plan === (v.plan || 'none'); })[0] || r.scenarios[0];
+      if (!(r.current.monthly > 0)) { out.innerHTML = '<div class="card"><p class="muted" style="margin:0">Enter what you pay for software today to see how fast Liberty OS pays for itself, and what you keep after 3, 5 and 8 years.</p></div>'; return; }
+      out.innerHTML = '<div class="card"><div class="kpi" style="border:0;padding:0;box-shadow:none"><div class="label">Pays for itself in</div><div class="value" style="font-size:34px">' + when(s.breakEvenMonths) + '</div><div class="note">You pay ' + usd(r.current.monthly) + ' a month today</div></div></div>' +
+        '<div class="grid g3" style="margin-top:12px">' + [['After 3 years', s.savings3], ['After 5 years', s.savings5], ['After 8 years', s.savings8]].map(function (x) { return '<div class="kpi card" style="padding:14px"><div class="label">' + x[0] + '</div>' + save(x[1]) + '</div>'; }).join('') + '</div>' +
+        '<p class="tiny soft" style="margin-top:10px">Liberty OS: $' + r.license.toLocaleString('en-US') + ' once, plus the hosting and AI costs you entered' + (s.plan !== 'none' ? ' and ' + esc(s.label) + ' membership' : '') + ', every month. Not included: data migration, training, staff time, taxes and vendor price changes. An estimate for comparison, not a guarantee.</p>';
+    };
+    form.addEventListener('input', run); form.addEventListener('change', run); form.addEventListener('submit', function (e) { e.preventDefault(); }); run();
+  }
   // What Liberty OS does, as shown on the overview (each line is a feature of the real app; B2B price lists: the commercial edition).
   var FEATURES = [
     ['Win the sale', [
@@ -695,6 +723,7 @@
       '<div class="in"><div><div class="pill" style="background:rgba(255,255,255,.12);color:#fff;margin-bottom:14px">Built by a flooring retailer, for flooring retailers</div><h1>The flooring business operating system you actually own.</h1><p class="lead">Quotes, jobs, scheduling, sales and profitability in one system — with the complete source code, so you can customize it yourself with AI. Plus a private network where independent retailers share what works, protected by territory.</p><div class="row"><a class="btn red" href="#apply">' + (H ? 'Try it yourself' : 'Apply to be a Founding Retailer') + '</a><a class="btn" href="#how" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">How it works</a></div></div>' +
       (H ? '<div class="offer"><div class="small" style="color:#c9d4ea">Perpetual ownership license</div><div class="big">$14,995 once</div><ul class="list-plain"><li>Complete editable source code</li><li>Unlimited users</li><li>No mandatory software subscription</li><li>Manufacturer B2B price lists loaded automatically</li><li>Optional Innovation Network</li><li>Competitive territory protection</li><li>Private retailer community</li></ul></div>'
         : '<div class="offer"><div class="small" style="color:#c9d4ea">Founding Retailer Program · about 10 retailers</div><div class="big">6 months free</div><ul class="list-plain"><li>No credit card required for the evaluation</li><li>No obligation to purchase</li><li>Then a one-time <strong>$14,995</strong> perpetual license</li><li>Complete editable source code</li><li>No mandatory software subscription</li><li>Optional Innovation Network, with 90 more complimentary days after purchase</li><li>Competitive territory protection</li><li>Private retailer community</li></ul></div></div>') + '</div></section>' +
+      (window.LibertyCalc ? roiSection() : '') +
       '<section class="site-sec" id="how"><h2>Everything a flooring store runs on</h2><p class="muted">Proven daily at a working flooring retailer before it was offered to anyone else. One system from the first quote to the final payment, payroll and profit.</p>' +
       FEATURES.map(function (g) { return '<h3 style="margin:26px 0 0;font-size:19px">' + g[0] + '</h3><div class="grid g3" style="margin-top:12px">' + g[1].map(function (f) { return '<div class="feature"><div class="fi">' + f[0] + '</div><h3>' + f[1] + '</h3><p class="small muted">' + f[2] + '</p></div>'; }).join('') + '</div>'; }).join('') + '</section>' +
       '<section class="site-sec" style="padding-top:0"><h2>The Innovation Network</h2><p class="muted">Optional membership. Retailers share improvements they built — privately, territory-protected or with everyone.</p><div class="grid g3" style="margin-top:20px">' +
@@ -707,6 +736,7 @@
       '<p class="muted">Applications are taken on the Liberty OS website — a separate, secure site — never inside this demonstration. Retailers can scan the QR code with their phone or use the link.</p>' +
       (S.me.publicSiteUrl ? '<div class="row" style="margin-top:14px"><a class="btn red" id="applyLink" target="_blank" rel="noopener" href="' + esc(S.me.publicSiteUrl + '/apply') + '">Open the Founding Retailer Application</a><a class="btn" target="_blank" rel="noopener" href="' + esc(S.me.publicSiteUrl + '/#calculator') + '">Software savings calculator</a><a class="btn" target="_blank" rel="noopener" href="' + esc(S.me.publicSiteUrl + '/survey') + '">2-minute retailer survey</a></div>' + '<div class="banner blue" style="margin-top:16px"><div><div class="bt">At the event</div>The QR code for the application is created once the public website is approved and published. Until then this button opens the website running on this laptop.</div></div>' : '<div class="banner blue" style="margin-top:14px"><div><div class="bt">Interested?</div>Ask the person who shared this demo about the Founding Retailer Program and the application.</div></div>')) +
       '<p class="tiny soft" style="margin-top:16px">Liberty OS is owned by Bella Ro So, Inc. Program terms, community rules, territory policy and contribution agreements are subject to legal review before commercial launch.</p></div></section></div>' + tourBar();
+    bindRoi(H);
     var t = document.getElementById('tryDemo'); if (t) t.onclick = function () { switchActor('dlr_a'); };
     var t2 = document.getElementById('tryDemo2'); if (t2) t2.onclick = function () { switchActor('dlr_a'); };
     var cos = document.getElementById('tryCos');
