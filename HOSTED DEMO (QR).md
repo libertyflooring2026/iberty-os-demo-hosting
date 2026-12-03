@@ -68,6 +68,9 @@ phone ──HTTPS──► gateway (os/gateway.js, one public port)
   passed to the app copies. The presenter screen lists the newest 25 with who is in each running demo, and **Download all
   (spreadsheet)** gives every sign-up as CSV. The container starts as root only to give that disk to the `node` user
   (`os/hosted-entry.js`), then runs as `node`.
+- **"Demo ended" screen.** Heading, message (multi-line; each line is its own paragraph), name, company, phone, e-mail and
+  website are set on the presenter screen and saved in `DEMO_LEADS_DIR/contact.json` (the Render disk), so they survive
+  restarts and deploys. Until the first save, `DEMO_CONTACT_JSON` is used. An empty field is not shown.
 - **Sign-up alerts (optional)**, sent by the gateway only. E-mail (Resend): `RESEND_API_KEY`, `DEMO_LEAD_EMAIL_TO`,
   `DEMO_LEAD_EMAIL_FROM` (an address on a domain verified in Resend). Text (Twilio): `TWILIO_ACCOUNT_SID`,
   `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `DEMO_LEAD_SMS_TO`. Use keys made for this demo, not the production app's. The

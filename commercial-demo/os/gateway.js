@@ -89,10 +89,7 @@ function load() {
   try { S = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { S = null; }
   if (!S || !S.secret) S = { secret: crypto.randomBytes(32).toString('hex'), sessions: {}, invite: null, autoRenew: true, paused: false, inviteMin: CFG.inviteMin, contact: null };
   S.sessions = S.sessions || {};
-  if (!S.contact) {
-    let c = null; try { c = JSON.parse(process.env.DEMO_CONTACT_JSON || 'null'); } catch (e) { c = null; }
-    S.contact = c || { heading: 'Thanks for trying Liberty OS', name: '', company: 'Liberty OS', phone: '', email: '', website: '', message: 'Your private demo has ended and its data has been deleted. Talk to us about running Liberty OS for your own business.' };
-  }
+  S.contact = loadContact();
   let key = process.env.DEMO_PRESENTER_KEY || '';
   const kf = path.join(HOSTED, 'presenter-key.txt');
   if (!key) { try { key = fs.readFileSync(kf, 'utf8').trim(); } catch (e) { key = ''; } }
@@ -100,6 +97,29 @@ function load() {
   S.presenterKeyHash = crypto.createHash('sha256').update(key).digest('hex');
   save();
   return key;
+}
+/** The "Demo ended" contact. Saved on the presenter screen into CONTACT_FILE (on Render: the persistent disk, next to the
+ *  sign-ups), so it survives restarts and deploys. Until it is first saved: DEMO_CONTACT_JSON, else a generic text. */
+const CONTACT_FIELDS = ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'];
+function contactFile() { return path.join(LEADS_DIR, 'contact.json'); }
+function cleanContact(b) {
+  const c = {};
+  CONTACT_FIELDS.forEach(function (k) {
+    let v = String((b && b[k]) || '').replace(/\r\n?/g, '\n');
+    v = k === 'message' ? v.split('\n').map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); }).join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 2000)
+      : v.replace(/\s+/g, ' ').trim().slice(0, 160);
+    c[k] = v;
+  });
+  return c;
+}
+function loadContact() {
+  try { return cleanContact(JSON.parse(fs.readFileSync(contactFile(), 'utf8'))); } catch (e) { if (e.code !== 'ENOENT') console.error('gateway: contact file unreadable; using the default'); }
+  let c = null; try { c = JSON.parse(process.env.DEMO_CONTACT_JSON || 'null'); } catch (e) { c = null; }
+  return cleanContact(c || { heading: 'Thanks for trying Liberty OS', company: 'Liberty OS', message: 'Your private demo has ended and its data has been deleted. Talk to us about running Liberty OS for your own business.' });
+}
+function saveContact(c) {
+  fs.mkdirSync(LEADS_DIR, { recursive: true });
+  const t = contactFile() + '.tmp'; fs.writeFileSync(t, JSON.stringify(c, null, 1), { mode: 0o600 }); fs.renameSync(t, contactFile());
 }
 let saveT = null;
 function save() { clearTimeout(saveT); saveT = null; const t = STATE_FILE + '.tmp'; fs.writeFileSync(t, JSON.stringify(S, null, 1), { mode: 0o600 }); fs.renameSync(t, STATE_FILE); }
@@ -290,7 +310,7 @@ function wantsHtml(req) { return req.method === 'GET' && /text\/html/.test(Strin
 function endedPage() {
   const c = S.contact || {};
   const line = function (label, v, href) { return v ? '<div><span class="k">' + label + '</span><br><b>' + (href ? '<a href="' + esc(href) + '">' + esc(v) + '</a>' : esc(v)) + '</b></div>' : ''; };
-  return shell('Demo ended · Liberty OS', '<div class="card" style="text-align:center"><div style="font-size:44px">⏱</div><h1>' + esc(c.heading || 'This demo has ended') + '</h1><p>' + esc(c.message || '') + '</p></div>' +
+  return shell('Demo ended · Liberty OS', '<div class="card" style="text-align:center"><div style="font-size:44px">⏱</div><h1>' + esc(c.heading || 'This demo has ended') + '</h1>' + String(c.message || '').split(/\n+/).filter(Boolean).map(function (para) { return '<p style="text-align:left">' + esc(para) + '</p>'; }).join('') + '</div>' +
     '<div class="card" style="display:grid;gap:12px">' + line('Contact', c.name) + line('Company', c.company) + line('Phone', c.phone, c.phone ? 'tel:' + c.phone.replace(/[^\d+]/g, '') : '') +
     line('E-mail', c.email, c.email ? 'mailto:' + c.email : '') + line('Website', c.website, /^https?:\/\//.test(c.website || '') ? c.website : '') + '</div>' +
     '<p class="k" style="text-align:center">Every business, person and number in the demo was fictional. Nothing was sent, charged or saved outside the demo.</p>');
@@ -380,7 +400,7 @@ function presenterPage() {
     '<div class="card"><b id="lc">Sign-ups</b> <a class="btn sec" href="/presenter/leads.csv" style="float:right;margin-top:-6px">Download all (spreadsheet)</a><div class="k" id="al" style="clear:both"></div>' +
     '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Name</th><th>Business</th><th>Phone</th><th>E-mail</th><th>Opened</th></tr></thead><tbody id="ld"></tbody></table></div></div>' +
     '<div class="card"><b>“Demo ended” screen</b><form id="cf" onsubmit="event.preventDefault();var o={};[].forEach.call(this.elements,function(e){if(e.name)o[e.name]=e.value;});act(\'contact\',o);">' +
-    ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'].map(function (f) { return '<label>' + f[0].toUpperCase() + f.slice(1) + '<input type="text" name="' + f + '"></label>'; }).join('') +
+    CONTACT_FIELDS.map(function (f) { const lab = f[0].toUpperCase() + f.slice(1); return f === 'message' ? '<label>' + lab + ' <span style="font-weight:400">(line breaks are kept)</span><textarea name="message" rows="9" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cdd6e2;border-radius:8px;font:inherit;resize:vertical"></textarea></label>' : '<label>' + lab + '<input type="text" name="' + f + '"></label>'; }).join('') +
     '<button class="btn" style="margin-top:10px">Save</button></form></div></div></div>' +
     '<script>var S={},lastCode="";function act(a,b){return fetch("/presenter/api/"+a,{method:"POST",headers:{"Content-Type":"application/json","x-gw":"1"},body:JSON.stringify(b||{})}).then(function(r){return r.json();}).then(draw);}' +
     'var HRS=' + JSON.stringify(HOURS_ADJ) + ';function until(t){return new Date(t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}' +
@@ -542,7 +562,7 @@ async function handle(req, res) {
       if (LIFETIMES.some(function (l) { return l[0] === Number(b.inviteMin); })) { S.inviteMin = Number(b.inviteMin); if (S.invite) S.invite.expiresAt = S.invite.createdAt + S.inviteMin * 60e3; }   // the current code follows the new lifetime
       if (typeof b.autoRenew === 'boolean') S.autoRenew = b.autoRenew; save();
     } else if (a === 'contact') {
-      const c = {}; ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'].forEach(function (k) { c[k] = String(b[k] || '').slice(0, k === 'message' ? 600 : 160); }); S.contact = c; save();
+      const c = cleanContact(b); saveContact(c); S.contact = c; save();   // on the disk first: a failed write is an error, not a quiet loss
     } else if (a === 'end') {
       const st = presenterState(req); const sid = Object.keys(S.sessions).filter(function (k) { return st._pub(k) === String(b.id); })[0]; if (sid) endSession(sid, 'ended by presenter');
     } else if (a !== 'state') return json(res, 404, { error: 'unknown' });

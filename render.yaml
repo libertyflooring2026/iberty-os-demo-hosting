@@ -26,5 +26,5 @@ services:
         value: "6800"
       - key: DEMO_LEADS_DIR
         value: /srv/signups
-      - key: DEMO_CONTACT_JSON
-        sync: false                  # asked once when the Blueprint is created
+      - key: DEMO_CONTACT_JSON       # "Demo ended" screen until the presenter first saves it (then the disk copy wins)
+        value: '{"heading": "Thanks for trying Liberty OS", "message": "Thank you for taking the time to experience Liberty OS! As flooring retailers ourselves, we''re passionate about building something that truly serves our industry.\nWe would love to hear your honest feedback, what you liked, what could be improved, and what features would make a difference in your business.\nYour input is incredibly valuable as we continue to develop and improve Liberty OS. Please don''t hesitate to reach out with any thoughts, questions, or suggestions.\nBuilt by flooring retailers, for flooring retailers.", "name": "Jimmy Sinopoli", "company": "Liberty OS", "phone": "704-343-1406", "email": "Jimmy@libertyflooringsolutions.com", "website": ""}'
