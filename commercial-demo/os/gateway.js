@@ -29,7 +29,13 @@
  * for the QR code and secure cookies), DEMO_PRESENTER_KEY (else one is made and saved in <hosted>/presenter-key.txt),
  * DEMO_SESSION_HOURS (3), DEMO_INVITE_MINUTES (30), DEMO_MAX_SESSIONS (40), DEMO_MAX_PROCS (8), DEMO_IDLE_MINUTES (15),
  * DEMO_TRUST_PROXY (1 = take the visitor address from X-Forwarded-For), DEMO_HOSTED_DIR, DEMO_DATA_DIR,
- * DEMO_CONTACT_JSON (end-screen contact as JSON; the presenter can also edit it).
+ * DEMO_CONTACT_JSON (end-screen contact as JSON; the presenter can also edit it), DEMO_STARTS_PER_IP (30 new demos per visitor
+ * address per 10 minutes; phones on one cell carrier can share an address), DEMO_PUBLIC_SITE_URL (the Liberty OS website, for the
+ * Innovation Network demo's application buttons; hidden when unset).
+ *
+ * Besides the three companies, a visitor can open the Innovation Network demo (server.js in this folder: fictional retailers,
+ * reciprocal territory protection, shared innovations, Retailer Community, Headquarters). It gets its own private copy
+ * per session too, under the same clock.
  */
 const fs = require('fs');
 const path = require('path');
@@ -62,6 +68,7 @@ const CFG = {
   publicUrl: String(process.env.DEMO_PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),   // Render sets RENDER_EXTERNAL_URL
   sessionMs: num('DEMO_SESSION_HOURS', 3) * 3600e3, inviteMin: num('DEMO_INVITE_MINUTES', 30),
   maxSessions: num('DEMO_MAX_SESSIONS', 40), maxProcs: num('DEMO_MAX_PROCS', 8), idleMs: num('DEMO_IDLE_MINUTES', 15) * 60e3,
+  startsPerIp: num('DEMO_STARTS_PER_IP', 30), publicSiteUrl: String(process.env.DEMO_PUBLIC_SITE_URL || '').replace(/\/+$/, ''),
   trustProxy: process.env.DEMO_TRUST_PROXY === '1', portBase: num('DEMO_INTERNAL_PORT_BASE', 5100),
   // capacity: visitors using the demo at the same time (any request in the last DEMO_ACTIVE_MINUTES). New visitors beyond
   // that wait in a queue; running visitors are never turned away. Memory: app copies stay within DEMO_MEMORY_MB.
@@ -126,7 +133,7 @@ function inviteValid(code) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 const starts = {};   // per visitor address: session starts in the last 10 minutes (abuse guard)
-function startAllowed(ip) { const t = now(); starts[ip] = (starts[ip] || []).filter(function (x) { return t - x < 600e3; }); if (starts[ip].length >= 6) return false; starts[ip].push(t); return true; }
+function startAllowed(ip) { const t = now(); starts[ip] = (starts[ip] || []).filter(function (x) { return t - x < 600e3; }); if (starts[ip].length >= CFG.startsPerIp) return false; starts[ip].push(t); return true; }
 
 // ------------------------------------------------------------------------------------------------- sessions
 function sessionOf(req) { const sid = unsign(cookies(req)[COOKIE]); return sid && S.sessions[sid] ? { sid: sid, s: S.sessions[sid] } : (sid ? { sid: sid, s: null } : null); }
@@ -145,11 +152,24 @@ function createSession(biz, ip) {
 }
 function seedMeta(key) { try { return JSON.parse(fs.readFileSync(path.join(SEED, key, 'seed-meta.json'), 'utf8')); } catch (e) { return {}; } }
 function companyDir(sid, key) { return path.join(SESS_DIR, sid, key); }
+// the Innovation Network demo (server.js in this folder): one more choice next to the three companies
+const NET = 'network';
+const NET_INFO = { key: NET, name: 'Innovation Network', short: 'Network', color: '#7c3aed',
+  kind: 'For retailers: reciprocal territory protection, shared innovations, the Retailer Community and Headquarters' };
+const NET_SERVER = path.join(__dirname, '..', 'server.js');
+function known(key) { return key === NET ? fs.existsSync(NET_SERVER) : !!byKey(key); }
+function hasStart(key) { return key === NET ? fs.existsSync(NET_SERVER) : fs.existsSync(path.join(SEED, key, 'data')); }
+function shortName(key) { return key === NET ? NET_INFO.short : (byKey(key) || {}).short || key; }
+const HOURS = CFG.sessionMs / 3600e3, HOURS_TXT = HOURS === 1 ? '1 hour' : (Math.round(HOURS * 10) / 10) + ' hours', HOURS_ADJ = (Math.round(HOURS * 10) / 10) + '-hour';
 /** This visitor's own copy of the company's starting data: made once per session, kept until the session ends.
  *  The copy and the date move run in a child process, so other visitors are never held up while a large company is copied. */
 const making = {};   // "<sid>:<key>" → promise while the copy is being made
 function provision(sid, key) {
   const s = S.sessions[sid]; if (s.companies[key]) return Promise.resolve(s.companies[key]);
+  if (key === NET) {   // the network demo makes its own fictional data, dated today, on first start
+    fs.mkdirSync(path.join(companyDir(sid, key), 'data'), { recursive: true });
+    s.companies[key] = { createdAt: now() }; save(); return Promise.resolve(s.companies[key]);
+  }
   const k = sid + ':' + key; if (making[k]) return making[k];
   const src = path.join(SEED, key, 'data'), dst = path.join(companyDir(sid, key), 'data');
   if (!fs.existsSync(src)) return Promise.reject(new Error('No starting data for ' + key));
@@ -189,7 +209,7 @@ function stopProc(k) { const p = procs[k]; if (!p) return; delete procs[k]; try 
 function rssMB(pid) {   // Linux: resident memory of one app copy; elsewhere unknown
   try { const m = fs.readFileSync('/proc/' + pid + '/status', 'utf8').match(/VmRSS:\s+(\d+)/); return m ? Number(m[1]) / 1024 : null; } catch (e) { return null; }
 }
-const EST_MB = { oakstone: 380, cedarline: 600, blueheron: 850 };   // per app copy while a visitor uses it (tests/capacity.js, Dec 3); replaced by real readings
+const EST_MB = { oakstone: 380, cedarline: 600, blueheron: 850, network: 90 };   // per app copy while a visitor uses it (tests/capacity.js, Dec 3); replaced by real readings
 function memUse() { let used = 0; Object.keys(procs).forEach(function (k) { const p = procs[k], m = p.child && rssMB(p.child.pid); if (m) p.mb = Math.max(p.mb || 0, m); used += p.mb || EST_MB[k.split(':')[1]] || 300; }); return used; }
 async function ensureProc(sid, key) {
   const k = sid + ':' + key;
@@ -205,12 +225,29 @@ async function ensureProc(sid, key) {
   if (Object.keys(procs).length >= CFG.maxProcs || memUse() + need > CFG.memoryMB) { const e = new Error('The demo is very busy right now. Your copy will open in a moment.'); e.busy = true; throw e; }
   const entry = { port: await freePort(), lastUsed: now() };
   procs[k] = entry;
-  const child = run.start(entry.port, { app: multi.appDir(key), data: path.join(companyDir(sid, key), 'data'), env: Object.assign({}, bizrun.DEMO_ENV, { DEMO_BUSINESS: key, DEMO_HOSTED: '1' }) });
+  const child = key === NET ? startNetwork(entry.port, path.join(companyDir(sid, key), 'data'))
+    : run.start(entry.port, { app: multi.appDir(key), data: path.join(companyDir(sid, key), 'data'), env: Object.assign({}, bizrun.DEMO_ENV, { DEMO_BUSINESS: key, DEMO_HOSTED: '1' }) });
   entry.child = child;
   child.stdout && child.stdout.on('data', function () {}); child.stderr && child.stderr.on('data', function () {});
   child.on('exit', function () { if (procs[k] === entry) delete procs[k]; });
-  entry.ready = run.waitUp(entry.port, 45000).then(function (ok) { if (!ok) { stopProc(k); throw new Error('the demo copy did not start'); } return entry.port; });
+  entry.ready = (key === NET ? waitNetwork(entry.port, 20000) : run.waitUp(entry.port, 45000)).then(function (ok) { if (!ok) { stopProc(k); throw new Error('the demo copy did not start'); } return entry.port; });
   return entry.ready;
+}
+/** The Innovation Network demo for one visitor: clean environment (nothing inherited), outbound connections blocked. */
+function startNetwork(port, dataDir) {
+  const env = { PATH: process.env.PATH || '/usr/bin:/bin', NODE_ENV: 'demo', PORT: String(port), HOST: '127.0.0.1', DEMO_DATA_DIR: dataDir,
+    DEMO_OS_URL: 'http://127.0.0.1:9', DEMO_PUBLIC_SITE_URL: CFG.publicSiteUrl, DEMO_HOSTED: '1', TZ: process.env.TZ || '' };
+  if (!env.TZ) delete env.TZ;
+  return require('child_process').spawn(process.execPath, ['--require', path.join(__dirname, 'block-egress.js'), NET_SERVER],
+    { cwd: path.dirname(NET_SERVER), env: env, stdio: ['ignore', 'pipe', 'pipe'] });
+}
+async function waitNetwork(port, ms) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try { const r = await fetch('http://127.0.0.1:' + port + '/health'); if (r.ok) return true; } catch (e) { /* not yet */ }
+    await new Promise(function (r) { setTimeout(r, 150); });
+  }
+  return false;
 }
 /** Copies grow after they start: every few seconds, stop the least recently used idle ones while over the memory limit. */
 function trimMemory() {
@@ -257,22 +294,31 @@ function endedPage() {
     '<p class="k" style="text-align:center">Every business, person and number in the demo was fictional. Nothing was sent, charged or saved outside the demo.</p>');
 }
 function noAccessPage() {
-  return shell('Liberty OS demo', '<div class="card"><h1>Liberty OS demo</h1><p>Scan the QR code on the presenter’s screen to start your own private demo. No account is needed.</p><p class="k">Each demo lasts 3 hours and uses fictional businesses only.</p></div>');
+  return shell('Liberty OS demo', '<div class="card"><h1>Liberty OS demo</h1><p>Scan the QR code on the presenter’s screen to start your own private demo. No account is needed.</p><p class="k">Each demo lasts ' + HOURS_TXT + ' and uses fictional businesses only.</p></div>');
 }
-function pickerPage(code, msg) {
+function pickerPage(code, msg, cur) {
+  const pick = function (key, color, inner) {
+    return '<form method="post" action="/__gw/start"><input type="hidden" name="code" value="' + esc(code) + '"><input type="hidden" name="biz" value="' + esc(key) + '">' +
+      '<button class="biz" style="--c:' + esc(color) + '">' + inner + (cur && cur.companies[key] ? '<br><span class="k">✓ already open in your demo, with your changes</span>' : '') + '</button></form>';
+  };
   const cards = BUSINESSES.map(function (p) {
     const sellers = p.staff.filter(function (s) { return s.sells; }).length, locs = (p.locations || []).length;
-    return '<form method="post" action="/__gw/start"><input type="hidden" name="code" value="' + esc(code) + '"><input type="hidden" name="biz" value="' + esc(p.key) + '">' +
-      '<button class="biz" style="--c:' + esc(p.color) + '"><span class="sz">$' + esc(p.size) + '/yr</span><b>' + esc(p.name) + '</b><br><span class="k">' + esc(p.kind) + '</span><br>' +
-      '<span class="k">' + p.staff.length + ' people · ' + sellers + ' selling · ' + p.crews.length + ' install crews · ' + locs + ' location' + (locs === 1 ? '' : 's') + '</span></button></form>';
+    return pick(p.key, p.color, '<span class="sz">$' + esc(p.size) + '/yr</span><b>' + esc(p.name) + '</b><br><span class="k">' + esc(p.kind) + '</span><br>' +
+      '<span class="k">' + p.staff.length + ' people · ' + sellers + ' selling · ' + p.crews.length + ' install crews · ' + locs + ' location' + (locs === 1 ? '' : 's') + '</span>');
   }).join('');
+  const net = known(NET) ? '<h2 style="font-size:18px;margin:22px 0 0">For flooring retailers</h2>' + pick(NET, NET_INFO.color, '<span class="sz">Network</span><b>' + esc(NET_INFO.name) + '</b><br><span class="k">' + esc(NET_INFO.kind) + '. Starts at the overview; then explore as fictional retailers A–D or Headquarters.</span>') : '';
+  if (cur) {
+    const m = Math.max(0, Math.floor((cur.expiresAt - now()) / 60000));
+    return shell('Your Liberty OS demo', '<h1>Your demo is still running</h1><p class="k">' + Math.floor(m / 60) + 'h ' + (m % 60) + 'm left. Pick what to open; switching does not add time.</p>' +
+      '<a class="btn" href="/__gw/open">Continue where you left off</a>' + (msg ? '<div class="note">' + esc(msg) + '</div>' : '') + cards + net);
+  }
   return shell('Start your Liberty OS demo', '<h1>Start your private demo</h1><p class="k">Pick the company closest to your size. You get your own copy of the real Liberty OS app with 18 months of history, a full pipeline and this week’s calendar. You can switch companies later.</p>' +
-    (msg ? '<div class="note">' + esc(msg) + '</div>' : '') + cards +
-    '<p class="note">Private to you for 3 hours from when you start. Fictional businesses and people. Texts, e-mails, calls and payments are simulated: nothing is sent or charged.</p>');
+    (msg ? '<div class="note">' + esc(msg) + '</div>' : '') + cards + net +
+    '<p class="note">Private to you for ' + HOURS_TXT + ' from when you start. Fictional businesses and people. Texts, e-mails, calls and payments are simulated: nothing is sent or charged.</p>');
 }
 function waitingPage() {
   return shell('Waiting for a demo place', '<div class="card" style="text-align:center"><div style="font-size:40px">⏳</div><h1>You’re in line</h1><p id="m">Every demo place is in use right now. Keep this page open: your demo starts automatically.</p>' +
-    '<p style="font-size:28px;font-weight:800;margin:6px 0" id="pos"></p><p class="k">Your 3 hours start when your demo opens, not now.</p></div>' +
+    '<p style="font-size:28px;font-weight:800;margin:6px 0" id="pos"></p><p class="k">Your ' + HOURS_TXT + ' start when your demo opens, not now.</p></div>' +
     '<script>(function(){function go(){fetch("/__gw/queue",{method:"POST",headers:{"x-gw":"1"}}).then(function(r){return r.json();}).then(function(j){' +
     'if(j.admitted){location.replace("/__gw/open");return;}if(j.gone){document.getElementById("m").textContent="Your place in line has expired. Scan the presenter’s QR code again.";document.getElementById("pos").textContent="";return;}' +
     'document.getElementById("pos").textContent=j.position===1?"You’re next":"Number "+j.position+" in line";setTimeout(go,4000);}).catch(function(){setTimeout(go,6000);});}go();})();</script>');
@@ -280,11 +326,12 @@ function waitingPage() {
 function waitPage(as) {
   return shell('Opening your demo…', '<div class="card" style="text-align:center"><h1>Setting up your copy…</h1><p class="k" id="m">This takes a few seconds.</p></div>' +
     '<script>(function(){var as=' + JSON.stringify(as || '') + ';function go(){fetch("/__gw/me",{headers:{"x-gw":"1"}}).then(function(r){if(r.status===410){location.replace("/");return null;}return r.json();}).then(function(j){if(!j)return;' +
-    'if(j.error){document.getElementById("m").textContent=j.error;return;}if(!j.ready){setTimeout(go,800);return;}var who=(j.people||[]).filter(function(p){return p.id===as;})[0]||(j.people||[])[0];' +
+    'if(j.error){document.getElementById("m").textContent=j.error;return;}if(!j.ready){setTimeout(go,800);return;}if(j.network){location.replace("/");return;}var who=(j.people||[]).filter(function(p){return p.id===as;})[0]||(j.people||[])[0];' +
     'location.replace("/demo-login#id="+encodeURIComponent(who.id)+"&pin="+encodeURIComponent(who.pin)+"&go=%2F");}).catch(function(){setTimeout(go,1200);});}go();})();</script>');
 }
 
 // ------------------------------------------------------------------------------------------------- presenter
+const LIFETIMES = [[10, '10 minutes'], [15, '15 minutes'], [30, '30 minutes'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [1440, '1 day'], [4320, '3 days'], [10080, '7 days']];
 function presenterOk(req) { const v = unsign(cookies(req)[PCOOKIE]); return !!(v && /^p:\d+$/.test(v) && Number(v.slice(2)) > now()); }
 function keyOk(k) { const h = crypto.createHash('sha256').update(String(k || '')).digest('hex'); return crypto.timingSafeEqual(Buffer.from(h), Buffer.from(S.presenterKeyHash)); }
 function publicBase(req) {
@@ -303,18 +350,26 @@ function presenterPage() {
     'label{display:block;font-size:13px;color:#5b6b80;margin-top:8px}input[type=text]{width:100%;box-sizing:border-box;padding:9px;border:1px solid #cdd6e2;border-radius:8px;font:inherit}</style>' +
     '<h1>Liberty OS demo · presenter</h1><div class="grid"><div class="card"><div id="qr" aria-live="polite"></div><div class="code" id="code">…</div><div class="k" id="exp" style="text-align:center"></div>' +
     '<div style="text-align:center;margin-top:8px"><button class="btn" onclick="act(\'rotate\')">New code</button><button class="btn sec" id="pz" onclick="act(S.paused?\'resume\':\'pause\')">Pause new demos</button></div>' +
-    '<label>Code lifetime <select id="life" onchange="act(\'settings\',{inviteMin:+this.value})"><option>10</option><option>15</option><option>30</option><option>60</option><option>120</option><option>240</option></select> minutes</label>' +
+    '<div style="text-align:center;margin-top:6px"><button class="btn" id="shr" onclick="share()">💬 Text this demo</button><button class="btn sec" id="cpy" onclick="copyLink()">Copy link</button></div>' +
+    '<label>Code lifetime <select id="life" onchange="act(\'settings\',{inviteMin:+this.value})">' + LIFETIMES.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join('') + '</select></label>' +
+    '<p class="k">For links you text, pick 1, 3 or 7 days so people can open them later. Anyone with the link can start a demo until it expires; “New code” or “Pause” stops it.</p>' +
     '<label><input type="checkbox" id="ar" onchange="act(\'settings\',{autoRenew:this.checked})"> Make a new code automatically when one expires</label>' +
-    '<p class="k">The code only starts demos. Each visitor’s demo then runs for 3 hours from its own start, on the server; new codes do not affect running demos.</p></div>' +
+    '<p class="k">The code only starts demos. Each visitor’s demo then runs for ' + HOURS_TXT + ' from its own start, on the server; new codes do not affect running demos.</p></div>' +
     '<div><div class="card"><b id="cnt"></b><table><thead><tr><th>Started</th><th>Time left</th><th>Companies</th><th></th></tr></thead><tbody id="ss"></tbody></table></div>' +
     '<div class="card"><b>“Demo ended” screen</b><form id="cf" onsubmit="event.preventDefault();var o={};[].forEach.call(this.elements,function(e){if(e.name)o[e.name]=e.value;});act(\'contact\',o);">' +
     ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'].map(function (f) { return '<label>' + f[0].toUpperCase() + f.slice(1) + '<input type="text" name="' + f + '"></label>'; }).join('') +
     '<button class="btn" style="margin-top:10px">Save</button></form></div></div></div>' +
     '<script>var S={},lastCode="";function act(a,b){return fetch("/presenter/api/"+a,{method:"POST",headers:{"Content-Type":"application/json","x-gw":"1"},body:JSON.stringify(b||{})}).then(function(r){return r.json();}).then(draw);}' +
+    'var HRS=' + JSON.stringify(HOURS_ADJ) + ';function until(t){return new Date(t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}' +
+    'function msg(){return "Try Liberty OS on your phone: your own private "+HRS+" demo of the real app with a fictional flooring company. No account needed. Link works until "+until(S.invite.expiresAt)+".";}' +
+    'function share(){if(!S.invite)return;var u=S.joinUrl;if(navigator.share){navigator.share({title:"Liberty OS demo",text:msg(),url:u}).catch(function(){});}else{location.href="sms:?&body="+encodeURIComponent(msg()+" "+u);}}' +
+    'function copyLink(){if(!S.invite)return;var u=S.joinUrl,b=document.getElementById("cpy");function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy link";},2000);}' +
+    'if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this link",u);});else prompt("Copy this link",u);}' +
     'function left(ms){if(ms<=0)return "ended";var m=Math.floor(ms/60000);return Math.floor(m/60)+"h "+(m%60)+"m";}' +
     'function draw(j){if(!j||j.error){if(j&&j.error==="login")location.reload();return;}S=j;var c=j.invite?j.invite.code:"";document.getElementById("code").textContent=c||(j.paused?"Paused":"No code");' +
     'if(c!==lastCode){lastCode=c;document.getElementById("qr").innerHTML=c?j.qr:"<p class=k style=text-align:center>New demos are not open.</p>";}' +
-    'document.getElementById("exp").textContent=j.invite?("Code valid for "+Math.max(0,Math.ceil((j.invite.expiresAt-j.now)/60000))+" more min · "+j.joinUrl):"";' +
+    'var mins=j.invite?Math.max(0,Math.ceil((j.invite.expiresAt-j.now)/60000)):0;document.getElementById("exp").textContent=j.invite?((mins>120?"Code valid until "+until(j.invite.expiresAt):"Code valid for "+mins+" more min")+" · "+j.joinUrl):"";' +
+    'document.getElementById("shr").disabled=document.getElementById("cpy").disabled=!j.invite;' +
     'document.getElementById("pz").textContent=j.paused?"Open new demos":"Pause new demos";document.getElementById("life").value=String(j.inviteMin);document.getElementById("ar").checked=!!j.autoRenew;' +
     'document.getElementById("cnt").textContent=j.sessions.length+" demo"+(j.sessions.length===1?"":"s")+" running · "+j.inUse+"/"+j.maxActive+" in use now · "+j.waiting+" waiting · "+j.procs+" app copies, "+j.memoryMB+"/"+j.memoryLimitMB+" MB";' +
     'document.getElementById("ss").innerHTML=j.sessions.map(function(s){return "<tr><td>"+new Date(s.createdAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+"</td><td>"+left(s.expiresAt-j.now)+"</td><td>"+s.companies.join(", ")+"</td><td><button class=\\"btn warn\\" onclick=\\"if(confirm(\'End this demo now? Its data is deleted.\'))act(\'end\',{id:\'"+s.id+"\'})\\">End</button></td></tr>";}).join("");' +
@@ -328,7 +383,7 @@ function presenterState(req) {
     now: now(), paused: !!S.paused, autoRenew: !!S.autoRenew, inviteMin: S.inviteMin, invite: inv ? { code: inv.code, expiresAt: inv.expiresAt } : null, joinUrl: joinUrl,
     qr: inv ? qr.svg(joinUrl, { size: 360 }) : '', procs: Object.keys(procs).length, maxProcs: CFG.maxProcs, maxSessions: CFG.maxSessions, contact: S.contact,
     inUse: inUse(), maxActive: CFG.maxActive, waiting: (dropStale(), queue.length), memoryMB: Math.round(memUse()), memoryLimitMB: CFG.memoryMB,
-    sessions: Object.keys(S.sessions).filter(function (k) { return live(S.sessions[k]); }).map(function (k) { const s = S.sessions[k]; return { id: pubId(k), createdAt: s.createdAt, expiresAt: s.expiresAt, companies: Object.keys(s.companies).map(function (c) { return byKey(c).short; }) }; }),
+    sessions: Object.keys(S.sessions).filter(function (k) { return live(S.sessions[k]); }).map(function (k) { const s = S.sessions[k]; return { id: pubId(k), createdAt: s.createdAt, expiresAt: s.expiresAt, companies: Object.keys(s.companies).map(shortName) }; }),
     _pub: pubId,
   };
 }
@@ -345,12 +400,12 @@ const BAR = "(function(){if(window.__lfsgw)return;window.__lfsgw=1;var off=0,me=
   "pill.onclick=function(){open=!open;draw();};pill.setAttribute('aria-expanded',open?'true':'false');" +
   "if(open){var p=el('div','background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px;margin-bottom:8px;width:min(320px,calc(100vw - 32px));max-height:70vh;overflow:auto');" +
   "p.appendChild(el('div','font-weight:800;font-size:14px',me.companyName));p.appendChild(el('div','color:#5b6b80;margin:2px 0 8px','Private demo · ends '+new Date(me.expiresAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · fictional data, nothing is sent'));" +
-  "p.appendChild(el('div','font-weight:700;margin-top:6px','Sign in as'));me.people.forEach(function(x){var a=el('a','display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:#14243a;background:'+(x.current?'#e5ebf3':'transparent'),x.name+' · '+x.title);a.href='/demo-login#id='+encodeURIComponent(x.id)+'&pin='+encodeURIComponent(x.pin)+'&go=%2F';p.appendChild(a);});" +
+  "if(me.network)p.appendChild(el('div','color:#5b6b80;margin:4px 0 6px','Fictional retailers. From the overview, tap “Explore the demo as Retailer A”; then switch between retailers A–D and Headquarters at the top.'));if(me.people.length)p.appendChild(el('div','font-weight:700;margin-top:6px','Sign in as'));me.people.forEach(function(x){var a=el('a','display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:#14243a;background:'+(x.current?'#e5ebf3':'transparent'),x.name+' · '+x.title);a.href='/demo-login#id='+encodeURIComponent(x.id)+'&pin='+encodeURIComponent(x.pin)+'&go=%2F';p.appendChild(a);});" +
   "if(me.crews&&me.crews.length){p.appendChild(el('div','font-weight:700;margin-top:8px','Installer phone view'));me.crews.forEach(function(c){var a=el('a','display:block;padding:6px 8px;color:#14243a;text-decoration:none','📱 '+c.name);a.href=c.page;a.target='_blank';p.appendChild(a);});}" +
-  "var ob=el('a','display:block;padding:6px 8px;color:#14243a;text-decoration:none;margin-top:6px','📤 Outbox (simulated texts & e-mails)');ob.href='/demo-outbox.html';p.appendChild(ob);" +
-  "p.appendChild(el('div','font-weight:700;margin-top:8px','Switch company'));me.companies.forEach(function(c){var x=el('button','display:block;width:100%;text-align:left;border:1px solid #d5dde8;border-radius:8px;padding:7px 8px;margin:4px 0;background:'+(c.active?'#e5ebf3':'#fff')+';font:inherit;cursor:pointer',c.name+' · $'+c.size+'/yr'+(c.active?' (open)':''));" +
+  "if(!me.network){var ob=el('a','display:block;padding:6px 8px;color:#14243a;text-decoration:none;margin-top:6px','📤 Outbox (simulated texts & e-mails)');ob.href='/demo-outbox.html';p.appendChild(ob);}" +
+  "p.appendChild(el('div','font-weight:700;margin-top:8px','Switch'));me.companies.forEach(function(c){var x=el('button','display:block;width:100%;text-align:left;border:1px solid #d5dde8;border-radius:8px;padding:7px 8px;margin:4px 0;background:'+(c.active?'#e5ebf3':'#fff')+';font:inherit;cursor:pointer',(c.size?c.name+' · $'+c.size+'/yr':'🌐 '+c.name)+(c.active?' (open)':''));" +
   "if(!c.active)x.onclick=function(){x.textContent='Opening…';post('/__gw/switch',{biz:c.key}).then(function(j){if(j.ok)location.href='/__gw/open';else alert(j.error||'Could not switch');});};p.appendChild(x);});" +
-  "p.appendChild(el('div','color:#5b6b80;font-size:12px;margin-top:6px','Each company keeps your changes until the demo ends. Switching does not add time.'));b.appendChild(p);}" +
+  "p.appendChild(el('div','color:#5b6b80;font-size:12px;margin-top:6px','Each one keeps your changes until the demo ends. Switching does not add time.'));b.appendChild(p);}" +
   "b.appendChild(pill);if(left<=0)location.reload();}" +
   "function load(){fetch('/__gw/me',{headers:{'x-gw':'1'}}).then(function(r){if(r.status===410){location.reload();return null;}return r.json();}).then(function(j){if(!j)return;off=j.now-Date.now();me=j;draw();}).catch(function(){});}" +
   "function mount(){if(!document.body)return setTimeout(mount,50);document.body.appendChild(b);load();setInterval(draw,20000);setInterval(load,120000);}mount();})();";
@@ -392,7 +447,17 @@ function proxy(req, res, port) {
   req.pipe(up);
 }
 
+function companyList(key, s) {
+  const list = BUSINESSES.map(function (b) { return { key: b.key, name: b.name, size: b.size, active: b.key === key, opened: !!s.companies[b.key] }; });
+  if (known(NET)) list.push({ key: NET, name: NET_INFO.name, size: '', active: key === NET, opened: !!s.companies[NET] });
+  return list;
+}
 async function companyInfo(sid, key, s) {
+  if (key === NET) {
+    await ensureProc(sid, key);
+    return { now: now(), expiresAt: s.expiresAt, createdAt: s.createdAt, active: key, network: true, ready: true, crews: [], people: [],
+      companyName: 'Innovation Network · fictional retailers', companies: companyList(key, s) };
+  }
   const p = byKey(key); let crews = [];
   try {
     const port = await ensureProc(sid, key);
@@ -402,7 +467,7 @@ async function companyInfo(sid, key, s) {
   return {
     now: now(), expiresAt: s.expiresAt, createdAt: s.createdAt, active: key, companyName: p.name, ready: true, crews: crews,
     people: p.staff.map(function (x) { return { id: x.id, pin: x.pin, name: x.name, title: x.title }; }),   // fictional demo PINs, shown on the launcher too
-    companies: BUSINESSES.map(function (b) { return { key: b.key, name: b.name, size: b.size, active: b.key === key, opened: !!s.companies[b.key] }; }),
+    companies: companyList(key, s),
   };
 }
 
@@ -424,7 +489,7 @@ async function handle(req, res) {
     else if (a === 'pause') { S.paused = true; S.invite = null; save(); }
     else if (a === 'resume') { S.paused = false; rotate(); }
     else if (a === 'settings') {
-      if ([10, 15, 30, 60, 120, 240].indexOf(Number(b.inviteMin)) >= 0) { S.inviteMin = Number(b.inviteMin); if (S.invite) S.invite.expiresAt = Math.min(S.invite.expiresAt, now() + S.inviteMin * 60e3); }
+      if (LIFETIMES.some(function (l) { return l[0] === Number(b.inviteMin); })) { S.inviteMin = Number(b.inviteMin); if (S.invite) S.invite.expiresAt = S.invite.createdAt + S.inviteMin * 60e3; }   // the current code follows the new lifetime
       if (typeof b.autoRenew === 'boolean') S.autoRenew = b.autoRenew; save();
     } else if (a === 'contact') {
       const c = {}; ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'].forEach(function (k) { c[k] = String(b[k] || '').slice(0, k === 'message' ? 600 : 160); }); S.contact = c; save();
@@ -440,14 +505,14 @@ async function handle(req, res) {
   // joining
   const jm = P.match(/^\/join\/([A-Za-z0-9-]{4,20})\/?$/);
   if (jm) {
-    if (cur && live(cur.s)) { res.writeHead(303, { Location: '/' }); return res.end(); }   // already in a demo: same session, same clock
+    if (cur && live(cur.s)) return html(res, 200, pickerPage(jm[1].toUpperCase(), '', cur.s));   // already in a demo: choose what to open; same session, same clock
     { const v = unsign(cookies(req)[QCOOKIE]); if (v && queue.some(function (q) { return 'q:' + q.id === v; })) { res.writeHead(303, { Location: '/__gw/waiting' }); return res.end(); } }
     if (!inviteValid(jm[1])) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again to get the current one.</p></div>'));
     return html(res, 200, pickerPage(jm[1].toUpperCase()));
   }
   if (P === '/__gw/start' && req.method === 'POST') {
     const b = form(await readBody(req));
-    if (!byKey(b.biz)) return html(res, 400, noAccessPage());
+    if (!known(b.biz)) return html(res, 400, noAccessPage());
     if (cur && live(cur.s)) { cur.s.active = b.biz; save(); provision(cur.sid, b.biz).catch(function () {}); res.writeHead(303, { Location: '/__gw/open' }); return res.end(); }
     if (!inviteValid(b.code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
     if (!startAllowed(ip)) return html(res, 429, pickerPage(b.code, 'Too many demos started from this device. Please wait a few minutes.'));
@@ -458,7 +523,7 @@ async function handle(req, res) {
       return send(res, 303, 'text/plain', '', { Location: '/__gw/waiting', 'Set-Cookie': cookieHeader(req, QCOOKIE, sign('q:' + tk.id), 3600) });
     }
     const sid = createSession(b.biz, ip);
-    if (!fs.existsSync(path.join(SEED, b.biz, 'data'))) { endSession(sid, 'setup failed'); return html(res, 500, shell('Demo unavailable', '<div class="card"><h1>Sorry — this company is not available</h1></div>')); }
+    if (!hasStart(b.biz)) { endSession(sid, 'setup failed'); return html(res, 500, shell('Demo unavailable', '<div class="card"><h1>Sorry — this company is not available</h1></div>')); }
     provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
     return send(res, 303, 'text/plain', '', { Location: '/__gw/open', 'Set-Cookie': cookieHeader(req, COOKIE, sign(sid), CFG.sessionMs / 1000 + 3600) });
   }
@@ -496,8 +561,8 @@ async function handle(req, res) {
   if (P === '/__gw/switch' && req.method === 'POST') {
     if (req.headers['x-gw'] !== '1') return json(res, 400, { error: 'bad request' });
     let b = {}; try { b = JSON.parse((await readBody(req)) || '{}'); } catch (e) { b = {}; }
-    if (!byKey(b.biz)) return json(res, 400, { error: 'unknown company' });
-    if (!fs.existsSync(path.join(SEED, b.biz, 'data'))) return json(res, 500, { error: 'This company is not available.' });
+    if (!known(b.biz)) return json(res, 400, { error: 'unknown company' });
+    if (!hasStart(b.biz)) return json(res, 500, { error: 'This company is not available.' });
     s.active = b.biz; save(); provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
     return json(res, 200, { ok: true });
   }

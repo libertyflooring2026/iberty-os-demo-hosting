@@ -51,6 +51,15 @@ phone ──HTTPS──► gateway (os/gateway.js, one public port)
   their 3 hours start only then. Visitors already in a demo are never turned away.
   App copies stay within `DEMO_MEMORY_MB` (default: 80% of the container's memory limit). Idle copies are stopped
   first. Their data stays on disk, and they restart in a few seconds when used again.
+- **Innovation Network.** Next to the three companies, the choice screen and the demo bar offer the **Innovation Network**
+  demo (`server.js`: fictional retailers A–D, reciprocal territory protection, shared innovations, Retailer Community,
+  Headquarters). Each visitor gets a private copy under the same clock, with outbound connections blocked. About 90 MB.
+  Its application buttons are hidden unless `DEMO_PUBLIC_SITE_URL` points to the published Liberty OS website.
+- **Opening the link again** shows "Your demo is still running" with the time left, a Continue button and the choice of
+  company or network. It never starts a second demo or adds time.
+- **Texting a demo.** The presenter screen has **Text this demo** (the phone's share menu, else a text message) and
+  **Copy link**. Code lifetimes go up to 1, 3 or 7 days for links sent to people who open them later; changing the
+  lifetime also changes the current code's end. "New code" or "Pause" stops a sent link from starting demos.
 - **Measured memory** (Dec 3, `tests/capacity.js`, real phone traffic replayed): one app copy per visitor uses about
   330–380 MB for Oak & Stone, 580–900 MB for Cedarline and 740–850 MB for Blue Heron, plus about 100 MB for the
   gateway. With 8 visitors at once on 2 CPUs, requests took 15 ms (median), under 1 s (95%) and 4 s at most. A demo
@@ -72,7 +81,7 @@ DEMO_PRESENTER_KEY='choose-a-long-key' node os/gateway.js
 ```
 
 **Hosted: the simplest option is a new Render web service.** Render gives it an `https://<name>.onrender.com`
-address with its own certificate. Nothing is set up yet: paid hosting needs Jimmy's approval.
+address with its own certificate. Jimmy chose plan `2c-8g` on Dec 3; the package is in the private repo `libertyflooring2026/iberty-os-demo-hosting`, and Jimmy creates the service.
 
 | Render plan | Price | Visitors at the same time (`DEMO_MAX_ACTIVE`) | `DEMO_MEMORY_MB` |
 |---|---|---|---|
@@ -132,12 +141,14 @@ Notes:
 | `DEMO_PUBLIC_URL` | `RENDER_EXTERNAL_URL` on Render, else the address the browser used | Base of the QR link; `https://…` turns on secure cookies |
 | `DEMO_PRESENTER_KEY` | made once, saved in `data/hosted/presenter-key.txt` | Presenter screen key |
 | `DEMO_SESSION_HOURS` | 3 | Length of a visitor's demo |
-| `DEMO_INVITE_MINUTES` | 30 | Code lifetime (the presenter can change it) |
+| `DEMO_INVITE_MINUTES` | 30 | Code lifetime (the presenter can change it: 10 minutes to 7 days) |
 | `DEMO_MAX_ACTIVE` / `DEMO_ACTIVE_MINUTES` | = `DEMO_MAX_PROCS` / 10 | Visitors using the demo at the same time; beyond it, the waiting line |
 | `DEMO_MEMORY_MB` | 80% of the container's memory limit | Memory the app copies may use |
 | `DEMO_MAX_SESSIONS` / `DEMO_MAX_PROCS` / `DEMO_IDLE_MINUTES` | 40 / 8 / 15 | Sessions alive at once / app copies running at once / idle minutes before a copy is stopped |
 | `PORT` (or `DEMO_GATEWAY_PORT`) / `DEMO_GATEWAY_HOST` | 8080 / 127.0.0.1 | Where the gateway listens (`0.0.0.0` in a container) |
 | `DEMO_TRUST_PROXY` | off | `1` = read the visitor address and https from the reverse proxy headers |
+| `DEMO_STARTS_PER_IP` | 30 | New demos per visitor address per 10 minutes (phones on one cell carrier can share an address) |
+| `DEMO_PUBLIC_SITE_URL` | none | Liberty OS website for the Innovation Network demo's application buttons (hidden when unset) |
 | `DEMO_CONTACT_JSON` | generic text | End-screen contact `{heading,message,name,company,phone,email,website}` (also editable on the presenter screen) |
 
 ## Presenter screen
