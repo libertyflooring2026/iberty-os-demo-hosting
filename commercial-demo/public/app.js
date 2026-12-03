@@ -667,6 +667,7 @@
     ]],
     ['Get paid and pay your people', [
       ['💳', 'Payment processing', 'Card payments and deposits through the customer’s link and pay links. Every payment is recorded against its invoice, so balances and aging are always current.'],
+      ['🏦', 'Bank & payments matched automatically', 'Live read-only feeds from your bank and cards, plus your card processor. Each deposit is matched to the payment, invoice or signed quote it came from — and the client — with nothing recorded twice. Statement reconciliation in an owner-only Finance Center.'],
       ['🧾', 'Payroll for installers & salespeople', 'Installer pay per completed job and sales commission from signed deals at the margin sold, by pay period. Checks logged; installer invoices checked against expected pay.'],
       ['📈', 'Job profit, for real', 'Revenue, materials, installer pay and commission on every job: the margin you actually made next to the margin you sold.'],
     ]],
