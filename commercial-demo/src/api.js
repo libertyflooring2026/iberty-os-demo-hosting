@@ -202,7 +202,7 @@ function route(method, path, query, body, actorId, ctx) {
   }
   if (method === 'POST' && path === '/api/demo/reset') { store.reset(now); return { ok: true, builtAt: store.get().builtAt }; }
   if (method === 'GET' && path === '/api/me') {
-    const out = { actor: { kind: actor.kind, id: actor.id, name: actor.name }, demo: true, publicSiteUrl: PUBLIC_SITE_URL, osUrl: OS_URL, osPreview: !!(ctx && ctx.osPreview), builtAt: state.builtAt, topics: TOPICS, innovationCategories: INNOVATION_CATEGORIES };
+    const out = { actor: { kind: actor.kind, id: actor.id, name: actor.name }, demo: true, publicSiteUrl: PUBLIC_SITE_URL, hosted: process.env.DEMO_HOSTED === '1', osUrl: OS_URL, osPreview: !!(ctx && ctx.osPreview), builtAt: state.builtAt, topics: TOPICS, innovationCategories: INNOVATION_CATEGORIES };
     if (actor.kind === 'retailer') {
       const d = actor.retailer;
       out.retailer = Object.assign(retailerPublic(d), { owner: d.owner, profileOnly: !!d.profileOnly, appVersion: d.appVersion, instanceId: d.instanceId, membership: d.membership, membershipActive: territory.membershipActive(d, now), radius: territory.radiusOf(d), locations: d.locations.map(function (l) { return { label: l.label, verification: l.verification }; }) });

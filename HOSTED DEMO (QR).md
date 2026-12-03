@@ -57,6 +57,11 @@ phone ──HTTPS──► gateway (os/gateway.js, one public port)
   Its application buttons are hidden unless `DEMO_PUBLIC_SITE_URL` points to the published Liberty OS website.
 - **Opening the link again** shows "Your demo is still running" with the time left, a Continue button and the choice of
   company or network. It never starts a second demo or adds time.
+- **First screen.** After the sign-up, a new demo opens on the Liberty OS overview (the Innovation Network demo's public
+  page, public edition): Liberty emblem with "Liberty OS", the $14,995 perpetual license, automatic manufacturer B2B price
+  lists, and **Try Liberty OS yourself** with the three companies and the network. The public edition (`DEMO_HOSTED=1`)
+  offers no free evaluation anywhere: every fictional retailer owns a perpetual license, memberships are paid (Retailer D
+  cancelled its own), and the founding profile is left out. The laptop demo is unchanged.
 - **Sign-up first.** A new visitor fills in name, business, e-mail and phone before picking a company (checked on the
   server; nobody starts a demo without it; asked once per phone). Sign-ups are saved in `DEMO_LEADS_DIR` (on Render: the
   1 GB disk `demo-signups` at `/srv/signups`, kept across restarts and deploys), file mode 600, never logged and never

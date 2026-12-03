@@ -499,6 +499,25 @@ async function companyInfo(sid, key, s) {
 }
 
 // ------------------------------------------------------------------------------------------------- server
+/** A new visitor's demo (after the sign-up): a session in `biz`, or a place in line when every place is in use. */
+function startNew(req, res, code, biz, ip) {
+  if (!inviteValid(code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
+  const lead = leadOf(req);
+  if (!lead) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(String(code || '')) }); return res.end(); }   // the sign-up comes first (checked on the server)
+  if (!startAllowed(ip)) return html(res, 429, shell('One moment', '<div class="card"><h1>Too many demos started from this connection</h1><p>Please wait a few minutes, then scan again.</p></div>'));
+  dropStale();
+  if (queue.length || !freeSlot()) {   // full: wait in line (the invitation was valid when they joined)
+    const tk = { id: crypto.randomBytes(12).toString('base64url'), biz: biz, at: now(), polled: now(), ip: ip, lead: lead.id };
+    queue.push(tk);
+    return send(res, 303, 'text/plain', '', { Location: '/__gw/waiting', 'Set-Cookie': cookieHeader(req, QCOOKIE, sign('q:' + tk.id), 3600) });
+  }
+  const sid = createSession(biz, ip, lead.id);
+  if (!hasStart(biz)) { endSession(sid, 'setup failed'); return html(res, 500, shell('Demo unavailable', '<div class="card"><h1>Sorry — this demo is not available</h1></div>')); }
+  provision(sid, biz).then(function () { return ensureProc(sid, biz); }).catch(function () {});
+  return send(res, 303, 'text/plain', '', { Location: '/__gw/open', 'Set-Cookie': cookieHeader(req, COOKIE, sign(sid), CFG.sessionMs / 1000 + 3600) });
+}
+const FIRST = function () { return known(NET) ? NET : BUSINESSES[0].key; };   // a new demo opens on the Liberty OS overview
+
 async function handle(req, res) {
   const u = new URL(req.url, 'http://gw'), P = u.pathname, ip = clientIp(req);
   // presenter
@@ -540,7 +559,7 @@ async function handle(req, res) {
     { const v = unsign(cookies(req)[QCOOKIE]); if (v && queue.some(function (q) { return 'q:' + q.id === v; })) { res.writeHead(303, { Location: '/__gw/waiting' }); return res.end(); } }
     if (!inviteValid(jm[1])) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again to get the current one.</p></div>'));
     if (!leadOf(req)) return html(res, 200, leadForm(jm[1].toUpperCase()));   // who they are, once, before the first demo
-    return html(res, 200, pickerPage(jm[1].toUpperCase()));
+    return startNew(req, res, jm[1].toUpperCase(), FIRST(), ip);   // then straight to the Liberty OS overview
   }
   if (P === '/__gw/lead' && req.method === 'POST') {
     const b = form(await readBody(req)), code = String(b.code || '').toUpperCase();
@@ -559,20 +578,7 @@ async function handle(req, res) {
     const b = form(await readBody(req));
     if (!known(b.biz)) return html(res, 400, noAccessPage());
     if (cur && live(cur.s)) { cur.s.active = b.biz; save(); provision(cur.sid, b.biz).catch(function () {}); res.writeHead(303, { Location: '/__gw/open' }); return res.end(); }
-    if (!inviteValid(b.code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
-    const lead = leadOf(req);
-    if (!lead) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(String(b.code || '')) }); return res.end(); }   // the sign-up comes first (checked on the server)
-    if (!startAllowed(ip)) return html(res, 429, pickerPage(b.code, 'Too many demos started from this device. Please wait a few minutes.'));
-    dropStale();
-    if (queue.length || !freeSlot()) {   // full: wait in line (the invitation was valid when they joined)
-      const tk = { id: crypto.randomBytes(12).toString('base64url'), biz: b.biz, at: now(), polled: now(), ip: ip, lead: lead.id };
-      queue.push(tk);
-      return send(res, 303, 'text/plain', '', { Location: '/__gw/waiting', 'Set-Cookie': cookieHeader(req, QCOOKIE, sign('q:' + tk.id), 3600) });
-    }
-    const sid = createSession(b.biz, ip, lead.id);
-    if (!hasStart(b.biz)) { endSession(sid, 'setup failed'); return html(res, 500, shell('Demo unavailable', '<div class="card"><h1>Sorry — this company is not available</h1></div>')); }
-    provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
-    return send(res, 303, 'text/plain', '', { Location: '/__gw/open', 'Set-Cookie': cookieHeader(req, COOKIE, sign(sid), CFG.sessionMs / 1000 + 3600) });
+    return startNew(req, res, b.code, b.biz, ip);
   }
   // waiting room
   if (P === '/__gw/waiting') return html(res, 200, waitingPage());
@@ -612,6 +618,12 @@ async function handle(req, res) {
     if (!hasStart(b.biz)) return json(res, 500, { error: 'This company is not available.' });
     s.active = b.biz; save(); provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
     return json(res, 200, { ok: true });
+  }
+  if (P === '/__gw/pick' && req.method === 'POST') {   // a company button on the overview page (a form post, same origin)
+    const b = form(await readBody(req));
+    if (!known(b.biz) || !hasStart(b.biz)) return html(res, 400, shell('Not available', '<div class="card"><h1>That company is not available</h1><p><a href="/">Back</a></p></div>'));
+    s.active = b.biz; save(); provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
+    res.writeHead(303, { Location: '/__gw/open' }); return res.end();
   }
   if (P.indexOf('/__gw/') === 0) return json(res, 404, { error: 'not found' });
   if (P === '/__demo/clock') return json(res, 404, { error: 'not found' });

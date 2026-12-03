@@ -326,11 +326,17 @@ function buildCommunity(now) {
 
 function build(now) {
   now = now == null ? Date.now() : now;
+  // Public (hosted) edition: no free evaluation offered anywhere. Every retailer owns a perpetual license; memberships are
+  // paid (Retailer D cancelled its own, to show the software keeps running), and the founding profile is left out.
+  const PUBLIC = process.env.DEMO_HOSTED === '1';
+  const DEFS = PUBLIC ? RETAILER_DEFS.map(function (d) { return Object.assign({}, d, { founding: false, license: 'perpetual', membership: d.id === 'dlr_d' ? 'cancelled' : 'paid' }); }) : RETAILER_DEFS;
   const keys = lic.generateKeys();
-  const retailers = RETAILER_DEFS.map(function (d) {
+  const retailers = DEFS.map(function (d) {
     const loc = { id: d.id + '_loc1', label: d.city + ' showroom (fictional)', city: d.city, state: d.state, lat: d.lat, lng: d.lng, verification: d.locationUnverified ? 'pending' : 'verified' };
     let membership;
-    if (d.membership === 'complimentary') membership = { plan: d.plan, status: 'complimentary', basis: 'Founding retailer evaluation', startedAt: iso(now - 45 * DAY), endsAt: null, autoBill: false };
+    if (d.membership === 'paid') membership = { plan: d.plan, status: 'active', basis: 'Paid membership', startedAt: iso(now - 120 * DAY), endsAt: null, autoBill: true };
+    else if (d.membership === 'cancelled') membership = { plan: d.plan, status: 'lapsed', basis: 'Membership cancelled by the retailer · the software keeps running', startedAt: iso(now - 190 * DAY), endsAt: iso(now - 5 * DAY), autoBill: false };
+    else if (d.membership === 'complimentary') membership = { plan: d.plan, status: 'complimentary', basis: 'Founding retailer evaluation', startedAt: iso(now - 45 * DAY), endsAt: null, autoBill: false };
     else if (d.membership === 'complimentary_postpurchase') membership = { plan: d.plan, status: 'complimentary', basis: '90 days included with perpetual purchase', startedAt: iso(now - 30 * DAY), endsAt: iso(now + 60 * DAY), autoBill: false };
     else membership = { plan: d.plan, status: 'lapsed', basis: 'Evaluation ended without purchase', startedAt: iso(now - 190 * DAY), endsAt: iso(now - 5 * DAY), autoBill: false };
     return {
@@ -343,7 +349,7 @@ function build(now) {
       credits: [], clock: { highWaterMs: now },
     };
   });
-  retailers.push({
+  if (!PUBLIC) retailers.push({
     id: LFS_PROFILE.id, letter: 'L', name: LFS_PROFILE.name, short: LFS_PROFILE.short, owner: LFS_PROFILE.owner, color: LFS_PROFILE.color, founding: true, profileOnly: true,
     locations: [{ id: 'dlr_lfs_loc1', label: 'Matthews, NC', city: 'Matthews', state: 'NC', lat: LFS_PROFILE.lat, lng: LFS_PROFILE.lng, verification: 'verified' }],
     membership: { plan: 'network-50', status: 'complimentary', basis: 'Founding retailer (demo profile)', startedAt: iso(now - 45 * DAY), endsAt: null, autoBill: false },
@@ -352,15 +358,16 @@ function build(now) {
 
   const licenses = [];
   const txns = [];
-  RETAILER_DEFS.forEach(function (d) {
+  DEFS.forEach(function (d) {
     const retailer = retailers.find(function (x) { return x.id === d.id; });
     let payload;
     if (d.license === 'eval_active') payload = lic.evaluationPayload({ licenseId: 'lic_' + d.letter.toLowerCase() + '1', retailerId: d.id, instanceId: retailer.instanceId, issuedAt: now - 45 * DAY, startsAt: now - 45 * DAY, expiresAt: now + 137 * DAY });
     if (d.license === 'eval_expiring') payload = lic.evaluationPayload({ licenseId: 'lic_' + d.letter.toLowerCase() + '1', retailerId: d.id, instanceId: retailer.instanceId, issuedAt: now - 170 * DAY, startsAt: now - 170 * DAY, expiresAt: now + 12 * DAY });
     if (d.license === 'eval_expired') payload = lic.evaluationPayload({ licenseId: 'lic_' + d.letter.toLowerCase() + '1', retailerId: d.id, instanceId: retailer.instanceId, issuedAt: now - 187 * DAY, startsAt: now - 187 * DAY, expiresAt: now - 5 * DAY });
     if (d.license === 'perpetual') {
-      payload = lic.perpetualPayload({ licenseId: 'lic_' + d.letter.toLowerCase() + '2', retailerId: d.id, instanceId: retailer.instanceId, issuedAt: now - 30 * DAY, convertedFrom: 'lic_c1' });
-      txns.push({ id: 'txn_c1', retailerId: d.id, kind: 'perpetual_purchase', amountCents: 1499500, simulated: true, at: iso(now - 30 * DAY), note: 'SIMULATED — no payment collected' });
+      const bought = PUBLIC ? { dlr_a: 210, dlr_b: 400, dlr_c: 30, dlr_d: 260 }[d.id] || 30 : 30;
+      payload = lic.perpetualPayload({ licenseId: 'lic_' + d.letter.toLowerCase() + '2', retailerId: d.id, instanceId: retailer.instanceId, issuedAt: now - bought * DAY, convertedFrom: PUBLIC ? null : 'lic_c1' });
+      txns.push({ id: 'txn_' + d.letter.toLowerCase() + '1', retailerId: d.id, kind: 'perpetual_purchase', amountCents: 1499500, simulated: true, at: iso(now - bought * DAY), note: 'SIMULATED — no payment collected' });
     }
     licenses.push({ id: payload.licenseId, retailerId: d.id, token: lic.sign(payload, keys.privateKeyPem), issuedAt: payload.issuedAt });
   });
