@@ -9,5 +9,5 @@ RUN mkdir -p data/hosted && chown -R node:node data/hosted
 # the gateway listens on $PORT (Render) or 8080; app copies stay on 127.0.0.1 inside the container
 ENV DEMO_GATEWAY_HOST=0.0.0.0 PORT=8080 NODE_ENV=demo DEMO_TRUST_PROXY=1
 EXPOSE 8080
-USER node
-CMD ["node", "os/gateway.js"]
+# starts as root only to hand the sign-ups disk (DEMO_LEADS_DIR) to the "node" user, then runs as "node" (os/hosted-entry.js)
+CMD ["node", "os/hosted-entry.js"]

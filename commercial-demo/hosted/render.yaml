@@ -10,6 +10,10 @@ services:
     plan: 2c-8g            # 2 CPU / 8 GB, $135/month: 8 visitors at once (tested). 2c-4g ($85): DEMO_MAX_ACTIVE 4, DEMO_MEMORY_MB 3300. See HOSTED.md
     region: virginia
     healthCheckPath: /robots.txt
+    disk:                  # demo sign-ups (name, e-mail, phone, business): kept across restarts and deploys. 1 GB ≈ $0.25/month
+      name: demo-signups
+      mountPath: /srv/signups
+      sizeGB: 1
     autoDeployTrigger: off # deploy only when you choose to
     envVars:
       - key: PORT
@@ -20,5 +24,7 @@ services:
         value: "8"
       - key: DEMO_MEMORY_MB
         value: "6800"
+      - key: DEMO_LEADS_DIR
+        value: /srv/signups
       - key: DEMO_CONTACT_JSON
         sync: false                  # asked once when the Blueprint is created

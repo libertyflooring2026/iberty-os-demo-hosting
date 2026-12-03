@@ -47,6 +47,7 @@ const multi = require('./multi');
 const bizrun = require('./bizrun');
 const dateshift = require('./dateshift');
 const qr = require('./qr');
+const leads = require('./leads');
 const { BUSINESSES, byKey } = require('./businesses');
 
 const DATA = path.dirname(path.dirname(path.dirname(multi.appDir('x'))));
@@ -54,6 +55,7 @@ const SEED = process.env.DEMO_SEED_DIR || path.join(DATA, 'biz-seed');
 const HOSTED = process.env.DEMO_HOSTED_DIR || path.join(DATA, 'hosted');
 const SESS_DIR = path.join(HOSTED, 'sessions');
 const STATE_FILE = path.join(HOSTED, 'state.json');
+const LEADS_DIR = process.env.DEMO_LEADS_DIR || path.join(HOSTED, 'leads');   // on Render: the persistent disk
 /** Memory this container may use: the cgroup limit when there is one (hosted containers), else the machine's. */
 function memLimitMB() {
   const total = require('os').totalmem() / 1048576;
@@ -77,7 +79,7 @@ const CFG = {
 };
 if (!CFG.maxActive) CFG.maxActive = CFG.maxProcs;
 const ACCESS = run.ACCESS_CODE;
-const COOKIE = 'lfsgw', PCOOKIE = 'lfsgw_p', QCOOKIE = 'lfsgw_q';
+const COOKIE = 'lfsgw', PCOOKIE = 'lfsgw_p', QCOOKIE = 'lfsgw_q', LCOOKIE = 'lfsgw_l';
 
 // ------------------------------------------------------------------------------------------------- state (on disk)
 let S = null;
@@ -145,9 +147,9 @@ function inUse(exceptSid) { const t = now(); return Object.keys(S.sessions).filt
 const queue = [];   // { id, biz, at, polled }
 function dropStale() { const t = now(); for (let i = queue.length - 1; i >= 0; i--) if (t - queue[i].polled > 60e3 || t - queue[i].at > 45 * 60e3) queue.splice(i, 1); }
 function freeSlot() { dropStale(); return inUse() < CFG.maxActive && activeCount() < CFG.maxSessions; }
-function createSession(biz, ip) {
+function createSession(biz, ip, lead) {
   const sid = crypto.randomBytes(18).toString('base64url');
-  S.sessions[sid] = { createdAt: now(), expiresAt: now() + CFG.sessionMs, active: biz, companies: {}, lastSeen: now(), ipHash: crypto.createHash('sha256').update(S.secret + ip).digest('hex').slice(0, 10) };
+  S.sessions[sid] = { createdAt: now(), expiresAt: now() + CFG.sessionMs, active: biz, companies: {}, lastSeen: now(), lead: lead || null, ipHash: crypto.createHash('sha256').update(S.secret + ip).digest('hex').slice(0, 10) };
   save(); return sid;
 }
 function seedMeta(key) { try { return JSON.parse(fs.readFileSync(path.join(SEED, key, 'seed-meta.json'), 'utf8')); } catch (e) { return {}; } }
@@ -168,7 +170,7 @@ function provision(sid, key) {
   const s = S.sessions[sid]; if (s.companies[key]) return Promise.resolve(s.companies[key]);
   if (key === NET) {   // the network demo makes its own fictional data, dated today, on first start
     fs.mkdirSync(path.join(companyDir(sid, key), 'data'), { recursive: true });
-    s.companies[key] = { createdAt: now() }; save(); return Promise.resolve(s.companies[key]);
+    s.companies[key] = { createdAt: now() }; save(); leads.noteOpened(s.lead, key); return Promise.resolve(s.companies[key]);
   }
   const k = sid + ':' + key; if (making[k]) return making[k];
   const src = path.join(SEED, key, 'data'), dst = path.join(companyDir(sid, key), 'data');
@@ -185,7 +187,7 @@ function provision(sid, key) {
       delete making[k];
       if (err) return reject(new Error('could not prepare the demo copy'));
       if (!S.sessions[sid] || S.sessions[sid].ended) return reject(new Error('the demo has ended'));
-      s.companies[key] = { createdAt: now(), shiftedDays: days, epoch: epoch }; save(); resolve(s.companies[key]);
+      s.companies[key] = { createdAt: now(), shiftedDays: days, epoch: epoch }; save(); leads.noteOpened(s.lead, key); resolve(s.companies[key]);
     });
   });
   return making[k];
@@ -316,6 +318,25 @@ function pickerPage(code, msg, cur) {
     (msg ? '<div class="note">' + esc(msg) + '</div>' : '') + cards + net +
     '<p class="note">Private to you for ' + HOURS_TXT + ' from when you start. Fictional businesses and people. Texts, e-mails, calls and payments are simulated: nothing is sent or charged.</p>');
 }
+function leadOf(req) { const v = unsign(cookies(req)[LCOOKIE]); return v && v.indexOf('l:') === 0 ? leads.get(v.slice(2)) : null; }
+const leadStarts = {};   // sign-up form posts per visitor address in the last 10 minutes
+function leadAllowed(ip) { const t = now(); leadStarts[ip] = (leadStarts[ip] || []).filter(function (x) { return t - x < 600e3; }); if (leadStarts[ip].length >= CFG.startsPerIp) return false; leadStarts[ip].push(t); return true; }
+function leadForm(code, errors, values, msg) {
+  errors = errors || {}; values = values || {};
+  const f = function (name, label, type, auto, extra) {
+    return '<label for="f_' + name + '" style="display:block;font-weight:700;margin:12px 0 4px">' + label + '</label>' +
+      '<input id="f_' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + auto + '" required ' + (extra || '') + ' value="' + esc(values[name] || '') + '"' +
+      ' style="width:100%;box-sizing:border-box;padding:13px;font-size:17px;border:1px solid ' + (errors[name] ? '#c2410c' : '#cdd6e2') + ';border-radius:10px"' + (errors[name] ? ' aria-invalid="true" aria-describedby="e_' + name + '"' : '') + '>' +
+      (errors[name] ? '<div id="e_' + name + '" style="color:#c2410c;font-size:14px;margin-top:4px">' + esc(errors[name]) + '</div>' : '');
+  };
+  return shell('Start your Liberty OS demo', '<h1>Try Liberty OS on your phone</h1><p class="k">Your own private copy of the real app with a fictional flooring company, for ' + HOURS_TXT + '. First, tell us who you are.</p>' +
+    (msg ? '<div class="note">' + esc(msg) + '</div>' : '') +
+    '<form class="card" method="post" action="/__gw/lead" novalidate><input type="hidden" name="code" value="' + esc(code) + '">' +
+    '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+    f('name', 'Your name', 'text', 'name') + f('business', 'Business name', 'text', 'organization') + f('email', 'E-mail', 'email', 'email', 'inputmode="email"') + f('phone', 'Phone', 'tel', 'tel', 'inputmode="tel"') +
+    '<button class="btn" style="width:100%;margin-top:16px;padding:14px;font-size:17px">Continue to the demo</button>' +
+    '<p class="k" style="margin-bottom:0">Liberty OS uses these details to follow up with you about the demo.</p></form>');
+}
 function waitingPage() {
   return shell('Waiting for a demo place', '<div class="card" style="text-align:center"><div style="font-size:40px">⏳</div><h1>You’re in line</h1><p id="m">Every demo place is in use right now. Keep this page open: your demo starts automatically.</p>' +
     '<p style="font-size:28px;font-weight:800;margin:6px 0" id="pos"></p><p class="k">Your ' + HOURS_TXT + ' start when your demo opens, not now.</p></div>' +
@@ -345,7 +366,7 @@ function presenterLogin(msg) {
     '<script>(function(){var k=new URLSearchParams(location.hash.slice(1)).get("key");if(k){history.replaceState(null,"",location.pathname);var f=document.forms[0];f.key.value=k;f.submit();}})();</script>');
 }
 function presenterPage() {
-  return shell('Presenter · Liberty OS demo', '<style>main{max-width:980px}.grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}}' +
+  return shell('Presenter · Liberty OS demo', '<style>main{max-width:980px}.grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}.grid>*{min-width:0}' +
     '#qr svg{width:100%;height:auto;display:block}.code{font-size:34px;font-weight:800;letter-spacing:.08em;text-align:center;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #e5ebf3;text-align:left}' +
     'label{display:block;font-size:13px;color:#5b6b80;margin-top:8px}input[type=text]{width:100%;box-sizing:border-box;padding:9px;border:1px solid #cdd6e2;border-radius:8px;font:inherit}</style>' +
     '<h1>Liberty OS demo · presenter</h1><div class="grid"><div class="card"><div id="qr" aria-live="polite"></div><div class="code" id="code">…</div><div class="k" id="exp" style="text-align:center"></div>' +
@@ -355,7 +376,9 @@ function presenterPage() {
     '<p class="k">For links you text, pick 1, 3 or 7 days so people can open them later. Anyone with the link can start a demo until it expires; “New code” or “Pause” stops it.</p>' +
     '<label><input type="checkbox" id="ar" onchange="act(\'settings\',{autoRenew:this.checked})"> Make a new code automatically when one expires</label>' +
     '<p class="k">The code only starts demos. Each visitor’s demo then runs for ' + HOURS_TXT + ' from its own start, on the server; new codes do not affect running demos.</p></div>' +
-    '<div><div class="card"><b id="cnt"></b><table><thead><tr><th>Started</th><th>Time left</th><th>Companies</th><th></th></tr></thead><tbody id="ss"></tbody></table></div>' +
+    '<div><div class="card"><b id="cnt"></b><div style="overflow-x:auto"><table><thead><tr><th>Who</th><th>Started</th><th>Time left</th><th>Opened</th><th></th></tr></thead><tbody id="ss"></tbody></table></div></div>' +
+    '<div class="card"><b id="lc">Sign-ups</b> <a class="btn sec" href="/presenter/leads.csv" style="float:right;margin-top:-6px">Download all (spreadsheet)</a><div class="k" id="al" style="clear:both"></div>' +
+    '<div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Name</th><th>Business</th><th>Phone</th><th>E-mail</th><th>Opened</th></tr></thead><tbody id="ld"></tbody></table></div></div>' +
     '<div class="card"><b>“Demo ended” screen</b><form id="cf" onsubmit="event.preventDefault();var o={};[].forEach.call(this.elements,function(e){if(e.name)o[e.name]=e.value;});act(\'contact\',o);">' +
     ['heading', 'message', 'name', 'company', 'phone', 'email', 'website'].map(function (f) { return '<label>' + f[0].toUpperCase() + f.slice(1) + '<input type="text" name="' + f + '"></label>'; }).join('') +
     '<button class="btn" style="margin-top:10px">Save</button></form></div></div></div>' +
@@ -365,6 +388,7 @@ function presenterPage() {
     'function share(){if(!S.invite)return;var u=S.joinUrl;if(navigator.share){navigator.share({title:"Liberty OS demo",text:msg(),url:u}).catch(function(){});}else{location.href="sms:?&body="+encodeURIComponent(msg()+" "+u);}}' +
     'function copyLink(){if(!S.invite)return;var u=S.joinUrl,b=document.getElementById("cpy");function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy link";},2000);}' +
     'if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this link",u);});else prompt("Copy this link",u);}' +
+    'function h(x){return String(x==null?"":x).replace(/[&<>"\x27]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\x22":"&quot;","\\x27":"&#39;"}[c];});}' +
     'function left(ms){if(ms<=0)return "ended";var m=Math.floor(ms/60000);return Math.floor(m/60)+"h "+(m%60)+"m";}' +
     'function draw(j){if(!j||j.error){if(j&&j.error==="login")location.reload();return;}S=j;var c=j.invite?j.invite.code:"";document.getElementById("code").textContent=c||(j.paused?"Paused":"No code");' +
     'if(c!==lastCode){lastCode=c;document.getElementById("qr").innerHTML=c?j.qr:"<p class=k style=text-align:center>New demos are not open.</p>";}' +
@@ -372,7 +396,9 @@ function presenterPage() {
     'document.getElementById("shr").disabled=document.getElementById("cpy").disabled=!j.invite;' +
     'document.getElementById("pz").textContent=j.paused?"Open new demos":"Pause new demos";document.getElementById("life").value=String(j.inviteMin);document.getElementById("ar").checked=!!j.autoRenew;' +
     'document.getElementById("cnt").textContent=j.sessions.length+" demo"+(j.sessions.length===1?"":"s")+" running · "+j.inUse+"/"+j.maxActive+" in use now · "+j.waiting+" waiting · "+j.procs+" app copies, "+j.memoryMB+"/"+j.memoryLimitMB+" MB";' +
-    'document.getElementById("ss").innerHTML=j.sessions.map(function(s){return "<tr><td>"+new Date(s.createdAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+"</td><td>"+left(s.expiresAt-j.now)+"</td><td>"+s.companies.join(", ")+"</td><td><button class=\\"btn warn\\" onclick=\\"if(confirm(\'End this demo now? Its data is deleted.\'))act(\'end\',{id:\'"+s.id+"\'})\\">End</button></td></tr>";}).join("");' +
+    'document.getElementById("ss").innerHTML=j.sessions.map(function(s){return "<tr><td>"+h(s.who)+"</td><td>"+new Date(s.createdAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+"</td><td>"+left(s.expiresAt-j.now)+"</td><td>"+s.companies.join(", ")+"</td><td><button class=\\"btn warn\\" onclick=\\"if(confirm(\'End this demo now? Its data is deleted.\'))act(\'end\',{id:\'"+s.id+"\'})\\">End</button></td></tr>";}).join("");' +
+    'document.getElementById("lc").textContent="Sign-ups ("+j.signupCount+")";document.getElementById("al").textContent="Alerts: "+(j.alerts.email?"e-mail on":"e-mail off")+" · "+(j.alerts.sms?"text on":"text off")+(j.signupCount>25?" · newest 25 shown":"");' +
+    'document.getElementById("ld").innerHTML=j.signups.map(function(l){return "<tr><td>"+new Date(l.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+"</td><td>"+h(l.name)+"</td><td>"+h(l.business)+"</td><td><a href=\\"tel:"+h(l.phone.replace(/[^\\d+]/g,""))+"\\">"+h(l.phone)+"</a></td><td><a href=\\"mailto:"+h(l.email)+"\\">"+h(l.email)+"</a></td><td>"+h(l.opened.join(", "))+"</td></tr>";}).join("")||"<tr><td colspan=6 class=k>No sign-ups yet.</td></tr>";' +
     'var f=document.getElementById("cf");if(!f.dataset.filled&&j.contact){[].forEach.call(f.elements,function(e){if(e.name)e.value=j.contact[e.name]||"";});f.dataset.filled=1;}}' +
     'function poll(){fetch("/presenter/api/state",{method:"POST",headers:{"x-gw":"1"}}).then(function(r){return r.json();}).then(draw).catch(function(){});}poll();setInterval(poll,5000);</script>');
 }
@@ -382,8 +408,9 @@ function presenterState(req) {
   return {
     now: now(), paused: !!S.paused, autoRenew: !!S.autoRenew, inviteMin: S.inviteMin, invite: inv ? { code: inv.code, expiresAt: inv.expiresAt } : null, joinUrl: joinUrl,
     qr: inv ? qr.svg(joinUrl, { size: 360 }) : '', procs: Object.keys(procs).length, maxProcs: CFG.maxProcs, maxSessions: CFG.maxSessions, contact: S.contact,
+    signups: leads.list(25, shortName), signupCount: leads.count(), alerts: leads.alertStatus().configured,
     inUse: inUse(), maxActive: CFG.maxActive, waiting: (dropStale(), queue.length), memoryMB: Math.round(memUse()), memoryLimitMB: CFG.memoryMB,
-    sessions: Object.keys(S.sessions).filter(function (k) { return live(S.sessions[k]); }).map(function (k) { const s = S.sessions[k]; return { id: pubId(k), createdAt: s.createdAt, expiresAt: s.expiresAt, companies: Object.keys(s.companies).map(shortName) }; }),
+    sessions: Object.keys(S.sessions).filter(function (k) { return live(S.sessions[k]); }).map(function (k) { const s = S.sessions[k]; const l = leads.get(s.lead); return { id: pubId(k), createdAt: s.createdAt, expiresAt: s.expiresAt, who: l ? l.name + ' · ' + l.business : '', companies: Object.keys(s.companies).map(shortName) }; }),
     _pub: pubId,
   };
 }
@@ -420,7 +447,7 @@ function proxy(req, res, port) {
   const h = {};
   Object.keys(req.headers).forEach(function (k) { if (HOP.indexOf(k) < 0 && !/^x-forwarded-/.test(k)) h[k] = req.headers[k]; });
   // the gateway's cookies never reach the app
-  if (h.cookie) { h.cookie = h.cookie.split(';').filter(function (p) { const n = p.split('=')[0].trim(); return n !== COOKIE && n !== PCOOKIE; }).join(';'); if (!h.cookie.trim()) delete h.cookie; }
+  if (h.cookie) { h.cookie = h.cookie.split(';').filter(function (p) { const n = p.split('=')[0].trim(); return n !== COOKIE && n !== PCOOKIE && n !== LCOOKIE && n !== QCOOKIE; }).join(';'); if (!h.cookie.trim()) delete h.cookie; }
   h['x-forwarded-proto'] = secure(req) ? 'https' : 'http';
   if (wantsHtml(req)) h['accept-encoding'] = 'identity';   // pages are read to add the demo bar
   const up = http.request({ host: '127.0.0.1', port: port, method: req.method, path: req.url, headers: h }, function (r) {
@@ -481,6 +508,10 @@ async function handle(req, res) {
     if (!keyOk(b.key)) { await new Promise(function (r) { setTimeout(r, 800); }); return html(res, 401, presenterLogin('That key is not right.')); }
     return send(res, 303, 'text/plain', '', { Location: '/presenter', 'Set-Cookie': cookieHeader(req, PCOOKIE, sign('p:' + (now() + 12 * 3600e3)), 12 * 3600, true) });
   }
+  if (P === '/presenter/leads.csv') {
+    if (!presenterOk(req)) return html(res, 401, presenterLogin());
+    return send(res, 200, 'text/csv; charset=utf-8', leads.csv(shortName), { 'Content-Disposition': 'attachment; filename="liberty-os-demo-signups-' + new Date().toISOString().slice(0, 10) + '.csv"' });
+  }
   if (P.indexOf('/presenter/api/') === 0) {
     if (req.method !== 'POST' || req.headers['x-gw'] !== '1') return json(res, 400, { error: 'bad request' });
     if (!presenterOk(req)) return json(res, 401, { error: 'login' });
@@ -508,21 +539,37 @@ async function handle(req, res) {
     if (cur && live(cur.s)) return html(res, 200, pickerPage(jm[1].toUpperCase(), '', cur.s));   // already in a demo: choose what to open; same session, same clock
     { const v = unsign(cookies(req)[QCOOKIE]); if (v && queue.some(function (q) { return 'q:' + q.id === v; })) { res.writeHead(303, { Location: '/__gw/waiting' }); return res.end(); } }
     if (!inviteValid(jm[1])) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again to get the current one.</p></div>'));
+    if (!leadOf(req)) return html(res, 200, leadForm(jm[1].toUpperCase()));   // who they are, once, before the first demo
     return html(res, 200, pickerPage(jm[1].toUpperCase()));
+  }
+  if (P === '/__gw/lead' && req.method === 'POST') {
+    const b = form(await readBody(req)), code = String(b.code || '').toUpperCase();
+    if (!inviteValid(code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
+    if (b.website) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(code) }); return res.end(); }   // a bot filled the hidden field: nothing saved
+    if (!leadAllowed(ip)) return html(res, 429, leadForm(code, {}, b, 'Too many sign-ups from this connection. Please wait a few minutes.'));
+    const chk = leads.validate(b);
+    if (!chk.ok) return html(res, 400, leadForm(code, chk.errors, chk.values));
+    let lead;
+    try { lead = leads.save(chk.values, { code: code }); }
+    catch (e) { console.error('gateway: could not save a sign-up'); return html(res, 500, leadForm(code, {}, chk.values, 'Sorry, something went wrong. Please try again.')); }
+    leads.notify(lead).catch(function () {});
+    return send(res, 303, 'text/plain', '', { Location: '/join/' + encodeURIComponent(code), 'Set-Cookie': cookieHeader(req, LCOOKIE, sign('l:' + lead.id), 30 * 86400) });
   }
   if (P === '/__gw/start' && req.method === 'POST') {
     const b = form(await readBody(req));
     if (!known(b.biz)) return html(res, 400, noAccessPage());
     if (cur && live(cur.s)) { cur.s.active = b.biz; save(); provision(cur.sid, b.biz).catch(function () {}); res.writeHead(303, { Location: '/__gw/open' }); return res.end(); }
     if (!inviteValid(b.code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
+    const lead = leadOf(req);
+    if (!lead) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(String(b.code || '')) }); return res.end(); }   // the sign-up comes first (checked on the server)
     if (!startAllowed(ip)) return html(res, 429, pickerPage(b.code, 'Too many demos started from this device. Please wait a few minutes.'));
     dropStale();
     if (queue.length || !freeSlot()) {   // full: wait in line (the invitation was valid when they joined)
-      const tk = { id: crypto.randomBytes(12).toString('base64url'), biz: b.biz, at: now(), polled: now(), ip: ip };
+      const tk = { id: crypto.randomBytes(12).toString('base64url'), biz: b.biz, at: now(), polled: now(), ip: ip, lead: lead.id };
       queue.push(tk);
       return send(res, 303, 'text/plain', '', { Location: '/__gw/waiting', 'Set-Cookie': cookieHeader(req, QCOOKIE, sign('q:' + tk.id), 3600) });
     }
-    const sid = createSession(b.biz, ip);
+    const sid = createSession(b.biz, ip, lead.id);
     if (!hasStart(b.biz)) { endSession(sid, 'setup failed'); return html(res, 500, shell('Demo unavailable', '<div class="card"><h1>Sorry — this company is not available</h1></div>')); }
     provision(sid, b.biz).then(function () { return ensureProc(sid, b.biz); }).catch(function () {});
     return send(res, 303, 'text/plain', '', { Location: '/__gw/open', 'Set-Cookie': cookieHeader(req, COOKIE, sign(sid), CFG.sessionMs / 1000 + 3600) });
@@ -538,7 +585,7 @@ async function handle(req, res) {
     if (i < 0) return json(res, 200, { gone: true });
     queue[i].polled = now();
     if (i === 0 && freeSlot()) {
-      const tk = queue.shift(), sid = createSession(tk.biz, tk.ip);
+      const tk = queue.shift(), sid = createSession(tk.biz, tk.ip, tk.lead);
       provision(sid, tk.biz).then(function () { return ensureProc(sid, tk.biz); }).catch(function () {});
       return json(res, 200, { admitted: true }, { 'Set-Cookie': [cookieHeader(req, COOKIE, sign(sid), CFG.sessionMs / 1000 + 3600), cookieHeader(req, QCOOKIE, '', 0)] });
     }
@@ -576,6 +623,8 @@ async function handle(req, res) {
 
 function start() {
   const key = load();
+  const L = leads.init(LEADS_DIR);   // a missing or unwritable folder stops the start: sign-ups must not be lost quietly
+  fs.accessSync(L.dir, fs.constants.W_OK);
   const srv = http.createServer(function (req, res) { handle(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { ok: false, message: 'gateway error' }); else res.end(); console.error('gateway:', e && e.message); }); });
   srv.on('upgrade', function (req, sock) { sock.destroy(); });   // the app uses no WebSockets
   const timer = setInterval(reap, 30e3), memTimer = setInterval(trimMemory, 5e3);

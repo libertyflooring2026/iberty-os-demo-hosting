@@ -57,6 +57,16 @@ phone ──HTTPS──► gateway (os/gateway.js, one public port)
   Its application buttons are hidden unless `DEMO_PUBLIC_SITE_URL` points to the published Liberty OS website.
 - **Opening the link again** shows "Your demo is still running" with the time left, a Continue button and the choice of
   company or network. It never starts a second demo or adds time.
+- **Sign-up first.** A new visitor fills in name, business, e-mail and phone before picking a company (checked on the
+  server; nobody starts a demo without it; asked once per phone). Sign-ups are saved in `DEMO_LEADS_DIR` (on Render: the
+  1 GB disk `demo-signups` at `/srv/signups`, kept across restarts and deploys), file mode 600, never logged and never
+  passed to the app copies. The presenter screen lists the newest 25 with who is in each running demo, and **Download all
+  (spreadsheet)** gives every sign-up as CSV. The container starts as root only to give that disk to the `node` user
+  (`os/hosted-entry.js`), then runs as `node`.
+- **Sign-up alerts (optional)**, sent by the gateway only. E-mail (Resend): `RESEND_API_KEY`, `DEMO_LEAD_EMAIL_TO`,
+  `DEMO_LEAD_EMAIL_FROM` (an address on a domain verified in Resend). Text (Twilio): `TWILIO_ACCOUNT_SID`,
+  `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `DEMO_LEAD_SMS_TO`. Use keys made for this demo, not the production app's. The
+  presenter screen shows whether each is on. A failed alert never blocks the visitor.
 - **Texting a demo.** The presenter screen has **Text this demo** (the phone's share menu, else a text message) and
   **Copy link**. Code lifetimes go up to 1, 3 or 7 days for links sent to people who open them later; changing the
   lifetime also changes the current code's end. "New code" or "Pause" stops a sent link from starting demos.
