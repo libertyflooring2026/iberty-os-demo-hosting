@@ -649,6 +649,35 @@
   });
 
   // ---------- public site ----------
+  // What Liberty OS does, as shown on the overview (each line is a feature of the real app; B2B price lists: the commercial edition).
+  var FEATURES = [
+    ['Win the sale', [
+      ['$', 'Quotes that price themselves', 'Rooms, measurements, waste factors, labor minimums, trim and margin built in — accurate quotes in minutes.'],
+      ['⇅', 'Manufacturer pricing, automatically', 'Your B2B price lists load automatically when manufacturers send out new ones. No outside catalog service, no retyping.'],
+      ['✍', 'Sign and pay from a link', 'The customer opens the quote on their phone, picks options, signs and pays the deposit by card.'],
+      ['👁', 'Quote seen & notifications', 'See when a customer opens a quote and how many times, right on the quote and the salesperson’s home screen. Push notifications reach your team’s phones.'],
+      ['☑', 'Follow-ups that don’t slip', 'Each salesperson’s home screen lists today’s appointments, quotes to chase and customers waiting on an answer.'],
+      ['☺', 'Customers, realtors & referrals', 'Shared client files, realtor relationships, open houses, outreach scripts and where every lead came from.'],
+    ]],
+    ['Run the jobs', [
+      ['▦', 'Jobs & scheduling', 'Signed quotes become jobs. Measures and installs land on one calendar the office, sales and installers all see.'],
+      ['📦', 'Automatic purchase orders', 'A signed job creates its purchase orders for the materials, by vendor. Vendor bills attach later, so material cost per job is exact.'],
+      ['📋', 'Automatic work orders', 'Every install gets a work order with rooms, products, measurements and notes — on the installer’s phone, no paperwork.'],
+      ['📷', 'Installer photos & job site', 'Installers see their schedule on their phone, take before-and-after photos, add notes and log start and finish times.'],
+    ]],
+    ['Get paid and pay your people', [
+      ['💳', 'Payment processing', 'Card payments and deposits through the customer’s link and pay links. Every payment is recorded against its invoice, so balances and aging are always current.'],
+      ['🧾', 'Payroll for installers & salespeople', 'Installer pay per completed job and sales commission from signed deals at the margin sold, by pay period. Checks logged; installer invoices checked against expected pay.'],
+      ['📈', 'Job profit, for real', 'Revenue, materials, installer pay and commission on every job: the margin you actually made next to the margin you sold.'],
+    ]],
+    ['See your business', [
+      ['↗', 'Sales & profitability', 'Close rates, sales by person and source, margin sold vs. verified — “Insufficient Data” instead of guesses.'],
+      ['🏆', 'Team goals & performance', 'Monthly goals, levels and a leaderboard for every salesperson. Owners can open any team member’s day.'],
+      ['🔒', 'Backed up, every night', 'Encrypted off-site backups and data checks. Your records are never lost or quietly overwritten.'],
+      ['✦', 'AI Maintenance Center', 'Generate precise prompts for Claude Code to fix, customize or extend your own system.'],
+      ['⚿', 'You own it', 'Perpetual license, your hosting, your data. Keeps running no matter what happens to us.'],
+    ]],
+  ];
   function renderSite() {
     var a = S.me.actor;
     var H = !!S.me.hosted;
@@ -658,8 +687,8 @@
       '<div class="in"><div><div class="pill" style="background:rgba(255,255,255,.12);color:#fff;margin-bottom:14px">Built by a flooring retailer, for flooring retailers</div><h1>The flooring business operating system you actually own.</h1><p class="lead">Quotes, jobs, scheduling, sales and profitability in one system — with the complete source code, so you can customize it yourself with AI. Plus a private network where independent retailers share what works, protected by territory.</p><div class="row"><a class="btn red" href="#apply">' + (H ? 'Try it yourself' : 'Apply to be a Founding Retailer') + '</a><a class="btn" href="#how" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">How it works</a></div></div>' +
       (H ? '<div class="offer"><div class="small" style="color:#c9d4ea">Perpetual ownership license</div><div class="big">$14,995 once</div><ul class="list-plain"><li>Complete editable source code</li><li>Unlimited users</li><li>No mandatory software subscription</li><li>Manufacturer B2B price lists loaded automatically</li><li>Optional Innovation Network</li><li>Competitive territory protection</li><li>Private retailer community</li></ul></div>'
         : '<div class="offer"><div class="small" style="color:#c9d4ea">Founding Retailer Program · about 10 retailers</div><div class="big">6 months free</div><ul class="list-plain"><li>No credit card required for the evaluation</li><li>No obligation to purchase</li><li>Then a one-time <strong>$14,995</strong> perpetual license</li><li>Complete editable source code</li><li>No mandatory software subscription</li><li>Optional Innovation Network, with 90 more complimentary days after purchase</li><li>Competitive territory protection</li><li>Private retailer community</li></ul></div></div>') + '</div></section>' +
-      '<section class="site-sec" id="how"><h2>Everything a flooring store runs on</h2><p class="muted">Proven daily at a working flooring retailer before it was offered to anyone else.</p><div class="grid g3" style="margin-top:20px">' +
-      [['$', 'Quotes that price themselves', 'Waste factors, labor minimums and margin built in — from your own pricing source.'], ['⇅', 'Manufacturer pricing, automatically', 'Your B2B price lists load automatically when manufacturers send out new ones. No outside catalog service, no retyping.'], ['▦', 'Jobs & scheduling', 'Signed quotes become jobs, installers get their schedule, everyone sees the same calendar.'], ['↗', 'Sales & profitability', 'Close rates per client, margin sold vs. verified — "Insufficient Data" instead of guesses.'], ['☺', 'Customers & realtors', 'Shared client files and realtor relationships your whole team can work from.'], ['✦', 'AI Maintenance Center', 'Generate precise prompts for Claude Code to fix, customize or extend your own system.'], ['⚿', 'You own it', 'Perpetual license, your hosting, your data. Keeps running no matter what happens to us.']].map(function (f) { return '<div class="feature"><div class="fi">' + f[0] + '</div><h3>' + f[1] + '</h3><p class="small muted">' + f[2] + '</p></div>'; }).join('') + '</div></section>' +
+      '<section class="site-sec" id="how"><h2>Everything a flooring store runs on</h2><p class="muted">Proven daily at a working flooring retailer before it was offered to anyone else. One system from the first quote to the final payment, payroll and profit.</p>' +
+      FEATURES.map(function (g) { return '<h3 style="margin:26px 0 0;font-size:19px">' + g[0] + '</h3><div class="grid g3" style="margin-top:12px">' + g[1].map(function (f) { return '<div class="feature"><div class="fi">' + f[0] + '</div><h3>' + f[1] + '</h3><p class="small muted">' + f[2] + '</p></div>'; }).join('') + '</div>'; }).join('') + '</section>' +
       '<section class="site-sec" style="padding-top:0"><h2>The Innovation Network</h2><p class="muted">Optional membership. Retailers share improvements they built — privately, territory-protected or with everyone.</p><div class="grid g3" style="margin-top:20px">' +
       [['50-mile protection', 199], ['100-mile protection', 299], ['200-mile protection', 499]].map(function (p) { return '<div class="price-card"><div class="small muted">' + p[0] + '</div><div class="p">$' + p[1] + '<span class="small muted">/month</span></div><p class="small muted">Innovations, certified packages and the private retailer community.</p></div>'; }).join('') + '</div><p class="small muted" style="margin-top:12px">' + (H ? '' : 'Every purchase includes 90 days of standard (50-mile) membership. ') + 'Reciprocal rule: two retailers see each other\'s protected work only when they are farther apart than the larger of their two radii. Cancelling membership never affects the software you own.</p></section>' +
       (H ? '<section class="apply" id="apply"><div class="site-sec"><h2>Try Liberty OS yourself</h2>' +
