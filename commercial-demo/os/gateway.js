@@ -338,6 +338,20 @@ function html(res, code, body, headers) { send(res, code, 'text/html; charset=ut
 function json(res, code, o, headers) { send(res, code, 'application/json', JSON.stringify(o), headers); }
 function wantsHtml(req) { return req.method === 'GET' && /text\/html/.test(String(req.headers.accept || '')); }
 
+function contactCard(c) {
+  const line = function (label, v, href) { return v ? '<div><span class="k">' + label + '</span><br><b>' + (href ? '<a href="' + esc(href) + '">' + esc(v) + '</a>' : esc(v)) + '</b></div>' : ''; };
+  const body = line('Contact', c.name) + line('Company', c.company) + line('Phone', c.phone, c.phone ? 'tel:' + c.phone.replace(/[^\d+]/g, '') : '') +
+    line('E-mail', c.email, c.email ? 'mailto:' + c.email : '') + line('Website', c.website, /^https?:\/\//.test(c.website || '') ? c.website : '');
+  return body ? '<div class="card" style="display:grid;gap:12px">' + body + '</div>' : '';
+}
+function messageParas(c) { return String(c.message || '').split(/\n+/).filter(Boolean).map(function (para) { return '<p style="text-align:left">' + esc(para) + '</p>'; }).join(''); }
+/** An expired QR code or texted link: the presenter's message and contact (set on the presenter screen), and how to get a new link. */
+function expiredPage() {
+  const c = S.contact || {}, who = c.name ? esc(c.name.split(' ')[0]) : 'the person who shared it';
+  return shell('Link expired · Liberty OS', '<div class="card" style="text-align:center"><div style="font-size:44px">🔗</div><h1>This link has expired</h1>' +
+    '<p>Text or e-mail ' + who + ' for a fresh link, or scan the QR code on the presenter’s screen again.</p></div>' +
+    (c.message ? '<div class="card"><h2 style="margin-top:0;font-size:20px">' + esc(c.heading || 'Liberty OS') + '</h2>' + messageParas(c) + '</div>' : '') + contactCard(c));
+}
 function endedPage() {
   const c = S.contact || {};
   const line = function (label, v, href) { return v ? '<div><span class="k">' + label + '</span><br><b>' + (href ? '<a href="' + esc(href) + '">' + esc(v) + '</a>' : esc(v)) + '</b></div>' : ''; };
@@ -553,7 +567,7 @@ async function companyInfo(sid, key, s) {
 // ------------------------------------------------------------------------------------------------- server
 /** A new visitor's demo (after the sign-up): a session in `biz`, or a place in line when every place is in use. */
 function startNew(req, res, code, biz, ip) {
-  if (!inviteValid(code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
+  if (!inviteValid(code)) return html(res, 410, expiredPage());
   const lead = leadOf(req);
   if (!lead) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(String(code || '')) }); return res.end(); }   // the sign-up comes first (checked on the server)
   if (!startAllowed(ip)) return html(res, 429, shell('One moment', '<div class="card"><h1>Too many demos started from this connection</h1><p>Please wait a few minutes, then scan again.</p></div>'));
@@ -616,13 +630,13 @@ async function handle(req, res) {
   if (jm) {
     if (cur && live(cur.s)) return html(res, 200, pickerPage(jm[1].toUpperCase(), '', cur.s));   // already in a demo: choose what to open; same session, same clock
     { const v = unsign(cookies(req)[QCOOKIE]); if (v && queue.some(function (q) { return 'q:' + q.id === v; })) { res.writeHead(303, { Location: '/__gw/waiting' }); return res.end(); } }
-    if (!inviteValid(jm[1])) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again to get the current one.</p></div>'));
+    if (!inviteValid(jm[1])) return html(res, 410, expiredPage());
     if (!leadOf(req)) return html(res, 200, leadForm(jm[1].toUpperCase()));   // who they are, once, before the first demo
     return startNew(req, res, jm[1].toUpperCase(), FIRST(), ip);   // then straight to the Liberty OS overview
   }
   if (P === '/__gw/lead' && req.method === 'POST') {
     const b = form(await readBody(req)), code = String(b.code || '').toUpperCase();
-    if (!inviteValid(code)) return html(res, 410, shell('Invitation expired', '<div class="card"><h1>This code has expired</h1><p>Scan the QR code on the presenter’s screen again.</p></div>'));
+    if (!inviteValid(code)) return html(res, 410, expiredPage());
     if (b.website) { res.writeHead(303, { Location: '/join/' + encodeURIComponent(code) }); return res.end(); }   // a bot filled the hidden field: nothing saved
     if (!leadAllowed(ip)) return html(res, 429, leadForm(code, {}, b, 'Too many sign-ups from this connection. Please wait a few minutes.'));
     const chk = leads.validate(b);
