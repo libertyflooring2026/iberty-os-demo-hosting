@@ -299,8 +299,22 @@ const CSS = 'body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;bac
   '.biz{display:block;width:100%;text-align:left;border:0;border-left:8px solid var(--c);background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.07);font:inherit;color:inherit;cursor:pointer}' +
   '.biz b{font-size:18px}.biz .sz{float:right;background:var(--c);color:#fff;border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px}.note{background:#fff3cd;color:#6b4e00;border-radius:10px;padding:10px 12px;font-size:14px}' +
   '.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;background:#1f4e8c;color:#fff;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}.btn.sec{background:#e5ebf3;color:#14243a}.btn.warn{background:#fde8e1;color:#9a3412}';
+// The card a texted or e-mailed demo link shows (same style as the Liberty OS client links, with Liberty OS in place of the store).
+const ASSETS = path.join(__dirname, 'assets');
+const ASSET_FILES = { '/__gw/link-preview.png': 'link-preview.png', '/__gw/icon-512.png': 'icon-512.png', '/__gw/apple-touch-icon.png': 'apple-touch-icon.png', '/__gw/favicon-32.png': 'favicon-32.png' };
+let lastBase = '';   // the public address of the latest request (Render: RENDER_EXTERNAL_URL), for the absolute picture URL
+const PREVIEW = { title: 'Try Liberty OS', desc: 'Your own private demo of the real Liberty OS app, on your phone. A fictional flooring company to click around in. No commitment needed.' };
+function previewHead() {
+  const base = CFG.publicUrl || lastBase, img = base + '/__gw/link-preview.png?v=1', t = esc(PREVIEW.title), d = esc(PREVIEW.desc);
+  return '<meta name="description" content="' + d + '"><meta name="theme-color" content="#172e56">' +
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Liberty OS"><meta property="og:title" content="' + t + '"><meta property="og:description" content="' + d + '">' +
+    (base ? '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:secure_url" content="' + esc(img) + '"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Liberty OS">' +
+      '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + esc(img) + '">' : '') +
+    '<meta name="twitter:title" content="' + t + '"><meta name="twitter:description" content="' + d + '">' +
+    '<link rel="icon" href="/__gw/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/__gw/icon-512.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="/__gw/apple-touch-icon.png">';
+}
 function shell(title, body, extraHead) {
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' + esc(title) + '</title><style>' + CSS + '</style>' + (extraHead || '') + '</head><body><main>' + body + '</main></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' + esc(title) + '</title>' + previewHead() + '<style>' + CSS + '</style>' + (extraHead || '') + '</head><body><main>' + body + '</main></body></html>';
 }
 function send(res, code, type, body, headers) { res.writeHead(code, Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' }, headers || {})); res.end(body); }
 function html(res, code, body, headers) { send(res, code, 'text/html; charset=utf-8', body, headers); }
@@ -404,7 +418,7 @@ function presenterPage() {
     '<button class="btn" style="margin-top:10px">Save</button></form></div></div></div>' +
     '<script>var S={},lastCode="";function act(a,b){return fetch("/presenter/api/"+a,{method:"POST",headers:{"Content-Type":"application/json","x-gw":"1"},body:JSON.stringify(b||{})}).then(function(r){return r.json();}).then(draw);}' +
     'var HRS=' + JSON.stringify(HOURS_ADJ) + ';function until(t){return new Date(t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}' +
-    'function msg(){return "Try Liberty OS on your phone: your own private "+HRS+" demo of the real app with a fictional flooring company. No account needed. Link works until "+until(S.invite.expiresAt)+".";}' +
+    'function msg(){return ' + JSON.stringify('Hey! Here’s your link to give Liberty OS a try. You’ll have ' + HOURS_TXT + ' to explore the real app on your phone, using a fictional flooring company so you can click around and make yourself at home. No commitment needed. I’d love to hear what you think!') + ';}' +
     'function share(){if(!S.invite)return;var u=S.joinUrl;if(navigator.share){navigator.share({title:"Liberty OS demo",text:msg(),url:u}).catch(function(){});}else{location.href="sms:?&body="+encodeURIComponent(msg()+" "+u);}}' +
     'function copyLink(){if(!S.invite)return;var u=S.joinUrl,b=document.getElementById("cpy");function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy link";},2000);}' +
     'if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this link",u);});else prompt("Copy this link",u);}' +
@@ -540,6 +554,13 @@ const FIRST = function () { return known(NET) ? NET : BUSINESSES[0].key; };   //
 
 async function handle(req, res) {
   const u = new URL(req.url, 'http://gw'), P = u.pathname, ip = clientIp(req);
+  if (!CFG.publicUrl) lastBase = publicBase(req);
+  if (ASSET_FILES[P] && req.method === 'GET') {   // link-preview picture and icons: public, no session (messaging apps fetch them)
+    return fs.readFile(path.join(ASSETS, ASSET_FILES[P]), function (err, buf) {
+      if (err) return json(res, 404, { error: 'not found' });
+      send(res, 200, 'image/png', buf, { 'Cache-Control': 'public, max-age=86400' });
+    });
+  }
   // presenter
   if (P === '/presenter' || P === '/presenter/') return html(res, 200, presenterOk(req) ? presenterPage() : presenterLogin());
   if (P === '/presenter/login' && req.method === 'POST') {
