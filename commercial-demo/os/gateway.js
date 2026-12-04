@@ -89,6 +89,13 @@ function load() {
   try { S = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { S = null; }
   if (!S || !S.secret) S = { secret: crypto.randomBytes(32).toString('hex'), sessions: {}, invite: null, autoRenew: true, paused: false, inviteMin: CFG.inviteMin, contact: null };
   S.sessions = S.sessions || {};
+  // Kept on the persistent disk (next to the sign-ups) so a restart or deploy does not sign the presenter out or break
+  // links already sent: the signing secret, the current invitation code and the presenter's settings.
+  const keep = readKeep();
+  if (keep && keep.secret) {
+    S.secret = keep.secret;
+    ['invite', 'inviteMin', 'autoRenew', 'paused'].forEach(function (k) { if (keep[k] !== undefined) S[k] = keep[k]; });
+  }
   S.contact = loadContact();
   let key = process.env.DEMO_PRESENTER_KEY || '';
   const kf = path.join(HOSTED, 'presenter-key.txt');
@@ -122,7 +129,17 @@ function saveContact(c) {
   const t = contactFile() + '.tmp'; fs.writeFileSync(t, JSON.stringify(c, null, 1), { mode: 0o600 }); fs.renameSync(t, contactFile());
 }
 let saveT = null;
-function save() { clearTimeout(saveT); saveT = null; const t = STATE_FILE + '.tmp'; fs.writeFileSync(t, JSON.stringify(S, null, 1), { mode: 0o600 }); fs.renameSync(t, STATE_FILE); }
+function keepFile() { return path.join(LEADS_DIR, 'presenter.json'); }
+function readKeep() { try { return JSON.parse(fs.readFileSync(keepFile(), 'utf8')); } catch (e) { return null; } }
+let keptJson = '';
+function save() {
+  clearTimeout(saveT); saveT = null; const t = STATE_FILE + '.tmp'; fs.writeFileSync(t, JSON.stringify(S, null, 1), { mode: 0o600 }); fs.renameSync(t, STATE_FILE);
+  const k = JSON.stringify({ secret: S.secret, invite: S.invite, inviteMin: S.inviteMin, autoRenew: S.autoRenew, paused: S.paused });
+  if (k !== keptJson) {
+    try { fs.mkdirSync(LEADS_DIR, { recursive: true }); const kt = keepFile() + '.tmp'; fs.writeFileSync(kt, k, { mode: 0o600 }); fs.renameSync(kt, keepFile()); keptJson = k; }
+    catch (e) { console.error('gateway: could not keep presenter settings on the disk'); }
+  }
+}
 function saveSoon() { if (!saveT) saveT = setTimeout(save, 500); }
 
 // ------------------------------------------------------------------------------------------------- signing, cookies
@@ -387,7 +404,8 @@ function waitPage(as) {
 
 // ------------------------------------------------------------------------------------------------- presenter
 const LIFETIMES = [[10, '10 minutes'], [15, '15 minutes'], [30, '30 minutes'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [1440, '1 day'], [4320, '3 days'], [10080, '7 days']];
-function presenterOk(req) { const v = unsign(cookies(req)[PCOOKIE]); return !!(v && /^p:\d+$/.test(v) && Number(v.slice(2)) > now()); }
+const PRESENTER_DAYS = 365;   // the presenter stays signed in on that phone or computer for a year
+function presenterOk(req) { const v = unsign(cookies(req)[PCOOKIE]), m = /^p:(\d+):([0-9a-f]{12})$/.exec(v || ''); return !!(m && Number(m[1]) > now() && m[2] === S.presenterKeyHash.slice(0, 12)); }   // a new key signs every presenter out
 function keyOk(k) { const h = crypto.createHash('sha256').update(String(k || '')).digest('hex'); return crypto.timingSafeEqual(Buffer.from(h), Buffer.from(S.presenterKeyHash)); }
 function publicBase(req) {
   if (CFG.publicUrl) return CFG.publicUrl;
@@ -566,7 +584,7 @@ async function handle(req, res) {
   if (P === '/presenter/login' && req.method === 'POST') {
     const b = form(await readBody(req));
     if (!keyOk(b.key)) { await new Promise(function (r) { setTimeout(r, 800); }); return html(res, 401, presenterLogin('That key is not right.')); }
-    return send(res, 303, 'text/plain', '', { Location: '/presenter', 'Set-Cookie': cookieHeader(req, PCOOKIE, sign('p:' + (now() + 12 * 3600e3)), 12 * 3600, true) });
+    return send(res, 303, 'text/plain', '', { Location: '/presenter', 'Set-Cookie': cookieHeader(req, PCOOKIE, sign('p:' + (now() + PRESENTER_DAYS * 86400e3) + ':' + S.presenterKeyHash.slice(0, 12)), PRESENTER_DAYS * 86400, true) });
   }
   if (P === '/presenter/leads.csv') {
     if (!presenterOk(req)) return html(res, 401, presenterLogin());
